@@ -12,6 +12,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.46",
+    date: "2026-12-12",
+    summary:
+      "Leveranstidskontrollen svarar nu om kundens datum håller, med hur många arbetsdagars marginal eller hur många dagar det blir sent, och tillverkningsordrarna kan planeras mot kundens datum. Offert och kundorder har fått kundens önskade leveransdatum bredvid leveransdatumet ni lovar, på ordern och per rad. Behovsberäkningen är delad i Inköpsförslag under Inköp och Tillverkningsförslag under Tillverkning.",
+    breaking: [
+      "Två migrationer: 0249 flyttar sparade favoriter, flikar och listinställningar från Behovsberäkning till Tillverkningsförslag, och 0250 lägger till önskat leveransdatum på kundorder och kundorderrad. Ingen ändring krävs i `.env`.",
+      "Tillverkning → Behovsberäkning heter nu Tillverkningsförslag och visar det som tillverkas: tillverkade artiklar och konfigurerade kundorderrader. Det som köps, och legot, finns under Inköp → Inköpsförslag. Den gamla adressen skickas vidare till Tillverkningsförslag.",
+      "API: `GET /planning/requirements` tar `area=purchase` eller `area=manufacture`. Utan `area` svarar den som förut med alla förslag. CSV-filen heter efter rutinen (`inkopsforslag`, `tillverkningsforslag`, eller `forslag` utan `area`).",
+    ],
+    added: [
+      "Leveranstidskontrollen svarar om orderns leveransdatum håller: Håller 18 dec · tidigast 12 dec, 4 arbetsdagars marginal, Håller precis 18 dec, eller Håller inte 18 dec · tidigast 23 dec, 3 arbetsdagar sent, med vad som begränsar — operationen som sköt datumet, annars materialet. Marginalen räknas i företagets arbetsdagar. Rader med eget leveransdatum bedöms var för sig, och den fristående kontrollen under Försäljning har fältet Leveransdatum (valfritt).",
+      "Tillverkningsordrar mot kundens datum: håller orderns datum skapar Leveranstidskontrollen och Skapa det som saknas tillverkningsordrarna utan att ändra datumet. De planeras på kontrollens dagar men får färdigdatum räknade bakåt från kundens datum, och halvfabrikaten före dem. Kryssrutan Sätt orderns leveransdatum är förvald bara när datumet inte håller, och Lås dagarna så att leveransdatumet håller är förvald utom när marginalen är mer än 2 arbetsdagar — då får Planera flytta ordrarna inom marginalen.",
+      "Önskat leveransdatum på offert och kundorder, på ordern och per rad, bredvid Leveransdatum. Leveransdatumet följer det önskade tills ni väljer ett annat, i Ny offert, Ny kundorder, Lägg till rad och radens Ändra. Ändras det önskade datumet på kortet flyttas leveransdatumet med om det följde, annars frågar Nav. Skapa kundorder tar med det från offerten.",
+      "Skiljer sig kundens önskade datum från leveransdatumet visar Leveranstidskontrollen och Skapa det som saknas på en egen rad om det håller, till exempel Kundens önskade datum 16 dec håller inte · 2 arbetsdagar sent.",
+      "Inköp → Inköpsförslag: köpta artiklar och lego med filtret Köp och lego, Köp eller Lego, Skapa ordrar och Skapa förfrågan. Står det tillverkningsförslag som inte är skapade än säger sidan det och länkar dit, eftersom deras material redan finns med bland inköpsförslagen. Sidan öppnas med behörigheten Inköp eller Tillverkning.",
+      "API: `requestedDeliveryDate` på offert, kundorder och kundorderrad (`POST /quotes`, raderna och orderhuvudets PATCH) och i OAuth-svaren. En ny order eller rad som skickas med det men utan `expectedDeliveryDate` får det önskade datumet som leveransdatum; en PATCH ändrar bara det fält som skickas. Leveranstidskontrollen tar `promisedDate` och `requestedDate` och svarar med `promise` och `wish`, och reservationen tar `setDeliveryDate` och `lockPlans`. Utelämnade fungerar de som förut.",
+      "Manualen har Avinstallera Nav, steg för steg för server, Mac, Proxmox VE och Synology, med det som ska sparas först: den sista säkerhetskopian, `SECRETS_KEY` och SIE-filerna för bokföringens sju år.",
+    ],
+    changed: [
+      "Rutan Leveranstid i Ny offert och Ny kundorder visar ingen knapp när datumet håller, och knappen heter till exempel Använd 23 dec när det inte gör det. Förslaget från kundens leveransdagar är inget löfte och jämförs aldrig, bara ett datum någon har satt.",
+      "Aviseringarna Behöver beställas och Behöver tillverkas öppnar Inköpsförslag respektive Tillverkningsförslag, och texterna i Nav, manualen och importhjälpen säger rutinernas namn.",
+      "Översikten: halva kort står i två kolumner, och varje kort läggs under det kortaste, så att ett kort med få rader inte lämnar ett tomrum bredvid ett långt. På telefonen står korten i användarens ordning.",
+      "Raderna som frågar efter lösenordet står för sig i README:n och manualens installations- och avinstallationssteg. sudo slänger det som klistrats in efter raden när det frågar, så bara den första raden kördes.",
+    ],
+  },
+  {
     version: "0.8.45",
     date: "2026-12-10",
     summary:

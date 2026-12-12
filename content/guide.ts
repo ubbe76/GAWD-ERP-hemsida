@@ -93,8 +93,8 @@ export const GUIDE: GuideGroup[] = [
           "Behovsberäkningen ska gå igenom kundordrar, lager och inkommande och föreslå inköps- och tillverkningsordrar, med hänsyn till beställningspunkt, ledtid och förpackningsstorlek.",
         status: "ja",
         navErp:
-          "Behovsberäkningen föreslår ordrar för alla artiklar på en gång, med beställningspunkt, orderkvantitet och avrundning. Förslagen är tidsfasade: ett förslag per behovsvecka, med behovsdatum och senaste dag att beställa eller starta tillverkningen utifrån ledtiden.",
-        more: { href: "/hjalp/tillverkning/#behovsberakning", label: "Behovsberäkning i manualen" },
+          "Inköpsförslag och Tillverkningsförslag föreslår ordrar för alla artiklar på en gång, med beställningspunkt, orderkvantitet och avrundning. Förslagen är tidsfasade: ett förslag per behovsvecka, med behovsdatum och senaste dag att beställa eller starta tillverkningen utifrån ledtiden.",
+        more: { href: "/hjalp/tillverkning/#tillverkningsforslag", label: "Tillverkningsförslag i manualen" },
       },
       {
         id: "belaggning",
@@ -123,7 +123,7 @@ export const GUIDE: GuideGroup[] = [
           "Ytbehandling, härdning och annat som görs hos en underleverantör ska vara en operation i rutten, med inköp, pris och ledtid, och komma med i kalkylen.",
         status: "ja",
         navErp:
-          "Legoarbete är egna operationer på legoresurser med leverantör, ställ- och styckpris. Behovsberäkningen föreslår legoinköpen, och efterkalkylen tar den verkliga kostnaden från inköpsordern.",
+          "Legoarbete är egna operationer på legoresurser med leverantör, ställ- och styckpris. Inköpsförslag föreslår legoinköpen, och efterkalkylen tar den verkliga kostnaden från inköpsordern.",
       },
       {
         id: "kvalitet",

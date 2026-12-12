@@ -71,7 +71,6 @@ export const FEATURE_AREAS: FeatureArea[] = [
     gallery: [
       { shot: "belaggning", caption: "Beläggning per resurs och vecka. En överbelagd vecka blir röd." },
       { shot: "dagplan-mote", caption: "Dagplanen i mötesläge: dagens arbeten per resurs i körordning, för genomgången med verkstaden." },
-      { shot: "behovsberakning", caption: "Behovsberäkningen föreslår inköp och tillverkning ur nettobehovet." },
       { shot: "arbetskort", caption: "Arbetskortet: tillverkningsordern utskriven med operationer, instruktioner och material." },
       { shot: "pallkort", caption: "Pallkortet skrivs ut när en operation rapporteras, med streckkod för artikel och order." },
     ],
@@ -107,10 +106,10 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Dagplan: dagens arbeten per resurs i körordning med material och vem som är på plats, för genomgången med verkstaden, och ett mötesläge för stor skärm. Dagens utleveranser och inleveranser kan visas på samma sätt.",
           "Samkörning: jobb med samma ingående material grupperas och läggs på samma dag intill varandra.",
           "Struktur: en kundorders eller tillverkningsorders hela träd på en dagaxel. Planera om strukturen planerar halvfabrikaten före ordern de ska till, och varje order får börja den dag dess material är klart.",
-          "Behovsberäkningen räknar fram nettobehovet per artikel och vecka och föreslår inköps- och tillverkningsordrar, med senaste dag att beställa eller starta utifrån ledtiden.",
+          "Tillverkningsförslag och Inköpsförslag räknar fram nettobehovet per artikel och vecka. Tillverkningsförslag föreslår tillverkningsordrar och Inköpsförslag inköp och lego, med senaste dag att starta eller beställa utifrån ledtiden.",
           "Beläggning: last mot tillgänglig tid per resurs och vecka eller dag, där röda dagar minskar kapaciteten.",
           "Produktionsplanering: Planera lägger operationerna på resursernas lediga tid dag för dag, med nästa operation arbetsdagen efter den föregående. En operation kan flyttas till en annan dag, också genom att dra den i Beläggningen, och låsas för hand, och en ny tillverkningsorder planeras direkt.",
-          "Leveranstidskontrollen på kundordern räknar fram ett leveransdatum ur lager, inköp och kapacitet och kan skapa tillverkningsordrarna för det som saknas.",
+          "Leveranstidskontrollen på kundordern räknar fram tidigaste leveransdatum ur lager, inköp och kapacitet och svarar om orderns leveransdatum håller: med hur många arbetsdagars marginal, eller hur många dagar sent och vad som begränsar. Den kan skapa tillverkningsordrarna för det som saknas, med färdigdatum räknade bakåt från kundens datum.",
           "Skapa det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
           "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och varnar när material längre ned kommer sent eller saknas. Offerten räknar fram tidigaste leverans medan man skriver.",
           "Fliken Försörjning på kundordern samlar det som saknas, det som är sent och inköpsordrar som inte är skickade, med åtgärden bredvid och orderns hela struktur under.",
@@ -135,8 +134,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
       intro: "En verkstad får en order på 50 konsoler i plåt.",
       steps: [
         "På artikelns flik Beredning finns plåten i strukturen och tre operationer i rutten: 10 Laserskärning, 20 Bockning och 30 Svetsning, var och en med ställtid, tid per enhet och resurs. Plåten är kopplad till operation 10.",
-        "Kundordern bekräftas, och på kundorderkortet trycker ni Leveranstidskontroll. Kontrollen räknar med lager, öppna ordrar, materialets ledtid och resursernas lediga tid per dag, och visar leveransdatum och vad som begränsar, till exempel bockningen den 4–6 november.",
-        "Ni klickar Använd datumet med kryssrutan Skapa tillverkningsordrar för det som saknas ikryssad. Kundordern får sitt leveransdatum och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och låst på de dagar kontrollen räknade med. Plåten som måste köpas köper ni med Skapa det som saknas på kundorderkortet, som lägger den på leverantörens inköpsorder.",
+        "Kundordern bekräftas med kundens önskade leveransdatum, 18 december, och på kundorderkortet trycker ni Leveranstidskontroll. Kontrollen räknar med lager, öppna ordrar, materialets ledtid och resursernas lediga tid per dag och svarar Håller 18 dec · tidigast 12 dec, 4 arbetsdagars marginal. Hade datumet inte hållit hade den visat hur många arbetsdagar det blir sent och vad som begränsar, till exempel bockningen.",
+        "Ni klickar Skapa tillverkningsordrar. Kundordern behåller kundens datum, och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och planerad på de dagar kontrollen räknade med, med färdigdatum räknat bakåt från kundens datum. Plåten som måste köpas köper ni med Skapa det som saknas på kundorderkortet, som lägger den på leverantörens inköpsorder.",
         "I Tillverkning → Beläggning syns ordern per resurs och vecka eller dag mot tillgänglig tid, och en vecka eller dag över 100 procent blir röd. Måste en operation flyttas gör ni det med Flytta… till en annan dag, och Planera lägger övriga ordrar på den tid som är kvar.",
         "Operatören vid lasern knappar in sitt anställningsnummer i stämpelterminalen, väljer Stämpla in på arbete, markerar operation 10 och trycker Starta valda. Vid Stämpla ut anges 30 OK och 2 kasserade med orsak. Tiden blir en tidrapport, plåt för 32 enheter dras från lagret och bockningen visar 30 av 50 redo.",
         "Varje utstämpling på svetsningen, som är sista operationen, lägger Antal OK i lager som färdiga varor. När alla 50 är inlevererade blir ordern Klar av sig själv.",
@@ -151,7 +150,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Fungerar Nav|ERP både för kundorderstyrd tillverkning och tillverkning mot lager?",
         answer:
-          "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Skapa det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Behovsberäkningen en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
+          "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Skapa det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Tillverkningsförslag en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
       },
       {
         question: "Följer planeringen operationsordningen?",
@@ -171,12 +170,12 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Hur fungerar legoarbete hos en underleverantör?",
         answer:
-          "Underleverantören läggs upp som legoresurs och blir en operation i rutten, med leverantör, ställpris och styckpris. Behovsberäkningen föreslår en inköpsorder för varje ofärdig lego-operation, och ni kan skicka förfrågan till flera leverantörer för att jämföra pris. När legoinköpet levereras in avrapporteras operationen automatiskt, och efterkalkylen tar den verkliga kostnaden från inköpsordern.",
+          "Underleverantören läggs upp som legoresurs och blir en operation i rutten, med leverantör, ställpris och styckpris. Inköpsförslag föreslår en inköpsorder för varje ofärdig lego-operation, och ni kan skicka förfrågan till flera leverantörer för att jämföra pris. När legoinköpet levereras in avrapporteras operationen automatiskt, och efterkalkylen tar den verkliga kostnaden från inköpsordern.",
       },
     ],
     manual: [
       { chapter: "tillverkning", label: "Kapitlet Tillverkning" },
-      { chapter: "tillverkning", anchor: "behovsberakning", label: "Behovsberäkning" },
+      { chapter: "tillverkning", anchor: "tillverkningsforslag", label: "Tillverkningsförslag" },
       { chapter: "tillverkning", anchor: "belaggning", label: "Beläggning" },
       { chapter: "tillverkning", anchor: "planerade-dagar", label: "Planerade dagar" },
       { chapter: "tillverkning", anchor: "dagplan", label: "Dagplan" },
@@ -200,7 +199,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     gallery: [
       { shot: "lager-transaktioner", caption: "Transaktionsloggen visar varje rörelse och vad som orsakade den." },
       { shot: "lager-saldon", caption: "Saldon per lagerplats." },
-      { shot: "behovsberakning", caption: "Behovsberäkningen räknar nettobehovet för alla artiklar på en gång." },
+      { shot: "inkopsforslag", caption: "Inköpsförslag räknar nettobehovet för alla artiklar på en gång och föreslår inköp från huvudleverantören." },
       { shot: "sok", caption: "Ctrl+K söker fram artiklar, ordrar och sidor var ni än står." },
     ],
     groups: [
@@ -228,9 +227,9 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Styrning per artikel: en orderstyrd artikel köps och tillverkas mot order, en lagerstyrd fylls på mot säkerhetslager och beställningspunkt.",
           "Prognos för artiklar som säljs från lager: snittet av förbrukningen eller ett eget antal per månad. Kända order förbrukar prognosen.",
           "ABC-analys på förbrukningsvärde, som visar vilka artiklar som är värda beställningspunkt och säkerhetslager.",
-          "Behovsberäkningen föreslår inköps- och tillverkningsordrar för alla artiklar på en gång.",
-          "Artikelöversikten kan stå öppen bredvid behovsberäkningen. Den visar förslagen och materialet de behöver, så att ni ser vilket behov en order läggs mot.",
-          "Översiktsfönstret följer det ni klickar på i behovsberäkningen och Dagplan i ett eget fönster, också på en andra skärm. Inköps-, kund- och tillverkningsorder har egna översikter med raderna, materialet och det som täcker resten.",
+          "Inköpsförslag under Inköp och Tillverkningsförslag under Tillverkning föreslår inköps- och tillverkningsordrar för alla artiklar på en gång.",
+          "Artikelöversikten kan stå öppen bredvid förslagen. Den visar förslagen och materialet de behöver, så att ni ser vilket behov en order läggs mot.",
+          "Översiktsfönstret följer det ni klickar på i förslagen och Dagplan i ett eget fönster, också på en andra skärm. Inköps-, kund- och tillverkningsorder har egna översikter med raderna, materialet och det som täcker resten.",
           "Avrundning till hela förpackningar eller stänger, både i förslagen och på orderraderna.",
         ],
       },
@@ -258,13 +257,13 @@ export const FEATURE_AREAS: FeatureArea[] = [
         "Under Artiklar → Importera, fliken Alla filer, väljer ni artikel-, enhets-, operations- och strukturfilerna på en gång. Guiden importerar dem i rätt ordning, och Importera alla är låst tills ingen fil har fel.",
         "Öppna rundstålet. Grundenheten är kg, och enhetsfilen har gett den alternativa enheten m. På fliken Lager sätter ni Beställningspunkt 400 kg och Orderkvantitet 500 kg, och på fliken Inköp markerar ni huvudleverantören med ledtid.",
         "Saldona följer inte med importen. Under Lager → Inventering skapar ni ett underlag för A1, lägger till artiklarna med Lägg till artikel, fyller i Räknat och klickar Registrera. Varje rad blir en inventeringsjustering, värderad till artikelns standardpris om den har ett.",
-        "När netto faller under 400 kg föreslår Tillverkning → Behovsberäkning ett inköp i multiplar av 500 kg. Skapa ordrar gör ett utkast till inköpsorder hos huvudleverantören.",
+        "När netto faller under 400 kg föreslår Inköp → Inköpsförslag ett inköp i multiplar av 500 kg. Skapa ordrar gör ett utkast till inköpsorder hos huvudleverantören.",
         "Vid kvartalets inventering skriver ni ut en blind räknelista. Hyllan har 212 kg mot bokförda 230 kg, och Registrera bokför en justering på −18 kg.",
         "Klicka Visa lagerlogg på artikelkortets Lager-flik. Lager → Transaktioner visar varje rad med löpande saldo, vem som bokförde den och källan: inköpsordern, tillverkningsordern eller inventeringen. Filtrera på datum för att se var differensen uppstod.",
       ],
     },
     limits: [
-      "Behovsberäkningen räknar på artikelns totala saldo över alla lager. Det går inte att planera eller sätta beställningspunkt per lager.",
+      "Förslagen räknar på artikelns totala saldo över alla lager. Det går inte att planera eller sätta beställningspunkt per lager.",
       "Prognosen är ett snitt av förbrukningen eller ett eget antal per månad. Den räknar inte fram säsonger eller trender.",
       "Utöver inventeringen kan bara justeringar och inleveranser bokföras per ett tidigare datum, och aldrig förbi en inventering av artikeln på samma lagerplats. Utleveranser och tillverkningsorderns uttag och inleveranser bokförs per dagen de registreras.",
     ],
@@ -345,7 +344,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Pallkort med streck- eller QR-kod och eget antal per kolli, och en utleverans kan ångras per rad.",
           "Tillåten överleverans till kund som inställning, med eget val per kund: tillåt, tillåt inte eller följ förvalet.",
           "Täckningsbidrag och täckningsgrad på offerten och ordern, räknat mot artiklarnas förkalkyl.",
-          "Eget leveransdatum per orderrad, samma artikel på flera rader, och en ny leveransadress kan skrivas in direkt på ordern.",
+          "Kundens önskade leveransdatum och leveransdatumet ni lovar, på ordern och per rad. Leveransdatumet följer önskemålet tills ni väljer ett annat, och Leveranstidskontrollen svarar om båda håller.",
+          "Samma artikel på flera rader, och en ny leveransadress kan skrivas in direkt på ordern.",
           "Offert, orderbekräftelse, följesedel och faktura på svenska eller engelska efter kundens språk, och förfrågan och inköpsorder efter leverantörens.",
           "Offerter som en egen rutin med egen nummerserie, giltighetstid och status Förlorad med förlustorsak, och rapporten Offertuppföljning med hit rate.",
           "Skapa kundorder ur en offert: offerten står kvar och kan ge flera ordrar med samma rader och priser.",
@@ -355,6 +355,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         id: "inkop",
         title: "Inköp",
         points: [
+          "Inköpsförslag: vad som behöver köpas och när, köpta artiklar och lego, med senaste dag att beställa. Skapa ordrar lägger inköpsordrar i utkast per huvudleverantör, med önskat leveransdatum efter leverantörens ledtid och leveransdagar.",
           "Behöver beställas grupperad per förvald leverantör, med inköpsorder direkt ur listan.",
           "Prisförfrågan → inköpsorder → inleverans, med tillåten överleverans som inställning och möjlighet att ångra en inleverans.",
           "Etiketter och pallkort för det som tas emot, med artikelnumret som streckkod, antal, inköpsorder, leverantör, lagerplats och batch eller serienummer.",
@@ -399,7 +400,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       steps: [
         "Under Försäljning → Kundorder väljer ni + Ny offert med kunden och 40 konsoler, och priset hämtas från kundens priser. Leveranstidskontroll räknar fram ett datum ni kan lova, Kontrollera fraktpris lägger frakten som en rad och Skicka offert mejlar offerten.",
         "Kunden tackar ja, och Skapa kundorder gör en bekräftad kundorder med offertens rader och priser — offerten står kvar och kan ge fler ordrar. Skapa tillverkningsorder på raden frisläpper en tillverkningsorder, och kundordern går till Under tillverkning.",
-        "Tillverkning → Behovsberäkning visar att plåten saknas. Skapa ordrar lägger en inköpsorder hos huvudleverantören med ett önskat leveransdatum som tar hänsyn till leverantörens ledtid, och Skicka via e-post skickar den, så att ordern står som Skickad. När leverantörens ordererkännande har kommit bekräftar ni ordern med Bekräfta.",
+        "Inköp → Inköpsförslag visar att plåten saknas. Skapa ordrar lägger en inköpsorder hos huvudleverantören med ett önskat leveransdatum som tar hänsyn till leverantörens ledtid, och Skicka via e-post skickar den, så att ordern står som Skickad. När leverantörens ordererkännande har kommit bekräftar ni ordern med Bekräfta.",
         "När plåten kommer rapporterar ni den under Inköp → Inleverans. Saldot ökar direkt, och ordern väntar under Fakturaunderlag på leverantörens faktura.",
         "När konsolerna är klara rapporterar ni dem under Försäljning → Utleverans och får följesedel och pallkort. Boka transport skapar en försändelse med den offererade transporten vald, och Boka vald produkt bokar den.",
         "Under Försäljning → Fakturor väljer ni + Ny faktura och ordern. Utfärda ger fakturan nummer, OCR-nummer och förfallodatum och bokför den, och Skicka faktura mejlar den.",
@@ -446,6 +447,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
     manual: [
       { chapter: "forsaljning", label: "Kapitlet Försäljning" },
       { chapter: "inkop", label: "Kapitlet Inköp" },
+      { chapter: "inkop", anchor: "inkopsforslag", label: "Inköpsförslag" },
+      { chapter: "forsaljning", anchor: "haller-datumet", label: "Håller datumet?" },
       { chapter: "forsaljning", anchor: "frakt", label: "Frakt" },
       { chapter: "forsaljning", anchor: "bankfiler-inbetalningar", label: "Bankfiler (inbetalningar)" },
       { chapter: "inkop", anchor: "betalfiler", label: "Betalfiler" },
