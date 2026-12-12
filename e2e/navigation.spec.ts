@@ -38,9 +38,9 @@ test("avsnittslänkarna finns överst i kapitlet på mobil", async ({ page, isMo
   expect(summary!.y).toBeLessThan(firstParagraph!.y);
 
   await list.locator("summary").click();
-  await list.getByRole("link", { name: "Behovsberäkning" }).click();
-  await expect(page).toHaveURL(/#behovsberakning$/);
-  await expect(page.locator("#behovsberakning")).toBeInViewport();
+  await list.getByRole("link", { name: "Tillverkningsförslag", exact: true }).click();
+  await expect(page).toHaveURL(/#tillverkningsforslag$/);
+  await expect(page.locator("#tillverkningsforslag")).toBeInViewport();
   await expect(list).not.toHaveAttribute("open");
 });
 
