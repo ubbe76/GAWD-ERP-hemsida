@@ -14,6 +14,8 @@ export const SCREENSHOTS = {
     "Dagplanen i mötesläge för skärmen på väggen: dagens arbeten per resurs i körordning med antal och tid kvar, färdigdatum, status och material, och vilka som är på plats vid varje resurs.",
   "pagaende-arbete":
     "Pågående arbete: vilka anställda som är instämplade på vilken tillverkningsorder och operation, och vem som är på plats utan arbete.",
+  tillverkningsforslag:
+    "Tillverkningsförslag: saldo, behov, inkommande och nettobehov per tillverkad artikel, med förslag på tillverkningsordrar och senaste dag att starta.",
   inkopsforslag:
     "Inköpsförslag: saldo, behov, inkommande och nettobehov per köpt artikel, med förslag på inköp från huvudleverantören och senaste dag att beställa.",
   "lager-transaktioner":
