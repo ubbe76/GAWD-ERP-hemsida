@@ -223,6 +223,24 @@ code {
   color: var(--color-text-primary);
 }
 
+/* The manual's example boxes (`> **Exempel:** …`), the same form as in Nav's own manual pages. */
+.prose blockquote {
+  margin: 0 0 1em;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-fg);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--color-elevated);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose h4 {
+  margin: 1.4em 0 0.4em;
+  color: var(--color-text-primary);
+}
+
 /* Reveal: an element only starts hidden once JS has marked it pending
    (components/Reveal.tsx), so the page is fully visible without JS and
    with reduced motion. */
