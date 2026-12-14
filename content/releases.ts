@@ -12,6 +12,27 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.47",
+    date: "2026-12-14",
+    summary:
+      "Kundorderkortet visar nu om orderbekräftelsen har skickats och om ordern har ändrats sedan dess, och bekräftelsen skickas direkt från kortets verktygsrad. I mobildelen står Stämpla först och större på startskärmen, och en administratör kan låta enskilda användare stämpla närvaro på telefonen. Skapa det som saknas fyller på lagerstyrda artiklar efter den nya tillverkningsordern, och Kötid mellan operationer tar två decimaler.",
+    breaking: [
+      "Två migrationer: 0251 sparar dokumentets revision på e-postloggens rader, och 0252 lägger till kryssrutan Får stämpla närvaro på telefonen på användarna, urkryssad för alla. Ingen ändring krävs i `.env`.",
+      "API: `refills` i `POST /sales-orders/:id/supply` och `POST /manufacturing-orders/:id/supply` (Skapa det som saknas) är nu artiklarna som ska fyllas på, `{ articleId, kind }`. Servern skapar artikelns förslag som de ser ut när tillverkningsordrarna har skapats. `key`, `quantity` och `needDate` som en äldre klient skickar med ignoreras.",
+    ],
+    added: [
+      "Raden Orderbekräftelse under kundens namn på kundorderkortet: Skickad med datum och mottagare, och (Rev 2 — ordern ändrad sedan dess) i gult när ordern har ändrats efter utskicket. En bekräftad order som inte har skickats står som Inte skickad, och Inte skickad via e-post när kunden saknar e-postadress. Skicka orderbekräftelse… finns nu i kortets verktygsrad, inte bara på fliken Dokument.",
+      "Får stämpla närvaro på telefonen under System → Användare. Med rutan ikryssad får mobildelens startskärm rutan Stämpelterminal under Stämpla, och den öppnar hela stämpelterminalen med Kom, Gå hem och Ta ut ATF utan att användaren behöver välja Öppna hela Nav. Utan rutan stämplar telefonen som förut bara arbeten, och närvaro stämplas på terminalen i verkstaden. Tänk på att närvaro då kan stämplas varifrån telefonen än är.",
+      "API: `terminalOnPhone` på `GET /auth/me` och användarna (`GET`, `POST` och `PATCH /auth/users`), och `documentRevision` på raderna i `GET /email-log`.",
+    ],
+    changed: [
+      "Mobildelens startskärm: Stämpla står först, som en större ruta över hela bredden i primärfärgen med raden In och ut på arbeten. På en surfplatta står Stämpelterminal där på samma sätt.",
+      "Skapa det som saknas på kundordern och tillverkningsordern: kryssrutan Fyll på nu per lagerstyrd artikel. Påfyllnaden skapas efter tillverkningsordrarna, med det som behövs fram till orderns behov, och följer därför materialbehovet på den nya tillverkningsordern. Förut kunde alla påfyllnader stå som Förslaget finns inte längre. Det som behövs senare står kvar i Inköpsförslag eller Tillverkningsförslag, och dialogen säger det.",
+      "Stämpelterminalens knappar Körplan och Dagplan visas på en telefon eller surfplatta bara när användaren får öppna hela Nav där och har valt Öppna hela Nav. Annars ledde de till mobildelens startskärm.",
+      "Kötid mellan operationer under System → Inställningar tar två decimaler, till exempel 0,25 dag. Planeringen avrundar som förut den sammanlagda kötiden uppåt till hela dagar, så 0,25 ger en dag efter den första operationen och en till efter den femte.",
+    ],
+  },
+  {
     version: "0.8.46",
     date: "2026-12-12",
     summary:

@@ -612,7 +612,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Arbetsordern med ritningarna skrivs ut med en knapp, eller av sig själv när någon stämplar in på orderns första operation eller på varje operation.",
           "Valfri kod på fyra siffror efter anställningsnumret. Den anställde väljer koden själv, så att ingen kan stämpla åt en kollega.",
           "Meddelanden från kontoret: en anslagstavla överst på terminalen och personliga meddelanden som den anställde kvitterar eller svarar på direkt i terminalen.",
-          "Terminalen fungerar på en surfplatta. På telefonen stämplar den anställde in och ut på arbeten under Stämpla i mobildelen, men bara när närvaron redan är instämplad på terminalen.",
+          "Terminalen fungerar på en surfplatta. På telefonen stämplar den anställde in och ut på arbeten under Stämpla i mobildelen, men bara när närvaron redan är instämplad på terminalen. En användare med Får stämpla närvaro på telefonen kan också öppna hela terminalen på telefonen och stämpla närvaro där.",
         ],
       },
       {
