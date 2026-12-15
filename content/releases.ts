@@ -12,6 +12,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.48",
+    date: "2026-12-15",
+    summary:
+      "Ekonomi har fått ett register över leasingavtal, med vad som är kvar att betala, restvärdet, avtalstiden, avtalet som fil och en avisering före sista dag att säga upp. Offert, kundorder och inköpsorder kan ha egna texter före eller efter raderna eller under en rad, fritt formaterade och utskrivna på de dokument ni väljer. Modulernas ikoner i menyn står på rutor i modulens färg, och manualen är omskriven i kortare stycken med exempel.",
+    breaking: [
+      "Två migrationer: 0253 lägger till leasingavtalen och nummerserien LE, och 0254 texterna på offert, kundorder och inköpsorder. Ingen ändring krävs i `.env`.",
+      "Egna teman (System → Teman) får de inbyggda temanas värden för de nya färgerna — rutorna bakom modulikonerna och textrutan för ordertexter med dess färger — efter temats ljusa eller mörka läge, tills temat sparas om i redigeraren, som då räknar fram dem ur temats egna färger. Temats modulfärger står kvar som de är.",
+    ],
+    added: [
+      "Ekonomi → Leasingavtal: maskiner, fordon, IT och annat som leasas, med leasegivare, startdag, avtalstid, betalningar per månad, kvartal eller år, en avvikande första betalning, restvärde och uppsägningstid. Kortet visar slutdatum, sista dag att säga upp, betalningsplanen och Kvar att betala, och listan summerar per månad, kvar att betala och restvärden. Avtalet och andra handlingar laddas upp som filer på kortet. Ett avtal avslutas med Avsluta avtal… (återlämnat, utköpt eller annat) och kan öppnas igen med Öppna igen.",
+      "Ett leasingavtal kan kopplas till sitt återkommande verifikat, och kortet säger till om verifikatet fortsätter efter avtalets slut, börjar för sent eller fortfarande skapar verifikat när avtalet är avslutat.",
+      "Aviseringen Leasingavtal att säga upp eller avsluta: sista dag att säga upp, avtal som löper ut snart och avtal som har löpt ut utan att avslutas. Hur långt i förväg styrs av Leasingavtal att säga upp inom (dagar) under aviseringarnas inställningar, förval 30 dagar.",
+      "Texter på offert, kundorder och inköpsorder: + Ny text under raderna, eller Lägg till text… i radens meny för en text under raden. En text står före raderna, efter raderna (under summeringen på dokumentet) eller under en rad. Kryssrutorna Skrivs ut på väljer dokumenten — offert eller orderbekräftelse, följesedel och faktura på kundordern, inköpsorder på inköpsordern — och utan någon ikryssad är texten intern och syns bara i Nav.",
+      "Texterna formateras fritt: typsnitt (Sans, Serif eller Fast bredd), storlek, fet, kursiv, understruken, genomstruken, åtta färger, rubrik, punkt- och numrerade listor och justering, och utskriften ser ut som i redigeraren. Text som klistras in från Word eller en webbsida behåller det som går att skriva ut. Texterna följer med när en kundorder skapas från offerten, och fakturan behåller de texter som gällde när den utfärdades.",
+      "API: `/leasing-contracts` med filer, Avsluta och export, aviseringstypen `leasing_contract_due` i `GET /alerts`, `POST`/`PATCH`/`DELETE /sales-orders/:id/texts` och `/purchase-orders/:id/texts`, `texts` i `GET /sales-orders/:id` och `GET /purchase-orders/:id`, och `salesOrderRowId` på raderna i `GET /deliveries/:id/rows`. Ändrade texter som skrivs ut på orderns eget dokument ger en ny revision, som radändringar.",
+    ],
+    changed: [
+      "Menyn: varje moduls ikon står på en ruta i en ton av modulens färg, och modulen du står i har rutan fylld. Modulfärgerna är tydligare (samma färgfamiljer, mer mättade) i alla tre inbyggda temana, och mobildelens rutor har samma toner. Med namnen under ikonerna är rutan lägre, så att den minsta storleken fortfarande ryms på en skärm som är 768 punkter hög.",
+      "Manualen är omskriven i kortare stycken med exempel i varje kapitel, och System → Inställningar beskrivs i grupper med ett exempel per inställning. Långa kodrader rullar inuti sin ruta i stället för att göra sidan bredare.",
+      "Stämpelterminalen stannar på startsidan efter att en anledning till sen ankomst har sparats, som efter ett vanligt Kom.",
+      "Rättat: två sällsynta låsningar när en orderrad med ställkostnad togs bort, eller när Leveranstidskontrollens följdåtgärder tog bort flera rader på samma inköpsorder samtidigt som någon annan ändrade ordern, kunde ge ett fel i stället för att vänta in den andra ändringen.",
+    ],
+  },
+  {
     version: "0.8.47",
     date: "2026-12-14",
     summary:

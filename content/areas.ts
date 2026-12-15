@@ -350,6 +350,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Offert, orderbekräftelse, följesedel och faktura på svenska eller engelska efter kundens språk, och förfrågan och inköpsorder efter leverantörens.",
           "Offerter som en egen rutin med egen nummerserie, giltighetstid och status Förlorad med förlustorsak, och rapporten Offertuppföljning med hit rate.",
           "Skapa kundorder ur en offert: offerten står kvar och kan ge flera ordrar med samma rader och priser.",
+          "Egna texter på offert och kundorder, före eller efter raderna eller under en rad, fritt formaterade med typsnitt, storlek, färg och listor, och utskrivna på de dokument ni väljer: orderbekräftelse, följesedel och faktura.",
         ],
       },
       {
@@ -371,6 +372,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Inköpsordern visar vad varje rad köps till, hela vägen till kundordern, och varnar när leverantörens datum kommer för sent för behovet.",
           "Inköpsraden visar den teoretiska vikten med leverantörens handelsdensitet och priset per kg, och ett kilopris räknas om till à-pris.",
           "Önskat och bekräftat leveransdatum på inköpsordern och per rad — planeringen räknar med det bekräftade. Leverantörens bekräftelse kan registreras rad för rad, eller för hela ordern med Bekräfta, som gör de önskade datumen till bekräftade, och inköpsorderlistan visar om leverantören har bekräftat: Ja, Delvis eller Nej.",
+          "Egna texter på inköpsordern, före eller efter raderna eller under en rad, fritt formaterade och utskrivna på inköpsordern eller bara interna.",
           "Orderförteckning för kundorder och inköp med ordervärde och restvärde, som PDF och CSV.",
         ],
       },
@@ -756,6 +758,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Bokslut och utbyte",
         points: [
           "Anläggningsregister som bokför planenliga avskrivningar och avyttringar.",
+          "Leasingavtal med kvar att betala, restvärde och sista dag att säga upp, avtalet som fil, koppling till det återkommande verifikatet och en avisering före uppsägningen.",
           "Bokslutsguide i sex steg som stänger räkenskapsåret, med lagerförändring och produkter i arbete.",
           "SIE typ 4-export till revisorn eller ett annat bokföringsprogram.",
           "Import av ingående balanser från en SIE-fil när ni flyttar in bokföringen från ett annat system.",
