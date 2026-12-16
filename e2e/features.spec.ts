@@ -70,7 +70,7 @@ test("installationsguiden kräver databaslösenordet och engångskoden", async (
   await expect(guide).not.toContainText("5432");
 });
 
-test("installationsguiden kör GAWD|ERP som ett eget servicekonto och skyddar .env", async ({ page }) => {
+test("installationsguiden kör gawd|ERP som ett eget servicekonto och skyddar .env", async ({ page }) => {
   await page.goto("/kom-igang/");
   const guide = page.getByRole("list", { name: "Installationssteg" });
   await expect(guide).toContainText("sudo usermod -aG docker naverp");
@@ -79,7 +79,7 @@ test("installationsguiden kör GAWD|ERP som ett eget servicekonto och skyddar .e
   await expect(guide).not.toContainText("$USER");
 });
 
-test("installationsguiden säger före stegen att GAWD|ERP inte är redo för produktion", async ({ page }) => {
+test("installationsguiden säger före stegen att gawd|ERP inte är redo för produktion", async ({ page }) => {
   await page.goto("/kom-igang/");
   const notice = page.getByRole("note", { name: "Ännu inte redo för produktion" });
   await expect(notice).toContainText("använd det ännu inte som ert enda affärssystem eller för er skarpa bokföring");
@@ -99,7 +99,7 @@ test("installationsguiden beskriver Windows med Docker Desktop och länkar till 
 
 test("öppen källkod-sidan bjuder in till att hjälpa till, även utan att programmera", async ({ page }) => {
   await page.goto("/oppen-kallkod/");
-  await expect(page.getByRole("heading", { level: 2, name: "Hjälp till att göra GAWD|ERP bättre" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Hjälp till att göra gawd|ERP bättre" })).toBeVisible();
   await expect(page.getByText("Ni behöver inte kunna programmera för att hjälpa till")).toBeVisible();
   await expect(page.getByRole("link", { name: "skapa ett ärende på GitHub" })).toHaveAttribute(
     "href",

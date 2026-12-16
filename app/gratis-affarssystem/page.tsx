@@ -11,7 +11,7 @@ import { breadcrumbs } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Gratis affärssystem: vad kostar det på fem år?",
   description:
-    "GAWD|ERP har ingen licenskostnad. Det ni betalar för är server, backup och tid. Så räknar ni totalkostnaden över fem år mot licenser per användare.",
+    "gawd|ERP har ingen licenskostnad. Det ni betalar för är server, backup och tid. Så räknar ni totalkostnaden över fem år mot licenser per användare.",
 };
 
 const FAQ = [
@@ -44,13 +44,13 @@ export default function FreeErpPage() {
       <PageHero
         eyebrow="Vad det kostar"
         title="Gratis affärssystem — och vad det kostar ändå"
-        lead="GAWD|ERP har ingen licenskostnad. Det ni betalar för är en server, backup och tiden det tar att installera och sköta systemet."
+        lead="gawd|ERP har ingen licenskostnad. Det ni betalar för är en server, backup och tiden det tar att installera och sköta systemet."
       />
       <div className="container">
         <div className="prose">
           {/* The short answer, written to be quoted as is. */}
           <p>
-            GAWD|ERP är ett affärssystem med öppen källkod under licensen GPL-3.0. Licensen kostar 0 kr för hela
+            gawd|ERP är ett affärssystem med öppen källkod under licensen GPL-3.0. Licensen kostar 0 kr för hela
             företaget, oavsett antal användare, och alla funktioner ingår. Det som kostar är driften: en server för
             några hundra kronor i månaden, extern backup och några timmars arbete för installation och uppdateringar.
             För tio användare blir det i exemplet nedan drygt en tredjedel av vad licenser för 500 kr per
@@ -78,7 +78,7 @@ export default function FreeErpPage() {
               behöver står under <a href="#server">Vad servern behöver</a>.
             </li>
             <li>
-              <strong>Extern backup.</strong> Säkerhetskopiorna bör ligga utanför servern. GAWD|ERP har skript för en
+              <strong>Extern backup.</strong> Säkerhetskopiorna bör ligga utanför servern. gawd|ERP har skript för en
               krypterad kopia hos en lagringstjänst ni väljer, se{" "}
               <Link href="/hjalp/drift-utveckling/#krypterad-extern-backup-bokforingslagen">manualen</Link>.
             </li>
@@ -98,7 +98,7 @@ export default function FreeErpPage() {
 
           <h2 id="rakna">Räkna på fem år</h2>
           <p>
-            Kalkylatorn jämför det som skiljer: driften av GAWD|ERP mot licenser per användare. Siffrorna är exempel.
+            Kalkylatorn jämför det som skiljer: driften av gawd|ERP mot licenser per användare. Siffrorna är exempel.
             Byt till era egna, till exempel priset i en offert ni har fått.
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function FreeErpPage() {
 
           <h2>Det ska ni också väga in</h2>
           <p>
-            Kostnaden är inte allt. GAWD|ERP är i ett tidigt skede och har ännu inte använts i skarp drift, ni ansvarar
+            Kostnaden är inte allt. gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift, ni ansvarar
             själva för servern och backupen, och projektet byggs i dag av en person. Läs om{" "}
             <Link href="/oppen-kallkod/#risker">riskerna med ett affärssystem med öppen källkod</Link> och hur ni
             hanterar dem.
@@ -132,7 +132,7 @@ export default function FreeErpPage() {
           ))}
         </div>
       </div>
-      <CtaBand title="Prova utan att betala något" text="Installera GAWD|ERP på en server och läs in era egna artiklar.">
+      <CtaBand title="Prova utan att betala något" text="Installera gawd|ERP på en server och läs in era egna artiklar.">
         <div className="btnRow">
           <Link href="/kom-igang/" className="btn btnPrimary">
             Kom igång gratis

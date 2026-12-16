@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatKr } from "@/lib/calc";
+import { withBrand } from "./Brand";
 import { TCO_EXAMPLE, YEARS, tco, type TcoInput, type TcoLine } from "@/lib/tco";
 import styles from "./CostCalculator.module.css";
 
@@ -42,12 +43,12 @@ export function CostCalculator() {
         ))}
       </form>
       <div className={styles.results} aria-live="polite">
-        <Column title={`GAWD|ERP, ${YEARS} år`} lines={result.navErp.lines} total={result.navErp.total} />
+        <Column title={`gawd|ERP, ${YEARS} år`} lines={result.navErp.lines} total={result.navErp.total} />
         <Column title={`Licenser, ${YEARS} år`} lines={result.licensed.lines} total={result.licensed.total} />
         <p className={styles.difference}>
           {result.difference >= 0
-            ? `Skillnad på ${YEARS} år: ${formatKr(result.difference)} lägre med GAWD|ERP.`
-            : `Skillnad på ${YEARS} år: ${formatKr(-result.difference)} högre med GAWD|ERP.`}
+            ? `Skillnad på ${YEARS} år: ${formatKr(result.difference)} lägre med gawd|ERP.`
+            : `Skillnad på ${YEARS} år: ${formatKr(-result.difference)} högre med gawd|ERP.`}
         </p>
       </div>
     </div>
@@ -57,7 +58,7 @@ export function CostCalculator() {
 function Column({ title, lines, total }: { title: string; lines: TcoLine[]; total: number }) {
   return (
     <table className={styles.table}>
-      <caption>{title}</caption>
+      <caption>{withBrand(title)}</caption>
       <tbody>
         {lines.map((l) => (
           <tr key={l.label}>

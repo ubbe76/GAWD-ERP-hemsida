@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -9,7 +10,7 @@ import { breadcrumbs } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Open source ERP på svenska: licens, kod och kontroll",
   description:
-    "GAWD|ERP är ett affärssystem med öppen källkod (open source) under GPL-3.0-or-later. Det betyder ingen licenskostnad, ingen inlåsning och er egen data.",
+    "gawd|ERP är ett affärssystem med öppen källkod (open source) under GPL-3.0-or-later. Det betyder ingen licenskostnad, ingen inlåsning och er egen data.",
 };
 
 export default function OpenSourcePage() {
@@ -19,14 +20,14 @@ export default function OpenSourcePage() {
       <PageHero
         eyebrow="Öppen källkod"
         title="Ert affärssystem. Er data. Er kod."
-        lead="GAWD|ERP är fri programvara med öppen källkod, på engelska open source. Här är vad det betyder för ett företag — utan juridiska omvägar."
+        lead="gawd|ERP är fri programvara med öppen källkod, på engelska open source. Här är vad det betyder för ett företag — utan juridiska omvägar."
       />
       <div className="container">
         <div className="prose">
           {/* The definition first, written to be quoted as is. */}
           <p>
             Ett affärssystem med öppen källkod är ett affärssystem vars källkod är offentlig och vars licens låter
-            företaget använda, läsa, ändra och dela programmet utan licensavgift. GAWD|ERP sprids under{" "}
+            företaget använda, läsa, ändra och dela programmet utan licensavgift. gawd|ERP sprids under{" "}
             <strong>GNU General Public License version 3 eller senare</strong> (GPL-3.0-or-later), © 2026 Urban
             Källefors. Det betyder att ni kan köra det i hela företaget med hur många användare som helst, och att
             koden och datan finns kvar hos er oavsett vad som händer med projektet.
@@ -39,7 +40,7 @@ export default function OpenSourcePage() {
 
           <h2>Vad ni får göra</h2>
           <ul>
-            <li>Använda GAWD|ERP i hela företaget, med hur många användare som helst, utan att betala licens.</li>
+            <li>Använda gawd|ERP i hela företaget, med hur många användare som helst, utan att betala licens.</li>
             <li>Läsa all källkod och se exakt hur saldon, kalkyler och bokföring räknas.</li>
             <li>Ändra systemet efter era behov — själva eller med hjälp av vem ni vill.</li>
             <li>
@@ -78,7 +79,7 @@ export default function OpenSourcePage() {
           <h2 id="risker">Riskerna, och hur ni hanterar dem</h2>
           <ul>
             <li>
-              <strong>Projektet är ungt.</strong> GAWD|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Prova i
+              <strong>Projektet är ungt.</strong> gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Prova i
               demon och med era egna artiklar innan ni bestämmer er.
             </li>
             <li>
@@ -87,7 +88,7 @@ export default function OpenSourcePage() {
             </li>
             <li>
               <strong>Ni ansvarar för driften.</strong> Servern, säkerhetsuppdateringarna och backupen är era, och det
-              är ni som ser till att backupen fungerar. GAWD|ERP har färdiga skript för nattlig backup och en krypterad
+              är ni som ser till att backupen fungerar. gawd|ERP har färdiga skript för nattlig backup och en krypterad
               kopia utanför servern.
             </li>
             <li>
@@ -97,7 +98,7 @@ export default function OpenSourcePage() {
           </ul>
 
           <h2>Så bedömer ni ett affärssystem med öppen källkod</h2>
-          <p>Frågorna gäller vilket system ni än tittar på. Svaren för GAWD|ERP står efter varje punkt.</p>
+          <p>Frågorna gäller vilket system ni än tittar på. Svaren för gawd|ERP står efter varje punkt.</p>
           <ul>
             <li>
               <strong>Är licensen tydlig och fri?</strong> GPL-3.0-or-later, utan betalda moduler eller funktioner som
@@ -137,15 +138,17 @@ export default function OpenSourcePage() {
 
           <h2>Bakgrunden</h2>
           <p>
-            GAWD|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning,
+            gawd|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning,
             planering, offerter, IT och konstruktion. Målet är ett system som täcker kärnflödet från artikel till kalkyl och bokföring —
             utan den komplexitet som gör stora affärssystem tunga att införa och dyra att äga.{" "}
             <Link href="/om/">Mer om projektet</Link>.
           </p>
 
-          <h2 id="hjalp-till">Hjälp till att göra GAWD|ERP bättre</h2>
+          <h2 id="hjalp-till">
+            Hjälp till att göra <Brand /> bättre
+          </h2>
           <p>
-            GAWD|ERP är ett ungt projekt, och det blir bättre av att fler provar det. Ni behöver inte kunna programmera
+            gawd|ERP är ett ungt projekt, och det blir bättre av att fler provar det. Ni behöver inte kunna programmera
             för att hjälpa till: berätta hur ert företag arbetar, vad ni saknar eller vad som var svårt att förstå.
             Felrapporter, frågor och förslag är lika välkomna som kod —{" "}
             <a href={SITE.newIssueUrl}>skapa ett ärende på GitHub</a>. Säkerhetsbrister rapporteras däremot{" "}

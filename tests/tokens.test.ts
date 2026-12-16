@@ -66,7 +66,7 @@ describe("temakontraktet", () => {
   });
 
   it("varje var(--x) som hemsidan använder är definierad", () => {
-    const defined = new Set<string>(["--font-space-grotesk", "--font-figtree"]);
+    const defined = new Set<string>(["--font-space-grotesk", "--font-figtree", "--font-poppins-brand"]);
     for (const css of [tokensCss, siteCss]) for (const m of css.matchAll(/(--[\w-]+)\s*:/g)) defined.add(m[1]!);
     const missing: string[] = [];
     for (const file of OUR_CSS) {

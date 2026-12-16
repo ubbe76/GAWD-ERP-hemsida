@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { withBrand } from "./Brand";
 import { CodeBlock } from "./CodeBlock";
 import styles from "./StepList.module.css";
 
@@ -22,7 +23,7 @@ export function StepList({ steps, label, className }: { steps: Step[]; label: st
             {i + 1}
           </span>
           <div className={styles.stepBody}>
-            <h3>{step.title}</h3>
+            <h3>{withBrand(step.title)}</h3>
             <p>{step.text}</p>
             {step.code && <CodeBlock code={step.code} label={step.codeLabel} />}
             {step.more && <div className={styles.more}>{step.more}</div>}

@@ -11,7 +11,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Färdplan",
   description:
-    "Det här byggs härnäst i GAWD|ERP: de öppna förslagen på GitHub, sorterade efter prioritet. Kommentera ett förslag eller föreslå en egen funktion.",
+    "Det här byggs härnäst i gawd|ERP: de öppna förslagen på GitHub, sorterade efter prioritet. Kommentera ett förslag eller föreslå en egen funktion.",
 };
 
 const GROUPS: { priority: RoadmapPriority | null; title: string }[] = [
@@ -59,7 +59,7 @@ export default async function RoadmapPage() {
       <PageHero
         eyebrow="Färdplan"
         title="Det här byggs härnäst"
-        lead="De öppna förslagen på GitHub, sorterade efter prioritet. Här står inga datum: GAWD|ERP byggs av en person, och ordningen kan ändras när en användare behöver något."
+        lead="De öppna förslagen på GitHub, sorterade efter prioritet. Här står inga datum: gawd|ERP byggs av en person, och ordningen kan ändras när en användare behöver något."
       />
       <div className="container pageEnd">
         <div className="prose">

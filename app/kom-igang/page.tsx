@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Kom igång: installera med ett kommando",
   description:
-    "Installera GAWD|ERP på en egen Ubuntu- eller Debian-server, en Mac, Proxmox VE eller en Synology NAS med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
+    "Installera gawd|ERP på en egen Ubuntu- eller Debian-server, en Mac, Proxmox VE eller en Synology NAS med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
 };
 
 // Installationsskriptet (scripts/installera.sh i Nav-ERP, från version
@@ -43,7 +43,7 @@ const STEPS: Step[] = [
     text: (
       <>
         På en ny Ubuntu- eller Debian-server installerar det första kommandot Docker (hoppa över det om Docker redan
-        finns). GAWD|ERP körs av ett eget konto, här <code>naverp</code> — inte root och inte ert personliga konto. Det
+        finns). gawd|ERP körs av ett eget konto, här <code>naverp</code> — inte root och inte ert personliga konto. Det
         äger koden, <code>.env</code> och säkerhetskopiorna. Lägg bara det kontot i gruppen <code>docker</code>:
         medlemskap där är i praktiken root-behörighet på servern.
       </>
@@ -54,7 +54,7 @@ const STEPS: Step[] = [
     more: (
       <>
         <p>Skapa sedan kontot:</p>
-        <CodeBlock code={'sudo adduser --disabled-password --gecos "GAWD|ERP" naverp && sudo usermod -aG docker naverp'} />
+        <CodeBlock code={'sudo adduser --disabled-password --gecos "gawd|ERP" naverp && sudo usermod -aG docker naverp'} />
       </>
     ),
   },
@@ -67,7 +67,7 @@ const STEPS: Step[] = [
         värden i <code>.env</code> — så länge de är tomma vägrar Docker Compose starta:{" "}
         <code>POSTGRES_PASSWORD</code>, databasens lösenord (<code>openssl rand -hex 24</code>),{" "}
         <code>JWT_SECRET</code>, som signerar inloggningarna (<code>openssl rand -hex 32</code>), och{" "}
-        <code>SECRETS_KEY</code>, som krypterar API-nycklar och lösenord som sparas i GAWD (
+        <code>SECRETS_KEY</code>, som krypterar API-nycklar och lösenord som sparas i gawd (
         <code>openssl rand -hex 32</code>) — spara en kopia av den utanför servern. Sätt också{" "}
         <code>WEB_ORIGIN</code> till adressen användarna når webben på, t.ex. <code>http://er-server:3000</code>.
         Lämna NEXT_PUBLIC_API_URL tom — webben skickar själv vidare anropen till API:et. Kör ni utan HTTPS i ett
@@ -107,7 +107,7 @@ const STEPS: Step[] = [
         Användarna behöver bara port 3000 — eller hellre en omvänd proxy med HTTPS framför den. Databasen och API:et
         lyssnar redan bara på servern själv. Ändra inte det i <code>docker-compose.yml</code>: Docker går förbi
         brandväggen ufw, så en port som publiceras på alla nätverk blir nåbar från internet även om brandväggen
-        säger stängt. Ska GAWD|ERP nås hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur
+        säger stängt. Ska gawd|ERP nås hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur
         med Tailscale, NetBird och Twingate.
       </>
     ),
@@ -121,14 +121,14 @@ export default function GetStartedPage() {
       <PageHero
         eyebrow="Kom igång"
         title="Från tom server till inloggad"
-        lead="GAWD|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server, en Mac, Proxmox VE eller en Synology NAS installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
+        lead="gawd|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server, en Mac, Proxmox VE eller en Synology NAS installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
       />
 
       <div className="container">
         <div className={styles.notice} role="note" aria-label="Ännu inte redo för produktion">
           <FlaskConical size={22} aria-hidden className={styles.noticeIcon} />
           <p>
-            <strong>Ännu inte redo för produktion.</strong> GAWD|ERP är under aktiv utveckling. Prova och utvärdera
+            <strong>Ännu inte redo för produktion.</strong> gawd|ERP är under aktiv utveckling. Prova och utvärdera
             gärna, men använd det ännu inte som ert enda affärssystem eller för er skarpa bokföring. Funktioner kan
             ändras mellan versioner, och det finns säkert fel vi inte har hittat än. Hittar ni ett,{" "}
             <a href={SITE.newIssueUrl}>berätta gärna</a>.
@@ -178,7 +178,7 @@ export default function GetStartedPage() {
           <p>Logga in på servern och klistra in:</p>
           <CodeBlock code={INSTALL_COMMAND} />
           <p>
-            Skriptet frågar bara vilken adress användarna ska öppna GAWD|ERP på — förvalet är serverns adress i ert
+            Skriptet frågar bara vilken adress användarna ska öppna gawd|ERP på — förvalet är serverns adress i ert
             nätverk — och gör sedan resten:
           </p>
           <ul className={styles.list}>
@@ -186,17 +186,17 @@ export default function GetStartedPage() {
             <li>
               skapar servicekontot <code>naverp</code> och inställningsfilen med nya slumpade lösenord och nycklar,
             </li>
-            <li>hämtar det färdigbyggda programmet och startar GAWD|ERP — första starten tar några minuter,</li>
+            <li>hämtar det färdigbyggda programmet och startar gawd|ERP — första starten tar några minuter,</li>
             <li>lägger upp en säkerhetskopia av databasen varje natt.</li>
           </ul>
           <p>
             När det är klart visar skriptet adressen och en <strong>engångskod</strong>. Öppna adressen, skapa det
-            första kontot med koden — det blir administratör — och följ Kom igång inne i GAWD|ERP. Skriptet visar
+            första kontot med koden — det blir administratör — och följ Kom igång inne i gawd|ERP. Skriptet visar
             också en <strong>krypteringsnyckel</strong>: spara den i en lösenordshanterare, utanför servern. En
             återställning på en ny server behöver den.
           </p>
           <p>
-            GAWD|ERP installeras för ert lokala nätverk, och skriptet öppnar ingenting mot internet. Ska det nås
+            gawd|ERP installeras för ert lokala nätverk, och skriptet öppnar ingenting mot internet. Ska det nås
             hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur med Tailscale, NetBird och
             Twingate. Vill ni läsa skriptet innan det körs, ladda ner det och läs det (<code>q</code> avslutar):
           </p>
@@ -206,7 +206,7 @@ export default function GetStartedPage() {
           <h3 id="nav" className={styles.h3}>
             Kommandot nav
           </h3>
-          <p>Efter installationen sköts GAWD|ERP på servern med kommandot nav:</p>
+          <p>Efter installationen sköts gawd|ERP på servern med kommandot nav:</p>
           <ul className={styles.list}>
             <li>
               <code>sudo nav status</code> — version, adress, läget och senaste säkerhetskopian
@@ -235,13 +235,13 @@ export default function GetStartedPage() {
             På Mac
           </h2>
           <p>
-            På en Mac med Apple-processor eller Intel installeras GAWD|ERP med ett kommando i Terminal. Kör det som det
-            konto GAWD|ERP ska höra till, utan <code>sudo</code>:
+            På en Mac med Apple-processor eller Intel installeras gawd|ERP med ett kommando i Terminal. Kör det som det
+            konto gawd|ERP ska höra till, utan <code>sudo</code>:
           </p>
           <CodeBlock code={MAC_COMMAND} />
           <ul className={styles.list}>
             <li>
-              GAWD|ERP körs i Docker Desktop. Saknas det erbjuder skriptet att hämta och installera det — svarar ni ja
+              gawd|ERP körs i Docker Desktop. Saknas det erbjuder skriptet att hämta och installera det — svarar ni ja
               godkänner ni Dockers villkor, och Macen frågar efter kontots lösenord. Docker Desktop är gratis för
               företag med färre än 250 anställda och under 10 miljoner USD i omsättning.
             </li>
@@ -251,12 +251,12 @@ export default function GetStartedPage() {
               <code>nav status</code> och <code>nav uppdatera</code>.
             </li>
             <li>
-              Docker Desktop och GAWD|ERP startar när ni loggar in på Macen, och skriptet erbjuder att hålla Macen
+              Docker Desktop och gawd|ERP startar när ni loggar in på Macen, och skriptet erbjuder att hålla Macen
               vaken på ström. Ska Macen klara sig själv efter en omstart behövs automatisk inloggning.
             </li>
             <li>
               Frågar Macen om Docker får ta emot anslutningar, svara Tillåt — annars når de andra datorerna inte
-              GAWD|ERP.
+              gawd|ERP.
             </li>
           </ul>
           <p>
@@ -270,7 +270,7 @@ export default function GetStartedPage() {
             På Proxmox VE
           </h2>
           <p>
-            Har ni en server med Proxmox VE (version 8 eller senare) installeras GAWD|ERP i en egen LXC. Kör
+            Har ni en server med Proxmox VE (version 8 eller senare) installeras gawd|ERP i en egen LXC. Kör
             kommandot i serverns skal i Proxmox webbgränssnitt (servern under Datacenter, sedan Shell):
           </p>
           <CodeBlock code={PROXMOX_COMMAND} />
@@ -281,7 +281,7 @@ export default function GetStartedPage() {
               GB disk, som startar med servern.
             </li>
             <li>
-              Sedan installerar det GAWD|ERP i LXC:n med samma skript som på en server och visar adressen,
+              Sedan installerar det gawd|ERP i LXC:n med samma skript som på en server och visar adressen,
               engångskoden och krypteringsnyckeln.
             </li>
             <li>
@@ -304,14 +304,14 @@ export default function GetStartedPage() {
             På Synology NAS
           </h2>
           <p>
-            På en Synology med DSM 7.2 eller senare, Container Manager och minst 2 GB minne installeras GAWD|ERP med
+            På en Synology med DSM 7.2 eller senare, Container Manager och minst 2 GB minne installeras gawd|ERP med
             ett kommando över SSH. Installera Container Manager i Package Center och öppna det en gång, slå på SSH
             under Control Panel → Terminal &amp; SNMP, logga in som administratör och kör:
           </p>
           <CodeBlock code={SYNOLOGY_COMMAND} />
           <ul className={styles.list}>
             <li>
-              Skriptet frågar efter adressen användarna ska öppna GAWD|ERP på, installerar i den delade mappen{" "}
+              Skriptet frågar efter adressen användarna ska öppna gawd|ERP på, installerar i den delade mappen{" "}
               <code>docker</code> och visar till sist adressen, engångskoden och krypteringsnyckeln.
             </li>
             <li>
@@ -319,7 +319,7 @@ export default function GetStartedPage() {
               hur. Lägg också till mappen med säkerhetskopiorna i Hyper Backup till en extern disk eller molntjänst.
             </li>
             <li>
-              Kommandot nav körs med sudo över SSH, till exempel <code>sudo nav status</code>. GAWD|ERP startar av sig
+              Kommandot nav körs med sudo över SSH, till exempel <code>sudo nav status</code>. gawd|ERP startar av sig
               självt när NAS:en startar.
             </li>
           </ul>
@@ -346,7 +346,7 @@ export default function GetStartedPage() {
             På Windows
           </h2>
           <p>
-            GAWD|ERP går också att köra på en Windows-dator med Docker Desktop och WSL 2 — samma containrar som på en
+            gawd|ERP går också att köra på en Windows-dator med Docker Desktop och WSL 2 — samma containrar som på en
             Linux-server. Det är ännu inte testat i projektet, så se det som ett sätt att prova och utvärdera.
           </p>
           <ul className={styles.list}>
@@ -416,7 +416,7 @@ export default function GetStartedPage() {
             Avinstallera
           </h2>
           <p>
-            När GAWD|ERP avinstalleras raderas databasen. Bokföringslagen kräver att räkenskapsinformationen sparas i
+            När gawd|ERP avinstalleras raderas databasen. Bokföringslagen kräver att räkenskapsinformationen sparas i
             sju år, så ladda först ner en sista säkerhetskopia under System → Säkerhetskopiering och en SIE-fil för
             varje räkenskapsår under Ekonomi → SIE-filer. Spara dem utanför servern tillsammans med
             krypteringsnyckeln.
@@ -441,7 +441,7 @@ export default function GetStartedPage() {
           </ul>
           <p>
             Alla kommandon står i manualen under{" "}
-            <Link href="/hjalp/drift-utveckling/#avinstallera-gawd">Avinstallera GAWD</Link>.
+            <Link href="/hjalp/drift-utveckling/#avinstallera-gawd">Avinstallera gawd</Link>.
           </p>
         </section>
       </div>

@@ -23,21 +23,21 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         id: "redo-for-produktion",
-        question: "Är GAWD|ERP redo att användas i skarp drift?",
+        question: "Är gawd|ERP redo att användas i skarp drift?",
         answer:
-          "Inte än. GAWD|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Datamodell, API och arbetsflöden kan ändras mellan versioner. Prova det med exempeldata eller era egna artiklar, men använd det ännu inte för riktig bokföring, lön eller fakturering.",
+          "Inte än. gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Datamodell, API och arbetsflöden kan ändras mellan versioner. Prova det med exempeldata eller era egna artiklar, men använd det ännu inte för riktig bokföring, lön eller fakturering.",
         more: { href: "/versioner/", label: "Vad som är nytt i varje version" },
       },
       {
         id: "vem",
-        question: "Vem står bakom GAWD|ERP?",
+        question: "Vem står bakom gawd|ERP?",
         answer:
-          "GAWD|ERP byggs av Urban Källefors, som arbetar med inköp, tillverkning, lager och kalkyl i ett tillverkande företag. Projektet är öppen källkod, och vem som helst kan läsa koden, rapportera fel och föreslå ändringar på GitHub.",
-        more: { href: "/om/", label: "Om GAWD|ERP" },
+          "gawd|ERP byggs av Urban Källefors, som arbetar med inköp, tillverkning, lager och kalkyl i ett tillverkande företag. Projektet är öppen källkod, och vem som helst kan läsa koden, rapportera fel och föreslå ändringar på GitHub.",
+        more: { href: "/om/", label: "Om gawd|ERP" },
       },
       {
         id: "vad-kostar-det",
-        question: "Vad kostar GAWD|ERP?",
+        question: "Vad kostar gawd|ERP?",
         answer:
           "Licensen kostar 0 kr för alla användare och alla delar av systemet. Det som kostar är en server, extern backup och tiden för installation och drift.",
         more: { href: "/gratis-affarssystem/", label: "Räkna på fem år" },
@@ -65,7 +65,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "var-lagras-data",
         question: "Var lagras vår data?",
         answer:
-          "På er egen server, i en PostgreSQL-databas som bara ni når. Ingenting skickas till projektet. GAWD|ERP kontaktar andra tjänster bara om ni själva ställer in det: en e-postserver för utskick, en fraktförmedlare (Sendify, nShift eller Shipmondo) och lagringen för den externa backupen.",
+          "På er egen server, i en PostgreSQL-databas som bara ni når. Ingenting skickas till projektet. gawd|ERP kontaktar andra tjänster bara om ni själva ställer in det: en e-postserver för utskick, en fraktförmedlare (Sendify, nShift eller Shipmondo) och lagringen för den externa backupen.",
       },
       {
         id: "backup",
@@ -90,9 +90,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "mobil",
-        question: "Fungerar GAWD|ERP på mobilen?",
+        question: "Fungerar gawd|ERP på mobilen?",
         answer:
-          "Ja, i webbläsaren. En telefon och en surfplatta öppnar GAWD:s mobildel med inleverans, utleverans, inköps-, kund- och tillverkningsorder, artikel och saldo, flytt, rapportering och stämpling av arbeten. På surfplattan står listan bredvid ordern. Vem som får öppna resten av GAWD väljs per användare och enhet. Det finns ingen app i appbutikerna, men GAWD kan läggas på hemskärmen. Närvaro stämplas på stämpelterminalen i verkstaden, som också fungerar på en surfplatta, och på telefonen bara för användare som har fått det valt.",
+          "Ja, i webbläsaren. En telefon och en surfplatta öppnar gawds mobildel med inleverans, utleverans, inköps-, kund- och tillverkningsorder, artikel och saldo, flytt, rapportering och stämpling av arbeten. På surfplattan står listan bredvid ordern. Vem som får öppna resten av gawd väljs per användare och enhet. Det finns ingen app i appbutikerna, men gawd kan läggas på hemskärmen. Närvaro stämplas på stämpelterminalen i verkstaden, som också fungerar på en surfplatta, och på telefonen bara för användare som har fått det valt.",
       },
     ],
   },
@@ -121,9 +121,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "integrationer",
-        question: "Kan GAWD|ERP kopplas till andra system?",
+        question: "Kan gawd|ERP kopplas till andra system?",
         answer:
-          "Ja, genom API:t, där externa system loggar in med egna API-klienter och bara får de rättigheter ni ger dem, till exempel en produktkonfigurator som lägger offerter. Ett tillägg kan dessutom få händelser som webhooks och visa egna sidor och flikar i GAWD|ERP. Dessutom kan GAWD|ERP läsa och skriva standardfiler: SIE 4 till revisorn, PAXml till lönesystemet och bankens filer för in- och utbetalningar.",
+          "Ja, genom API:t, där externa system loggar in med egna API-klienter och bara får de rättigheter ni ger dem, till exempel en produktkonfigurator som lägger offerter. Ett tillägg kan dessutom få händelser som webhooks och visa egna sidor och flikar i gawd|ERP. Dessutom kan gawd|ERP läsa och skriva standardfiler: SIE 4 till revisorn, PAXml till lönesystemet och bankens filer för in- och utbetalningar.",
         more: { href: "/hjalp/system/#integrationer", label: "Integrationer i manualen" },
       },
     ],
@@ -140,7 +140,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "personuppgifter",
-        question: "Vilka personuppgifter lagrar GAWD|ERP, och vem ansvarar för dem?",
+        question: "Vilka personuppgifter lagrar gawd|ERP, och vem ansvarar för dem?",
         answer:
           "Personalregistret har namn, kontaktuppgifter, personnummer, lön och anställningsform. Dessutom lagras stämplingar, tidrapporter och frånvaro, och frånvaron kan omfatta sjukfrånvaro, som är en känslig uppgift. Kunders och leverantörers kontaktpersoner och användarnas e-postadresser finns också. Allt ligger på er egen server, så det är ert företag som är personuppgiftsansvarigt. Personalregistret syns bara för administratörer och för arbetsledare med behörigheten Tillverkning. En anställd kan markeras som inaktiv, men det finns ännu ingen funktion för att radera eller anonymisera en anställds uppgifter.",
         more: { href: "/hjalp/personal-tid/", label: "Personalregistret i manualen" },

@@ -19,8 +19,8 @@ const SOURCE_ID = () => id("source");
 
 const AUTHOR = { name: "Urban Källefors", profileUrl: "https://github.com/ubbe76" };
 
-/** Ways people write the name — so "GAWD ERP" or the old name Nav|ERP (until 0.8.48) resolve to the same thing. */
-const ALTERNATE_NAMES = ["GAWD ERP", "gawd | ERP", "Nav|ERP", "NavERP", "Nav-ERP", "Nav ERP"];
+/** Ways people write the name — so "gawd ERP" or the old name Nav|ERP (until 0.8.48) resolve to the same thing. */
+const ALTERNATE_NAMES = ["gawd ERP", "gawd | ERP", "Nav|ERP", "NavERP", "Nav-ERP", "Nav ERP"];
 
 /** WebSite, the project as an organization and the person behind it — on every page, from the root layout. */
 export function siteGraph() {

@@ -32,10 +32,10 @@ test("navet och värdena syns utan JavaScript", async ({ browser }) => {
   await context.close();
 });
 
-test("startsidan säger att GAWD|ERP är en tidig version, mellan sidhuvudet och heron", async ({ page }) => {
+test("startsidan säger att gawd|ERP är en tidig version, mellan sidhuvudet och heron", async ({ page }) => {
   await page.goto("/");
   const notice = page.getByRole("region", { name: "Tidig version" });
-  await expect(notice).toContainText(`GAWD|ERP ${RELEASES[0]!.version} finns som öppen källkod`);
+  await expect(notice).toContainText(`gawd|ERP ${RELEASES[0]!.version} finns som öppen källkod`);
   await expect(notice.getByRole("link", { name: "på GitHub" })).toHaveAttribute("href", "https://github.com/ubbe76/GAWD-ERP");
   await expect(notice.getByRole("link", { name: "se vad som är nytt" })).toHaveAttribute("href", /\/versioner\/$/);
   await expect(notice).toContainText("ännu inte är redo för skarp drift");
@@ -54,10 +54,10 @@ test("meddelandet om den tidiga versionen syns utan JavaScript", async ({ browse
   await context.close();
 });
 
-test("startsidan förklarar vad GAWD|ERP är, med den senaste versionen", async ({ page }) => {
+test("startsidan förklarar vad gawd|ERP är, med den senaste versionen", async ({ page }) => {
   await page.goto("/");
-  const definition = page.getByRole("region", { name: "Vad är GAWD|ERP?" });
-  await expect(definition).toContainText("GAWD|ERP är ett affärssystem (ERP) med öppen källkod");
+  const definition = page.getByRole("region", { name: "Vad är gawd|ERP?" });
+  await expect(definition).toContainText("gawd|ERP är ett affärssystem (ERP) med öppen källkod");
   await expect(definition).toContainText(`senaste version är ${RELEASES[0]!.version}`);
-  await expect(definition).toContainText("Namnet GAWD uttalas /ɡɑːd/");
+  await expect(definition).toContainText("Namnet gawd uttalas /ɡɑːd/");
 });

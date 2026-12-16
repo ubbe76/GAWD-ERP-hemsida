@@ -112,7 +112,7 @@ export default async function AreaPage({ params }: Props) {
       </nav>
       <CtaBand
         title="Prova med era egna artiklar"
-        text="Installera GAWD|ERP på en server, läs in era artiklar från CSV och se hur det fungerar för just er."
+        text="Installera gawd|ERP på en server, läs in era artiklar från CSV och se hur det fungerar för just er."
       >
         <div className="btnRow">
           <Link href="/kom-igang/" className="btn btnPrimary">

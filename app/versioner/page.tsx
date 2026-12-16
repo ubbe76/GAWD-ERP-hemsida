@@ -10,7 +10,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Versioner och ändringslogg",
   description:
-    "Vad som är nytt i varje version av GAWD|ERP, vad som har ändrats och vad som kräver en åtgärd när ni uppdaterar er installation.",
+    "Vad som är nytt i varje version av gawd|ERP, vad som har ändrats och vad som kräver en åtgärd när ni uppdaterar er installation.",
 };
 
 // `code` spans in the release texts are written with backticks.
@@ -46,7 +46,7 @@ export default function ReleasesPage() {
       <JsonLd data={breadcrumbs([{ name: SITE.name, path: "/" }, { name: "Versioner" }])} />
       <PageHero
         eyebrow="Versioner"
-        title="Vad är nytt i GAWD|ERP"
+        title="Vad är nytt i gawd|ERP"
         lead="Läs avsnittet Kräver åtgärd innan ni uppdaterar — där står det som ändrar siffror ni redan har eller som behöver göras för hand."
       />
       <div className="container pageEnd">
@@ -56,7 +56,7 @@ export default function ReleasesPage() {
             <code>{"git pull\ndocker compose build --pull\ndocker compose up -d"}</code>
           </pre>
           {/* The release texts stay as they were published. */}
-          <p>GAWD hette Nav fram till version 0.8.48, så de äldre versionerna nedan använder det gamla namnet.</p>
+          <p>gawd hette Nav fram till version 0.8.48, så de äldre versionerna nedan använder det gamla namnet.</p>
           {RELEASES.map((release) => (
             <section key={release.version} className={styles.release} aria-labelledby={`v-${release.version}`}>
               <h2 id={`v-${release.version}`}>

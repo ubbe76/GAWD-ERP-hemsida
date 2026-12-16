@@ -1,4 +1,4 @@
-// Release notes, newest first. One entry per tagged version of GAWD|ERP.
+// Release notes, newest first. One entry per tagged version of gawd|ERP.
 // `breaking` lists what needs action when updating, or changes numbers an
 // installation already shows — it is rendered first and highlighted.
 export interface Release {

@@ -1,0 +1,39 @@
+/* gawd|ERP set like the logo (docs/assets/gawd-erp-logo.svg in the app repo):
+   sizes in em so it follows the heading or paragraph it sits in. Poppins has a
+   larger x-height than Figtree and Space Grotesk, hence "gawd" a little under
+   1em. The name keeps the text colour around it (the logo's near-black
+   --wordmark-color would vanish on a dark band); ERP takes the secondary
+   text colour, which clears AA where the logo's --wordmark-erp does not.
+   Every part stays an inline span: an inline-block would put spaces into a
+   heading's accessible name. */
+.brand {
+  white-space: nowrap;
+  /* An eyebrow or a label is set in capitals; the name is always lower case. */
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.name {
+  font-family: var(--font-brand);
+  font-weight: 500;
+  font-size: 0.94em;
+  letter-spacing: -0.005em;
+}
+
+/* Poppins Medium's "|" at this size is about as tall and thick as the
+   logo's drawn divider. */
+.divider {
+  font-family: var(--font-brand);
+  font-weight: 500;
+  font-size: 0.86em;
+  margin: 0 0.18em 0 0.14em;
+  color: var(--wordmark-divider);
+}
+
+.erp {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}

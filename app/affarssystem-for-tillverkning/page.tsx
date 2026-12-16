@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -36,9 +37,9 @@ export default function ManufacturingErpGuide() {
             filer.
           </p>
           <p>
-            Under varje fråga står vad ni bör kräva, och därefter hur GAWD|ERP klarar det i dag:{" "}
+            Under varje fråga står vad ni bör kräva, och därefter hur <Brand /> klarar det i dag:{" "}
             {all.filter((i) => i.status === "ja").length} av {all.length} punkter finns,{" "}
-            {all.filter((i) => i.status === "delvis").length} finns delvis. GAWD|ERP är i ett tidigt skede, så se svaren som en
+            {all.filter((i) => i.status === "delvis").length} finns delvis. gawd|ERP är i ett tidigt skede, så se svaren som en
             beskrivning av vad som är byggt, inte som ett löfte om skarp drift.
           </p>
         </div>
@@ -65,7 +66,9 @@ export default function ManufacturingErpGuide() {
                     <h3 className={styles.question}>{item.question}</h3>
                     <p>{item.demand}</p>
                     <div className={styles.answer} data-status={item.status}>
-                      <span className={styles.status}>{STATUS_LABELS[item.status]} i GAWD|ERP</span>
+                      <span className={styles.status}>
+                        {STATUS_LABELS[item.status]} i <span className={styles.statusName}>gawd|ERP</span>
+                      </span>
                       <p>
                         {item.navErp}
                         {item.more && (
@@ -104,12 +107,12 @@ export default function ManufacturingErpGuide() {
             </li>
           </ul>
           <p>
-            Fler frågor och svar om GAWD|ERP finns under <Link href="/fragor/">Vanliga frågor</Link>.
+            Fler frågor och svar om gawd|ERP finns under <Link href="/fragor/">Vanliga frågor</Link>.
           </p>
         </div>
       </div>
       <CtaBand
-        title="Ställ frågorna till GAWD|ERP själva"
+        title="Ställ frågorna till gawd|ERP själva"
         text="Klicka runt i demon med påhittad data, eller installera och prova med era egna artiklar."
       >
         <div className="btnRow">

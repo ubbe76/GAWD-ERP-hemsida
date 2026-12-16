@@ -2,7 +2,7 @@
 // environment so one build works on a custom domain and under
 // <user>.github.io/<repo>/ (see next.config.ts and the deploy workflow).
 export const SITE = {
-  name: "GAWD|ERP",
+  name: "gawd|ERP",
   description:
     // Under 160 characters, so search results show it whole.
     "Affärssystem med öppen källkod för svensk tillverkning: lager, inköp, försäljning, tillverkning, kalkyl och bokföring i ett system. Gratis och självhostat.",

@@ -12,25 +12,25 @@ import { bindWebLocallyStep, navEnvStep, usersStep } from "./shared";
 export const TAILSCALE: Guide = {
   slug: "tailscale",
   group: "Säker åtkomst",
-  title: "GAWD|ERP bakom Tailscale",
+  title: "gawd|ERP bakom Tailscale",
   cardTitle: "Tailscale",
   summary:
-    "Enklast att komma igång med: Tailscale ordnar både tunneln och certifikatet, och GAWD|ERP får en https-adress som bara era egna enheter når.",
-  seoTitle: "GAWD|ERP bakom Tailscale med https",
+    "Enklast att komma igång med: Tailscale ordnar både tunneln och certifikatet, och gawd|ERP får en https-adress som bara era egna enheter når.",
+  seoTitle: "gawd|ERP bakom Tailscale med https",
   description:
-    "Så når ni GAWD|ERP bara genom Tailscale: tailscale serve ger https med ett riktigt certifikat, och servern behöver ingen öppen port mot internet.",
+    "Så når ni gawd|ERP bara genom Tailscale: tailscale serve ger https med ett riktigt certifikat, och servern behöver ingen öppen port mot internet.",
   lead:
-    "Tailscale knyter ihop serverns och användarnas enheter i ett privat nät. Med tailscale serve får GAWD|ERP en https-adress med ett riktigt certifikat — utan öppen port, utan egen domän och utan omvänd proxy.",
+    "Tailscale knyter ihop serverns och användarnas enheter i ett privat nät. Med tailscale serve får gawd|ERP en https-adress med ett riktigt certifikat — utan öppen port, utan egen domän och utan omvänd proxy.",
   checked: "2026-12-04",
   needs: [
     <>
-      GAWD|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
+      gawd|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
     </>,
     <>
       Ett Tailscale-konto. Gratisplanen Personal är enligt Tailscale bara till för privat bruk — ett företag behöver
       planen Standard (se <a href="https://tailscale.com/pricing">priserna</a>).
     </>,
-    "Tailscale-appen på varje dator och telefon som ska nå GAWD|ERP.",
+    "Tailscale-appen på varje dator och telefon som ska nå gawd|ERP.",
   ],
   steps: [
     {
@@ -69,7 +69,7 @@ export const TAILSCALE: Guide = {
       trustProxy: "1",
       why: (
         <>
-          <code>TRUST_PROXY=1</code> låter GAWD|ERP se varje användares egen adress i nätet — tailscale serve skickar den
+          <code>TRUST_PROXY=1</code> låter gawd|ERP se varje användares egen adress i nätet — tailscale serve skickar den
           vidare — så att spärren efter 30 felaktiga inloggningar gäller per enhet.
         </>
       ),
@@ -78,7 +78,7 @@ export const TAILSCALE: Guide = {
       title: "Starta tailscale serve",
       text: (
         <>
-          Serve tar emot https på port 443 i ert Tailscale-nät och skickar vidare till GAWD|ERP. Med <code>--bg</code>{" "}
+          Serve tar emot https på port 443 i ert Tailscale-nät och skickar vidare till gawd|ERP. Med <code>--bg</code>{" "}
           ligger det kvar i bakgrunden, även efter en omstart av servern. Första gången kan det ta en stund innan
           certifikatet är hämtat.
         </>
@@ -150,7 +150,7 @@ export const TAILSCALE: Guide = {
           <li>
             Adressen slutar alltid på <code>.ts.net</code>; tailscale serve kan inte använda en egen domän. Vill ni ha{" "}
             <code>erp.foretag.se</code>, gör som i guiderna för <Link href="/guider/netbird/">NetBird</Link> och{" "}
-            <Link href="/guider/twingate/">Twingate</Link> med Caddy framför GAWD|ERP.
+            <Link href="/guider/twingate/">Twingate</Link> med Caddy framför gawd|ERP.
           </li>
           <li>
             Stäng av med <code>sudo tailscale serve --https=443 off</code>. Att slå av https för nätet senare bryter
@@ -177,7 +177,7 @@ export const TAILSCALE: Guide = {
           <ul>
             <li>
               Headscale måste nås av alla enheter, även hemifrån och från telefonen, så den behöver en publik
-              https-adress, t.ex. på en liten VPS. GAWD|ERP behöver fortfarande inte vara öppet mot internet.
+              https-adress, t.ex. på en liten VPS. gawd|ERP behöver fortfarande inte vara öppet mot internet.
             </li>
             <li>
               Enheterna loggar in mot er server i stället för Tailscales: på servern med{" "}
@@ -208,8 +208,8 @@ export const TAILSCALE: Guide = {
       body: (
         <p>
           Tailscale kan också köras som en egen container (avbilden <code>tailscale/tailscale</code> med en
-          serve-konfiguration i <code>TS_SERVE_CONFIG</code>). Då måste GAWD|ERP:s webbcontainer dela nätverk med
-          Tailscale-containern, vilket ändrar GAWD|ERP:s compose-uppsättning och gör felsökningen krångligare.
+          serve-konfiguration i <code>TS_SERVE_CONFIG</code>). Då måste gawd|ERP:s webbcontainer dela nätverk med
+          Tailscale-containern, vilket ändrar gawd|ERP:s compose-uppsättning och gör felsökningen krångligare.
           Installationen direkt på servern ovan är därför att föredra. Se{" "}
           <a href="https://tailscale.com/docs/features/containers/docker/docker-params">Tailscale i Docker</a>.
         </p>

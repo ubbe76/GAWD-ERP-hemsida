@@ -5,7 +5,7 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   "komma-igang": {
     title: "Komma igång: inloggning och navigering",
     description:
-      "Så loggar du in i GAWD|ERP och hittar i menyerna, översikten och listorna: sökning, filter och bläddring, artikelväljaren och de vanliga knapparna.",
+      "Så loggar du in i gawd|ERP och hittar i menyerna, översikten och listorna: sökning, filter och bläddring, artikelväljaren och de vanliga knapparna.",
   },
   artiklar: {
     title: "Artiklar, artikelstruktur och import",
@@ -15,27 +15,27 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   grunddata: {
     title: "Grunddata: villkor, speditörer, enheter",
     description:
-      "Leveransvillkor, betalningsvillkor, speditörer, enheter och kollityper i GAWD|ERP – och hur de används på order, fakturor och frakt.",
+      "Leveransvillkor, betalningsvillkor, speditörer, enheter och kollityper i gawd|ERP – och hur de används på order, fakturor och frakt.",
   },
   importmallar: {
     title: "Importmallar i Excel",
     description:
-      "Excelmallar för alla importer i GAWD|ERP – artiklar, struktur, operationer, kunder, leverantörer, priser och resurser – med förklaring och exempel per kolumn.",
+      "Excelmallar för alla importer i gawd|ERP – artiklar, struktur, operationer, kunder, leverantörer, priser och resurser – med förklaring och exempel per kolumn.",
   },
   tillagg: {
     title: "Tillägg: webhooks, sidor och flikar",
     description:
-      "Så installeras och hanteras tillägg i GAWD|ERP – API-nyckel, rättigheter, signerade webhooks, egna sidor och flikar – och hur man bygger ett eget tillägg.",
+      "Så installeras och hanteras tillägg i gawd|ERP – API-nyckel, rättigheter, signerade webhooks, egna sidor och flikar – och hur man bygger ett eget tillägg.",
   },
   kvalitet: {
     title: "Kvalitet: reklamationer och avvikelser",
     description:
-      "Kundreklamationer, leverantörsavvikelser och interna avvikelser i GAWD|ERP – utredning, kostnader, kopplade dokument och reklamationsrapporten.",
+      "Kundreklamationer, leverantörsavvikelser och interna avvikelser i gawd|ERP – utredning, kostnader, kopplade dokument och reklamationsrapporten.",
   },
   aviseringar: {
     title: "Aviseringar: det som behöver åtgärdas",
     description:
-      "Försenade ordrar, negativa saldon, förfallna fakturor och misslyckade utskick samlade på ett ställe i GAWD|ERP, plus den dagliga sammanställningen via e-post.",
+      "Försenade ordrar, negativa saldon, förfallna fakturor och misslyckade utskick samlade på ett ställe i gawd|ERP, plus den dagliga sammanställningen via e-post.",
   },
   "personal-tid": {
     title: "Personal, scheman och tidrapporter",
@@ -58,19 +58,19 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
       "Resurser och produktionsgrupper, tillverkningsorder, tillverkningsförslag, beläggning och planering per dag, pågående arbete och tidrapporter.",
   },
   mobilen: {
-    title: "Mobilen: GAWD på telefon och surfplatta",
+    title: "Mobilen: gawd på telefon och surfplatta",
     description:
-      "GAWD:s mobildel på telefon och surfplatta: inleverans, utleverans, inköps- och kundorder, artikel och saldo, flytt, rapportering och stämpling av arbeten.",
+      "gawds mobildel på telefon och surfplatta: inleverans, utleverans, inköps- och kundorder, artikel och saldo, flytt, rapportering och stämpling av arbeten.",
   },
   terminal: {
     title: "Stämpelterminalen i verkstaden",
     description:
-      "Så stämplar personalen i GAWD|ERP:s stämpelterminal: identifiera sig, stämpla närvaro (kom/gå), stämpla på tillverkningsorder och ta ut ATF.",
+      "Så stämplar personalen i gawd|ERP:s stämpelterminal: identifiera sig, stämpla närvaro (kom/gå), stämpla på tillverkningsorder och ta ut ATF.",
   },
   lon: {
     title: "Lön: attestering och PAXml-export",
     description:
-      "Lönekoder, frånvaro, övertid och attestering av tid i GAWD|ERP, och hur löneunderlaget exporteras som en PAXml-fil till lönesystemet.",
+      "Lönekoder, frånvaro, övertid och attestering av tid i gawd|ERP, och hur löneunderlaget exporteras som en PAXml-fil till lönesystemet.",
   },
   lager: {
     title: "Lager: saldon, inventering, värdering",
@@ -95,6 +95,6 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   "drift-utveckling": {
     title: "Drift och utveckling: backup och tester",
     description:
-      "Projektstrukturen, testkörning, backup och återställning, GAWD|ERP på Windows och de kända tekniska begränsningarna – för den som driftar eller utvecklar.",
+      "Projektstrukturen, testkörning, backup och återställning, gawd|ERP på Windows och de kända tekniska begränsningarna – för den som driftar eller utvecklar.",
   },
 };

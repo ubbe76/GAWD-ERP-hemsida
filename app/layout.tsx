@@ -11,7 +11,7 @@ import { SITE, absoluteUrl, withBase } from "@/lib/site";
 import { siteGraph } from "@/lib/structured-data";
 import { themeBootScript } from "@/lib/themes";
 
-// The two typefaces live in the repo (app/fonts, SIL Open Font License —
+// The typefaces live in the repo (app/fonts, SIL Open Font License —
 // the licences beside them): next/font/google fetched them from Google at
 // every build, and a bad answer from there failed the Pages build now and
 // then ("next/font/google queries have exactly one entry"). Variable fonts,
@@ -28,6 +28,19 @@ const figtree = localFont({
   weight: "300 900",
   display: "swap",
   variable: "--font-figtree",
+});
+
+// The name gawd|ERP set like the logo (components/Brand.tsx): Poppins Medium
+// for "gawd" and Regular for "ERP", the logo's own faces, cut down to just
+// those letters and the bar (pyftsubset --text "gawd|" and "ERP", under
+// 1 kB each — OFL, licence beside).
+const poppinsBrand = localFont({
+  src: [
+    { path: "./fonts/Poppins-Medium-gawd.woff2", weight: "500" },
+    { path: "./fonts/Poppins-Regular-ERP.woff2", weight: "400" },
+  ],
+  display: "swap",
+  variable: "--font-poppins-brand",
 });
 
 export const metadata: Metadata = {
@@ -48,7 +61,7 @@ export const metadata: Metadata = {
         url: absoluteUrl(`/screenshots/${OG_IMAGE.file}`),
         width: OG_IMAGE.width,
         height: OG_IMAGE.height,
-        alt: "Översikten i GAWD|ERP",
+        alt: "Översikten i gawd|ERP",
       },
     ],
   },
@@ -71,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <JsonLd data={siteGraph()} />
       </head>
-      <body suppressHydrationWarning className={`${spaceGrotesk.variable} ${figtree.variable}`}>
+      <body suppressHydrationWarning className={`${spaceGrotesk.variable} ${figtree.variable} ${poppinsBrand.variable}`}>
         <a href="#innehall" className="skipLink">
           Hoppa till innehållet
         </a>

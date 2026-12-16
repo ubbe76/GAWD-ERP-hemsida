@@ -11,26 +11,26 @@ import { bindWebLocallyStep, caddySteps, navEnvStep, usersStep } from "./shared"
 export const NETBIRD: Guide = {
   slug: "netbird",
   group: "Säker åtkomst",
-  title: "GAWD|ERP bakom NetBird",
+  title: "gawd|ERP bakom NetBird",
   cardTitle: "NetBird",
   summary:
-    "NetBird är öppen källkod och kan köras helt på egna servrar. Med Caddy får GAWD|ERP er egen adress, t.ex. gawd.foretag.se, som bara nås genom NetBird.",
-  seoTitle: "GAWD|ERP bakom NetBird med egen domän",
+    "NetBird är öppen källkod och kan köras helt på egna servrar. Med Caddy får gawd|ERP er egen adress, t.ex. gawd.foretag.se, som bara nås genom NetBird.",
+  seoTitle: "gawd|ERP bakom NetBird med egen domän",
   description:
-    "Så når ni GAWD|ERP bara genom NetBird: Caddy ger https med ert eget domännamn och ett certifikat via DNS, utan någon öppen port mot internet.",
+    "Så når ni gawd|ERP bara genom NetBird: Caddy ger https med ert eget domännamn och ett certifikat via DNS, utan någon öppen port mot internet.",
   lead:
-    "NetBird bygger ett privat nät av WireGuard-tunnlar mellan serverns och användarnas enheter. Caddy framför GAWD|ERP ger https på ert eget domännamn, och namnet pekar på serverns adress i NetBird — utanför nätet leder det ingenstans.",
+    "NetBird bygger ett privat nät av WireGuard-tunnlar mellan serverns och användarnas enheter. Caddy framför gawd|ERP ger https på ert eget domännamn, och namnet pekar på serverns adress i NetBird — utanför nätet leder det ingenstans.",
   checked: "2026-12-04",
   needs: [
     <>
-      GAWD|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
+      gawd|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
     </>,
     <>
       Ett NetBird-konto i molnet (gratis för upp till fem användare, se{" "}
       <a href="https://netbird.io/pricing">priserna</a>) eller en egen NetBird-server.
     </>,
     "En domän ni styr DNS för. Exemplen använder Cloudflare; andra leverantörer fungerar med en annan Caddy-modul.",
-    "NetBird-appen på varje dator och telefon som ska nå GAWD|ERP.",
+    "NetBird-appen på varje dator och telefon som ska nå gawd|ERP.",
   ],
   steps: [
     {
@@ -38,7 +38,7 @@ export const NETBIRD: Guide = {
       text: (
         <>
           Skapa en installationsnyckel under <strong>Setup Keys</strong> i NetBirds konsol, helst för en enda
-          användning, och låt den lägga servern i en grupp, t.ex. <strong>GAWD-server</strong>. Installera sedan NetBird
+          användning, och låt den lägga servern i en grupp, t.ex. <strong>gawd-server</strong>. Installera sedan NetBird
           och anslut med nyckeln. <code>netbird status</code> visar serverns adress i NetBird, t.ex.{" "}
           <code>100.77.12.34</code> — den behövs i nästa steg. Kör ni en egen NetBird-server, lägg till{" "}
           <code>--management-url https://er-netbird-server</code>.
@@ -78,7 +78,7 @@ export const NETBIRD: Guide = {
       trustProxy: "1",
       why: (
         <>
-          <code>TRUST_PROXY=1</code> låter GAWD|ERP se varje användares NetBird-adress — Caddy skriver den i{" "}
+          <code>TRUST_PROXY=1</code> låter gawd|ERP se varje användares NetBird-adress — Caddy skriver den i{" "}
           <code>X-Forwarded-For</code> — så att spärren efter 30 felaktiga inloggningar gäller per enhet.
         </>
       ),
@@ -89,7 +89,7 @@ export const NETBIRD: Guide = {
       bindNote: (
         <>
           Byt namnet och adressen mot era. <code>bind</code> gör att Caddy bara lyssnar på serverns NetBird-adress, så
-          GAWD|ERP inte nås från det lokala nätverket heller.
+          gawd|ERP inte nås från det lokala nätverket heller.
         </>
       ),
     }),
@@ -99,7 +99,7 @@ export const NETBIRD: Guide = {
         <>
           NetBird släpper som förval fram allt mellan alla enheter (policyn <strong>Default</strong>). Skapa under{" "}
           <strong>Access Control → Policies</strong> en policy från gruppen med användarnas enheter, t.ex.{" "}
-          <strong>GAWD-användare</strong>, till <strong>GAWD-server</strong>: protokoll TCP, port 443, en riktning. Ta
+          <strong>gawd-användare</strong>, till <strong>gawd-server</strong>: protokoll TCP, port 443, en riktning. Ta
           bort <strong>Default</strong> först när ni lagt till de policyer ni behöver i övrigt — annars stoppas all
           trafik mellan enheterna.
         </>

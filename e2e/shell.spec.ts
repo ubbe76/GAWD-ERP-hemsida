@@ -32,7 +32,7 @@ test("sidan fungerar utan JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4321/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Översikten i GAWD\|ERP/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Översikten i gawd\|ERP/ })).toBeVisible();
   await context.close();
 });
 
@@ -53,7 +53,7 @@ test("mobilmenyn stängs när man navigerar", async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/kom-igang\/$/);
   await expect(menu).not.toHaveAttribute("open");
   await page.getByLabel("Meny", { exact: true }).click();
-  await page.getByRole("link", { name: "GAWD|ERP, till startsidan" }).click();
+  await page.getByRole("link", { name: "gawd|ERP, till startsidan" }).click();
   await expect(page).toHaveURL(/127\.0\.0\.1:4321\/$/);
   await expect(menu).not.toHaveAttribute("open");
 });
