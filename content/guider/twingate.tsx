@@ -10,26 +10,26 @@ import { bindWebLocallyStep, caddySteps, navEnvStep, usersStep } from "./shared"
 export const TWINGATE: Guide = {
   slug: "twingate",
   group: "Säker åtkomst",
-  title: "Nav|ERP bakom Twingate",
+  title: "GAWD|ERP bakom Twingate",
   cardTitle: "Twingate",
   summary:
-    "Twingate ger åtkomst per resurs i stället för till hela nätet. Nav|ERP läggs upp som en resurs med ert eget namn, och Caddy ger https-certifikatet.",
-  seoTitle: "Nav|ERP bakom Twingate med egen domän",
+    "Twingate ger åtkomst per resurs i stället för till hela nätet. GAWD|ERP läggs upp som en resurs med ert eget namn, och Caddy ger https-certifikatet.",
+  seoTitle: "GAWD|ERP bakom Twingate med egen domän",
   description:
-    "Så når ni Nav|ERP bara genom Twingate: en Connector i ert nätverk, Nav|ERP som resurs med alias och Caddy för https, utan öppna portar mot internet.",
+    "Så når ni GAWD|ERP bara genom Twingate: en Connector i ert nätverk, GAWD|ERP som resurs med alias och Caddy för https, utan öppna portar mot internet.",
   lead:
-    "Twingate släpper fram användarna till enskilda resurser i stället för till hela nätet. En Connector i ert nätverk skickar trafiken vidare, och Nav|ERP nås på ert eget namn — ett namn som bara finns för den som är inloggad i Twingate.",
+    "Twingate släpper fram användarna till enskilda resurser i stället för till hela nätet. En Connector i ert nätverk skickar trafiken vidare, och GAWD|ERP nås på ert eget namn — ett namn som bara finns för den som är inloggad i Twingate.",
   checked: "2026-12-04",
   needs: [
     <>
-      Nav|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
+      GAWD|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
     </>,
     <>
       Ett Twingate-konto. Planen Starter är gratis för upp till fem användare (se{" "}
       <a href="https://www.twingate.com/pricing">priserna</a>).
     </>,
     "En domän ni styr DNS för, för certifikatet. Exemplen använder Cloudflare; andra leverantörer fungerar med en annan Caddy-modul.",
-    "Twingate-appen på varje dator och telefon som ska nå Nav|ERP.",
+    "Twingate-appen på varje dator och telefon som ska nå GAWD|ERP.",
   ],
   steps: [
     {
@@ -84,12 +84,12 @@ export const TWINGATE: Guide = {
       ),
     }),
     {
-      title: "Lägg upp Nav|ERP som resurs",
+      title: "Lägg upp GAWD|ERP som resurs",
       text: (
         <>
           Under <strong>Resources</strong>: lägg till en resurs i ert Remote Network med serverns lokala adress, t.ex.{" "}
           <code>192.168.1.10</code>, och aliaset <code>erp.foretag.se</code>. Begränsa portarna till TCP 443 och
-          blockera UDP och ICMP. Ge sedan en grupp, t.ex. <strong>Nav-användare</strong>, tillgång till resursen —
+          blockera UDP och ICMP. Ge sedan en grupp, t.ex. <strong>GAWD-användare</strong>, tillgång till resursen —
           utan grupp når ingen den.
         </>
       ),

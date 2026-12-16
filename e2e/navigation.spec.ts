@@ -10,7 +10,7 @@ test("till toppen-knappen dyker upp efter scrollning och tar en upp igen", async
   await expect(button).toBeVisible();
   await button.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(page.getByRole("link", { name: "Nav|ERP, till startsidan" })).toBeFocused();
+  await expect(page.getByRole("link", { name: "GAWD|ERP, till startsidan" })).toBeFocused();
   await expect(button).toBeHidden();
 });
 

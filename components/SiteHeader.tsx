@@ -14,7 +14,7 @@ export async function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link href="/" className={styles.brand} aria-label="Nav|ERP, till startsidan">
+        <Link href="/" className={styles.brand} aria-label="GAWD|ERP, till startsidan">
           <Wordmark height={30} />
         </Link>
         <nav className={styles.desktopNav} aria-label="Huvudmeny">

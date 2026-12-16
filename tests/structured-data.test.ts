@@ -18,12 +18,12 @@ describe("siteGraph", () => {
     for (const node of graph) expect(node["@id"]).toMatch(/^https:\/\/naverp\.se\/#/);
   });
 
-  it("ger ut webbplatsen som organisationen Nav|ERP, grundad av personen och med GitHub som sameAs", () => {
+  it("ger ut webbplatsen som organisationen GAWD|ERP, grundad av personen och med GitHub som sameAs", () => {
     stubSite();
     const [website, org] = siteGraph()["@graph"] as Array<Record<string, unknown>>;
     expect(website!.publisher).toEqual({ "@id": "https://naverp.se/#org" });
     expect(org).toMatchObject({
-      name: "Nav|ERP",
+      name: "GAWD|ERP",
       founder: { "@id": "https://naverp.se/#author" },
       sameAs: ["https://github.com/ubbe76/Nav-ERP"],
     });
@@ -61,7 +61,7 @@ describe("siteGraph", () => {
 describe("breadcrumbs", () => {
   it("numrerar stegen och länkar alla utom den aktuella sidan", () => {
     stubSite();
-    const items = breadcrumbs([{ name: "Nav|ERP", path: "/" }, { name: "Manual", path: "/hjalp/" }, { name: "Lager" }])
+    const items = breadcrumbs([{ name: "GAWD|ERP", path: "/" }, { name: "Manual", path: "/hjalp/" }, { name: "Lager" }])
       .itemListElement;
     expect(items.map((i) => i.position)).toEqual([1, 2, 3]);
     expect(items[1]).toMatchObject({ name: "Manual", item: "https://naverp.se/hjalp/" });

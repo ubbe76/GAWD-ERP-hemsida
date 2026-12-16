@@ -154,4 +154,10 @@
   .actions {
     gap: 4px;
   }
+
+  /* "gawd | ERP" is wider than the old "nav | ERP": at 30 px it pushed the
+     header 14 px past a 320 px screen. */
+  .brand svg {
+    height: 24px;
+  }
 }

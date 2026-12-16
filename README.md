@@ -1,6 +1,6 @@
-# Hemsida för Nav|ERP
+# Hemsida för GAWD|ERP
 
-Den publika webbplatsen för [Nav|ERP](https://github.com/ubbe76/Nav-ERP): en statiskt exporterad
+Den publika webbplatsen för [GAWD|ERP](https://github.com/ubbe76/Nav-ERP): en statiskt exporterad
 Next.js-sajt på svenska. Design och beslut: `docs/superpowers/specs/2026-10-14-hemsida-design.md`.
 
 ## Kom igång
@@ -67,7 +67,7 @@ push till `main` och varje natt. Första gången:
 
 ## Regler för texterna
 
-- Allt på svenska. Produktnamnet skrivs Nav|ERP.
+- Allt på svenska. Produktnamnet skrivs GAWD|ERP.
 - Inga konkurrenter nämns vid namn (testas).
 - Inga påhittade kunder, citat eller siffror.
 - Påståenden om funktioner ska gå att hitta i manualen.
