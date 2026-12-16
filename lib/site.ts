@@ -6,7 +6,7 @@ export const SITE = {
   description:
     // Under 160 characters, so search results show it whole.
     "Affärssystem med öppen källkod för svensk tillverkning: lager, inköp, försäljning, tillverkning, kalkyl och bokföring i ett system. Gratis och självhostat.",
-  email: "info@naverp.se",
+  email: "erp@gawd.se",
   repoUrl: "https://github.com/ubbe76/GAWD-ERP",
   cloneUrl: "https://github.com/ubbe76/GAWD-ERP.git",
   // Raw files of the repository (the installation script on Kom igång).
