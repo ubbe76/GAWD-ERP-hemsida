@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { JsonLd } from "@/components/JsonLd";
 import { ManualSearch } from "@/components/ManualSearch";
 import { MANUAL_CHAPTERS } from "@/lib/manual";
@@ -10,7 +11,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Manual: användarhandbok för affärssystemet",
   description:
-    "Användarmanualen för GAWD|ERP: alla rutiner kapitel för kapitel, från artiklar, inköp och försäljning till tillverkning, lön och bokföring.",
+    "Användarmanualen för gawd|ERP: alla rutiner kapitel för kapitel, från artiklar, inköp och försäljning till tillverkning, lön och bokföring.",
 };
 
 const GROUPS = [...new Set(MANUAL_CHAPTERS.map((c) => c.group))];
@@ -24,7 +25,7 @@ export default function ManualIndex() {
           <p className="eyebrow">Manual</p>
           <h1>Användarmanualen</h1>
           <p className="lead">
-            Samma manual som finns inbyggd i GAWD|ERP under Hjälp. Den beskriver varje rutin som den fungerar i dag och
+            Samma manual som finns inbyggd i <Brand /> under Hjälp. Den beskriver varje rutin som den fungerar i dag och
             uppdateras i samma takt som programmet.
           </p>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { withBrand } from "@/components/Brand";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -66,7 +67,7 @@ export default async function GuidePage({ params }: Props) {
         {guide.sections.map((section) => (
           <section key={section.id} id={section.id} className={styles.section} aria-labelledby={`${section.id}-rubrik`}>
             <h2 id={`${section.id}-rubrik`} className={styles.h2}>
-              {section.title}
+              {withBrand(section.title)}
             </h2>
             {section.body}
           </section>

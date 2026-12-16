@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { withBrand } from "./Brand";
 import styles from "./CtaBand.module.css";
 
 export function CtaBand({ title, text, children }: { title: string; text: string; children: ReactNode }) {
@@ -7,7 +8,7 @@ export function CtaBand({ title, text, children }: { title: string; text: string
       <div className="container">
         <div className={styles.band}>
           <div className={styles.text}>
-            <h2>{title}</h2>
+            <h2>{withBrand(title)}</h2>
             <p className="lead">{text}</p>
           </div>
           <div className={styles.body}>{children}</div>

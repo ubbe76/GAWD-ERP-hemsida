@@ -1,7 +1,7 @@
 // Alt text per screenshot key (see lib/screenshots.ts for the file naming).
 export const SCREENSHOTS = {
   dashboard:
-    "Översikten i GAWD|ERP: öppna inköps-, tillverknings- och försäljningsordrar, sådant att bevaka, pågående tillverkning och senaste lagerhändelser.",
+    "Översikten i gawd|ERP: öppna inköps-, tillverknings- och försäljningsordrar, sådant att bevaka, pågående tillverkning och senaste lagerhändelser.",
   article:
     "Artikelkortets flik Beredning: artikelträdet med komponenter till vänster, och till höger ritningen med sin aktiva revision och rutten med operationer, ställtid och tid per enhet.",
   "article-overview":

@@ -13,9 +13,9 @@ export function bindWebLocallyStep(via: string): Step {
     title: "Låt bara servern själv nå webben",
     text: (
       <>
-        Docker publicerar GAWD|ERP:s port 3000 på alla nätverk, och Docker går förbi brandväggen ufw. Lägg därför en
+        Docker publicerar gawd|ERP:s port 3000 på alla nätverk, och Docker går förbi brandväggen ufw. Lägg därför en
         egen <code>docker-compose.override.yml</code> bredvid <code>docker-compose.yml</code> som binder porten till
-        servern själv — då når användarna GAWD|ERP bara genom {via}. Compose läser filen automatiskt, och den
+        servern själv — då når användarna gawd|ERP bara genom {via}. Compose läser filen automatiskt, och den
         påverkas inte när ni uppdaterar med <code>git pull</code>. <code>!override</code> kräver Docker Compose 2.24
         eller senare (<code>docker compose version</code>).
       </>
@@ -42,7 +42,7 @@ export function bindWebLocallyStep(via: string): Step {
 /** WEB_ORIGIN, TRUST_PROXY and COOKIE_SECURE in Nav-ERP's .env for an https address in front of web. */
 export function navEnvStep({ origin, trustProxy, why }: { origin: string; trustProxy: "1" | ""; why: React.ReactNode }): Step {
   return {
-    title: "Ställ in GAWD|ERP för den nya adressen",
+    title: "Ställ in gawd|ERP för den nya adressen",
     text: (
       <>
         Öppna <code>.env</code> i katalogen Nav-ERP och sätt <code>WEB_ORIGIN</code> till adressen användarna öppnar —
@@ -104,9 +104,9 @@ export function caddySteps({
       title: "Bygg Caddy med DNS-modulen",
       text: (
         <>
-          Caddy är den omvända proxyn som tar emot https och skickar vidare till GAWD|ERP. Standardversionen saknar
+          Caddy är den omvända proxyn som tar emot https och skickar vidare till gawd|ERP. Standardversionen saknar
           DNS-modulerna, så den byggs med modulen inbakad. Lägg filerna i en egen katalog, t.ex.{" "}
-          <code>~/caddy</code>. <code>network_mode: host</code> gör att Caddy når GAWD|ERP på{" "}
+          <code>~/caddy</code>. <code>network_mode: host</code> gör att Caddy når gawd|ERP på{" "}
           <code>127.0.0.1:3000</code> och att serverns brandvägg gäller för Caddy som för vilket program som helst.
         </>
       ),
@@ -176,8 +176,8 @@ export function usersStep({ client, address }: { client: React.ReactNode; addres
     title: "Ge användarna åtkomst",
     text: (
       <>
-        {client} Sedan öppnar de <code>{address}</code> i webbläsaren och loggar in i GAWD|ERP som vanligt. Över https går
-        GAWD|ERP också att installera som ett program på datorn och telefonen — se{" "}
+        {client} Sedan öppnar de <code>{address}</code> i webbläsaren och loggar in i gawd|ERP som vanligt. Över https går
+        gawd|ERP också att installera som ett program på datorn och telefonen — se{" "}
         <Link href="/hjalp/komma-igang/#installera-som-app">Installera som app</Link> i manualen.
       </>
     ),

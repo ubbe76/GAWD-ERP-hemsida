@@ -21,7 +21,7 @@ export default function FaqPage() {
       <JsonLd data={breadcrumbs([{ name: SITE.name, path: "/" }, { name: "Vanliga frågor" }])} />
       <PageHero
         eyebrow="Vanliga frågor"
-        title="Frågor och svar om GAWD|ERP"
+        title="Frågor och svar om gawd|ERP"
         lead="Det de flesta vill veta innan de provar: hur färdigt systemet är, vad det kostar, var datan finns och hur man kommer igång."
       />
       <div className={`container ${styles.groups}`}>
@@ -37,7 +37,7 @@ export default function FaqPage() {
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </div>
-      <CtaBand title="Prova själva" text="Installera GAWD|ERP och skapa exempeldata med ett kommando.">
+      <CtaBand title="Prova själva" text="Installera gawd|ERP och skapa exempeldata med ett kommando.">
         <div className="btnRow">
           <Link href="/kom-igang/" className="btn btnPrimary">
             Kom igång gratis

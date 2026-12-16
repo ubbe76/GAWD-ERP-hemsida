@@ -9,9 +9,9 @@ import { breadcrumbs } from "@/lib/structured-data";
 import styles from "./guider.module.css";
 
 export const metadata: Metadata = {
-  title: "Guider: driftsätt GAWD|ERP steg för steg",
+  title: "Guider: driftsätt gawd|ERP steg för steg",
   description:
-    "Guider för GAWD|ERP steg för steg: så når ni systemet säkert genom Tailscale, NetBird eller Twingate med https, utan att öppna servern mot internet.",
+    "Guider för gawd|ERP steg för steg: så når ni systemet säkert genom Tailscale, NetBird eller Twingate med https, utan att öppna servern mot internet.",
 };
 
 // The three access guides side by side, so the reader can pick one. Prices
@@ -56,7 +56,7 @@ export default function GuidesPage() {
       <PageHero
         eyebrow="Guider"
         title="Guider"
-        lead="Steg för steg för det som ligger runt GAWD|ERP — hur ni når det säkert i dag, och fler guider efter hand. Installationen står under Kom igång."
+        lead="Steg för steg för det som ligger runt gawd|ERP — hur ni når det säkert i dag, och fler guider efter hand. Installationen står under Kom igång."
       />
       <div className="container">
         {GUIDE_GROUPS.map((group, i) => (
@@ -67,10 +67,10 @@ export default function GuidesPage() {
             {group === "Säker åtkomst" && (
               <div className={styles.intro}>
                 <p>
-                  GAWD|ERP behöver inte vara öppet mot internet för att användarna ska nå det hemifrån eller från
+                  gawd|ERP behöver inte vara öppet mot internet för att användarna ska nå det hemifrån eller från
                   telefonen. Med en VPN når bara era egna, inloggade enheter servern, och ingen port behöver öppnas i
-                  routern. Alla tre guiderna ger https med ett riktigt certifikat — det krävs för att GAWD|ERP ska gå att
-                  installera som program — och binder GAWD|ERP:s webb till servern själv, så att den inte går att nå
+                  routern. Alla tre guiderna ger https med ett riktigt certifikat — det krävs för att gawd|ERP ska gå att
+                  installera som program — och binder gawd|ERP:s webb till servern själv, så att den inte går att nå
                   förbi tunneln.
                 </p>
                 <p>
