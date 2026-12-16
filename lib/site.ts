@@ -16,7 +16,7 @@ export const SITE = {
   securityUrl: "https://github.com/ubbe76/GAWD-ERP/security/advisories/new",
   // The public demo: a shared visitor account marked Endast läsning, so
   // visitors can open everything but change nothing. Published on purpose.
-  demo: { url: "https://demo.naverp.se", user: "besok@demo.naverp.se", password: "visamigdemo" },
+  demo: { url: "https://demo.gawd.se", user: "besok@demo.gawd.se", password: "visamigdemo" },
 } as const;
 
 export function basePath(): string {
