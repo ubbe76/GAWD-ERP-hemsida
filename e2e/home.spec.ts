@@ -59,4 +59,5 @@ test("startsidan förklarar vad GAWD|ERP är, med den senaste versionen", async 
   const definition = page.getByRole("region", { name: "Vad är GAWD|ERP?" });
   await expect(definition).toContainText("GAWD|ERP är ett affärssystem (ERP) med öppen källkod");
   await expect(definition).toContainText(`senaste version är ${RELEASES[0]!.version}`);
+  await expect(definition).toContainText("Namnet GAWD uttalas /ɡɑːd/");
 });

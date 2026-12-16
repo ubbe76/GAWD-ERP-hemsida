@@ -119,7 +119,7 @@ export default function Home() {
             GAWD|ERP är ett affärssystem (ERP) med öppen källkod för mindre och medelstora tillverkande företag i
             Sverige. Det samlar artiklar, lager, inköp, försäljning, tillverkning, tid, kalkyl och bokföring i ett
             system, är gratis under licensen GPL-3.0 och körs på företagets egen server med Docker och PostgreSQL.
-            GAWD|ERP byggs av Urban Källefors och är ännu i ett tidigt skede — senaste version är {RELEASES[0]!.version}.
+            Namnet GAWD uttalas /ɡɑːd/ och står för Gratis Affärssystem för Werkstad och Drift. GAWD|ERP byggs av Urban Källefors och är ännu i ett tidigt skede — senaste version är {RELEASES[0]!.version}.
           </p>
           <p className={styles.note}>
             Ska ni välja system? Läs{" "}

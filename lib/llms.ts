@@ -17,6 +17,8 @@ export function llmsTxt(): string {
       "Sverige. Det samlar artiklar, lager, inköp, försäljning, tillverkning, tid, kalkyl och bokföring i ett system, " +
       "är gratis under GPL-3.0 och körs på företagets egen server med Docker och PostgreSQL.",
     "",
+    "Namnet GAWD uttalas /ɡɑːd/ och står för Gratis Affärssystem för Werkstad och Drift. Systemet hette tidigare Nav.",
+    "",
     `${SITE.name} byggs av Urban Källefors och är i ett tidigt skede: senaste version är ${RELEASES[0]!.version}, ` +
       "som går att prova men ännu inte är redo för skarp drift. Sajten och manualen är på svenska.",
     "",

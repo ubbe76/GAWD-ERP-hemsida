@@ -15,7 +15,7 @@ export const RELEASES: Release[] = [
     version: "0.8.49",
     date: "2026-12-16",
     summary:
-      "Nav har bytt namn till GAWD – Gratis Affärssystem för Werkstad och Drift. Logotypen är gawd | ERP med en cirkel med punkt som symbol, en grön ring och en guldpunkt, och webbplatsen har flyttat till gawd.se. Gamla länkar till naverp.se fungerar fortfarande och leder till samma sida på gawd.se.",
+      "Nav har bytt namn till GAWD, uttalat /ɡɑːd/ – Gratis Affärssystem för Werkstad och Drift. Logotypen är gawd | ERP med en cirkel med punkt som symbol, en grön ring och en guldpunkt, och webbplatsen har flyttat till gawd.se. Gamla länkar till naverp.se fungerar fortfarande och leder till samma sida på gawd.se.",
     breaking: [
       "Inga migrationer och ingen ändring i `.env`. Det som installationer och integrationer bygger på heter som förut: kommandot `nav`, servicekontot `naverp` och katalogen `Nav-ERP`, databasen och containrarna, API:ts sökvägar, webhookhuvudena `Nav-Event-*` och `Nav-Signature`, tilläggens `nav-plugin.json`, temafilernas format och fakturalådans mapp `Nav/Inlästa`.",
       "Egna teman (System → Teman) behåller sin egen färg på Symbolens mitt, som förut var en mörkare grön. Guldpunkten väljs under Logotyp → Symbolens mitt i temaredigeraren.",
