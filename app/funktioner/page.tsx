@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Funktioner: lager, inköp, tillverkning och kalkyl",
   description:
-    "Tillverkning, lager och artiklar, inköp och försäljning, kalkyl, personal och lön, och ekonomi: det som ingår i Nav|ERP, med skärmbilder ur systemet.",
+    "Tillverkning, lager och artiklar, inköp och försäljning, kalkyl, personal och lön, och ekonomi: det som ingår i GAWD|ERP, med skärmbilder ur systemet.",
 };
 
 export default function FeaturesPage() {
@@ -51,12 +51,12 @@ export default function FeaturesPage() {
         <p className={styles.guide}>
           Ska ni välja affärssystem? Läs{" "}
           <Link href="/affarssystem-for-tillverkning/">checklistan för affärssystem för tillverkning</Link>: vad ett
-          system ska klara, och hur Nav|ERP klarar varje punkt.
+          system ska klara, och hur GAWD|ERP klarar varje punkt.
         </p>
       </div>
       <CtaBand
         title="Se det med egna ögon"
-        text="Det snabbaste sättet att förstå Nav|ERP är att klicka runt i demon. Vill ni köra det själva installerar ni det med Docker."
+        text="Det snabbaste sättet att förstå GAWD|ERP är att klicka runt i demon. Vill ni köra det själva installerar ni det med Docker."
       >
         <div className="btnRow">
           <Link href="/kom-igang/#demo" className="btn btnPrimary">

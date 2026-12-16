@@ -11,26 +11,26 @@ import { bindWebLocallyStep, caddySteps, navEnvStep, usersStep } from "./shared"
 export const NETBIRD: Guide = {
   slug: "netbird",
   group: "Säker åtkomst",
-  title: "Nav|ERP bakom NetBird",
+  title: "GAWD|ERP bakom NetBird",
   cardTitle: "NetBird",
   summary:
-    "NetBird är öppen källkod och kan köras helt på egna servrar. Med Caddy får Nav|ERP er egen adress, t.ex. nav.foretag.se, som bara nås genom NetBird.",
-  seoTitle: "Nav|ERP bakom NetBird med egen domän",
+    "NetBird är öppen källkod och kan köras helt på egna servrar. Med Caddy får GAWD|ERP er egen adress, t.ex. gawd.foretag.se, som bara nås genom NetBird.",
+  seoTitle: "GAWD|ERP bakom NetBird med egen domän",
   description:
-    "Så når ni Nav|ERP bara genom NetBird: Caddy ger https med ert eget domännamn och ett certifikat via DNS, utan någon öppen port mot internet.",
+    "Så når ni GAWD|ERP bara genom NetBird: Caddy ger https med ert eget domännamn och ett certifikat via DNS, utan någon öppen port mot internet.",
   lead:
-    "NetBird bygger ett privat nät av WireGuard-tunnlar mellan serverns och användarnas enheter. Caddy framför Nav|ERP ger https på ert eget domännamn, och namnet pekar på serverns adress i NetBird — utanför nätet leder det ingenstans.",
+    "NetBird bygger ett privat nät av WireGuard-tunnlar mellan serverns och användarnas enheter. Caddy framför GAWD|ERP ger https på ert eget domännamn, och namnet pekar på serverns adress i NetBird — utanför nätet leder det ingenstans.",
   checked: "2026-12-04",
   needs: [
     <>
-      Nav|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
+      GAWD|ERP installerat enligt <Link href="/kom-igang/">Kom igång</Link>, på en Linux-server.
     </>,
     <>
       Ett NetBird-konto i molnet (gratis för upp till fem användare, se{" "}
       <a href="https://netbird.io/pricing">priserna</a>) eller en egen NetBird-server.
     </>,
     "En domän ni styr DNS för. Exemplen använder Cloudflare; andra leverantörer fungerar med en annan Caddy-modul.",
-    "NetBird-appen på varje dator och telefon som ska nå Nav|ERP.",
+    "NetBird-appen på varje dator och telefon som ska nå GAWD|ERP.",
   ],
   steps: [
     {
@@ -38,7 +38,7 @@ export const NETBIRD: Guide = {
       text: (
         <>
           Skapa en installationsnyckel under <strong>Setup Keys</strong> i NetBirds konsol, helst för en enda
-          användning, och låt den lägga servern i en grupp, t.ex. <strong>Nav-server</strong>. Installera sedan NetBird
+          användning, och låt den lägga servern i en grupp, t.ex. <strong>GAWD-server</strong>. Installera sedan NetBird
           och anslut med nyckeln. <code>netbird status</code> visar serverns adress i NetBird, t.ex.{" "}
           <code>100.77.12.34</code> — den behövs i nästa steg. Kör ni en egen NetBird-server, lägg till{" "}
           <code>--management-url https://er-netbird-server</code>.
@@ -59,7 +59,7 @@ export const NETBIRD: Guide = {
       title: "Peka namnet på serverns NetBird-adress",
       text: (
         <>
-          Lägg en A-post, t.ex. <code>nav.foretag.se</code> → <code>100.77.12.34</code>, hos DNS-leverantören. I
+          Lägg en A-post, t.ex. <code>gawd.foretag.se</code> → <code>100.77.12.34</code>, hos DNS-leverantören. I
           Cloudflare ska posten stå på <strong>DNS only</strong>, inte proxad. Adressen är privat och leder ingenstans
           utanför ert NetBird-nät, så posten avslöjar inget som går att nå.
         </>
@@ -74,22 +74,22 @@ export const NETBIRD: Guide = {
     },
     bindWebLocallyStep("NetBird och Caddy"),
     navEnvStep({
-      origin: "https://nav.foretag.se",
+      origin: "https://gawd.foretag.se",
       trustProxy: "1",
       why: (
         <>
-          <code>TRUST_PROXY=1</code> låter Nav|ERP se varje användares NetBird-adress — Caddy skriver den i{" "}
+          <code>TRUST_PROXY=1</code> låter GAWD|ERP se varje användares NetBird-adress — Caddy skriver den i{" "}
           <code>X-Forwarded-For</code> — så att spärren efter 30 felaktiga inloggningar gäller per enhet.
         </>
       ),
     }),
     ...caddySteps({
-      host: "nav.foretag.se",
+      host: "gawd.foretag.se",
       bind: "100.77.12.34",
       bindNote: (
         <>
           Byt namnet och adressen mot era. <code>bind</code> gör att Caddy bara lyssnar på serverns NetBird-adress, så
-          Nav|ERP inte nås från det lokala nätverket heller.
+          GAWD|ERP inte nås från det lokala nätverket heller.
         </>
       ),
     }),
@@ -99,7 +99,7 @@ export const NETBIRD: Guide = {
         <>
           NetBird släpper som förval fram allt mellan alla enheter (policyn <strong>Default</strong>). Skapa under{" "}
           <strong>Access Control → Policies</strong> en policy från gruppen med användarnas enheter, t.ex.{" "}
-          <strong>Nav-användare</strong>, till <strong>Nav-server</strong>: protokoll TCP, port 443, en riktning. Ta
+          <strong>GAWD-användare</strong>, till <strong>GAWD-server</strong>: protokoll TCP, port 443, en riktning. Ta
           bort <strong>Default</strong> först när ni lagt till de policyer ni behöver i övrigt — annars stoppas all
           trafik mellan enheterna.
         </>
@@ -118,7 +118,7 @@ export const NETBIRD: Guide = {
           <a href="https://docs.netbird.io/get-started/install">NetBirds installationssidor</a>) och loggar in.
         </>
       ),
-      address: "https://nav.foretag.se",
+      address: "https://gawd.foretag.se",
     }),
   ],
   sections: [

@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         url: absoluteUrl(`/screenshots/${OG_IMAGE.file}`),
         width: OG_IMAGE.width,
         height: OG_IMAGE.height,
-        alt: "Översikten i Nav|ERP",
+        alt: "Översikten i GAWD|ERP",
       },
     ],
   },

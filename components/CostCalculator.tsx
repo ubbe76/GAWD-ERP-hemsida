@@ -42,12 +42,12 @@ export function CostCalculator() {
         ))}
       </form>
       <div className={styles.results} aria-live="polite">
-        <Column title={`Nav|ERP, ${YEARS} år`} lines={result.navErp.lines} total={result.navErp.total} />
+        <Column title={`GAWD|ERP, ${YEARS} år`} lines={result.navErp.lines} total={result.navErp.total} />
         <Column title={`Licenser, ${YEARS} år`} lines={result.licensed.lines} total={result.licensed.total} />
         <p className={styles.difference}>
           {result.difference >= 0
-            ? `Skillnad på ${YEARS} år: ${formatKr(result.difference)} lägre med Nav|ERP.`
-            : `Skillnad på ${YEARS} år: ${formatKr(-result.difference)} högre med Nav|ERP.`}
+            ? `Skillnad på ${YEARS} år: ${formatKr(result.difference)} lägre med GAWD|ERP.`
+            : `Skillnad på ${YEARS} år: ${formatKr(-result.difference)} högre med GAWD|ERP.`}
         </p>
       </div>
     </div>

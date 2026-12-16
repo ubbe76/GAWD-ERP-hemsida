@@ -4,7 +4,7 @@ import { GUIDES } from "@/content/guider";
 import { MANUAL_META } from "@/content/manual-meta";
 import { MANUAL_CHAPTERS } from "@/lib/manual";
 
-// What the pages put in <title> (the layout appends " · Nav|ERP") and the meta description.
+// What the pages put in <title> (the layout appends " · GAWD|ERP") and the meta description.
 const pages = [
   ...FEATURE_AREAS.map((a) => ({ page: `/funktioner/${a.slug}/`, title: a.seoTitle, description: a.description })),
   ...Object.entries(MANUAL_META).map(([slug, m]) => ({
@@ -28,7 +28,7 @@ describe("sökträffarna", () => {
   });
 
   it("titlarna är unika och inte längre än ett sökresultat visar", () => {
-    const titles = pages.map((p) => `${p.title} · Nav|ERP`);
+    const titles = pages.map((p) => `${p.title} · GAWD|ERP`);
     expect(new Set(titles).size).toBe(titles.length);
     for (const title of titles) expect(title.length, title).toBeLessThanOrEqual(65);
   });

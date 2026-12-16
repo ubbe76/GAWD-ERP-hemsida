@@ -8,9 +8,9 @@ import { SITE } from "@/lib/site";
 import { breadcrumbs } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Om Nav|ERP och vem som bygger det",
+  title: "Om GAWD|ERP och vem som bygger det",
   description:
-    "Nav|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning, planering, offerter, IT och konstruktion.",
+    "GAWD|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning, planering, offerter, IT och konstruktion.",
 };
 
 // The roles behind the system and where each one shows in it. Facts about
@@ -46,22 +46,22 @@ const ROLES = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: SITE.name, path: "/" }, { name: "Om Nav|ERP" }])} />
+      <JsonLd data={breadcrumbs([{ name: SITE.name, path: "/" }, { name: "Om GAWD|ERP" }])} />
       <PageHero
-        eyebrow="Om Nav|ERP"
+        eyebrow="Om GAWD|ERP"
         title="Ett affärssystem byggt från verkstadsgolvet"
-        lead="Nav|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning, planering, offerter, IT och konstruktion."
+        lead="GAWD|ERP byggs av Urban Källefors, som har arbetat i mekaniska verkstäder sedan 1999 med beredning, planering, offerter, IT och konstruktion."
       />
       <div className="container">
         <div className="prose">
-          <h2>Vem som bygger Nav|ERP</h2>
+          <h2>Vem som bygger GAWD|ERP</h2>
           <p>
             Urban Källefors har arbetat inom tillverkning sedan 1999, i mekaniska verkstäder som arbetar med plåt, rör
             och skärande bearbetning. Där har han haft hand om produktionsberedning och planering, räknat offerter, varit
             IT-ansvarig med ansvar för företagets affärssystem och arbetat som CAD-konstruktör.
           </p>
           <p>
-            Det är samma kedja som Nav|ERP håller ihop: från ritningen och beredningen, via offerten och planeringen, till
+            Det är samma kedja som GAWD|ERP håller ihop: från ritningen och beredningen, via offerten och planeringen, till
             verkstaden och kalkylen. Rollerna syns i systemet:
           </p>
           <ul>
@@ -72,7 +72,7 @@ export default function AboutPage() {
             ))}
           </ul>
 
-          <h2>Varför Nav|ERP finns</h2>
+          <h2>Varför GAWD|ERP finns</h2>
           <p>
             Målet är ett system som täcker kärnflödet från artikel till kalkyl och bokföring, utan den komplexitet som
             gör stora affärssystem tunga att införa och dyra att äga. Rutinerna följer hur ett tillverkande företag
@@ -82,7 +82,7 @@ export default function AboutPage() {
 
           <h2>Hur projektet drivs</h2>
           <p>
-            Nav|ERP byggs i dag av en person, öppet på GitHub. Varje version beskrivs under{" "}
+            GAWD|ERP byggs i dag av en person, öppet på GitHub. Varje version beskrivs under{" "}
             <Link href="/versioner/">Versioner</Link>, med det som kräver åtgärd vid uppdatering först. Manualen skrivs
             i samma takt som programmet och finns både i systemet och på <Link href="/hjalp/">webbplatsen</Link>.
             Felrapporter, frågor och förslag från företag som provar systemet tas emot som ärenden på GitHub.
@@ -90,7 +90,7 @@ export default function AboutPage() {
 
           <h2>Var projektet står</h2>
           <p>
-            Nav|ERP är i ett tidigt skede. Senaste version är <Link href="/versioner/">{RELEASES[0]!.version}</Link>. Det går att
+            GAWD|ERP är i ett tidigt skede. Senaste version är <Link href="/versioner/">{RELEASES[0]!.version}</Link>. Det går att
             installera och prova, och det finns en <Link href="/kom-igang/#demo">demo</Link> att klicka runt i, men
             systemet är ännu inte redo för skarp drift.
           </p>
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </ul>
         </div>
       </div>
-      <CtaBand title="Prova själva" text="Klicka runt i demon, eller installera Nav|ERP på en egen server.">
+      <CtaBand title="Prova själva" text="Klicka runt i demon, eller installera GAWD|ERP på en egen server.">
         <div className="btnRow">
           <Link href="/kom-igang/#demo" className="btn btnPrimary">
             Prova demon

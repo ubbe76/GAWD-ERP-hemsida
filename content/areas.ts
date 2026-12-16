@@ -114,7 +114,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Skapa det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
           "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och varnar när material längre ned kommer sent eller saknas. Offerten räknar fram tidigaste leverans medan man skriver.",
           "Fliken Försörjning på kundordern samlar det som saknas, det som är sent och inköpsordrar som inte är skickade, med åtgärden bredvid och orderns hela struktur under.",
-          "Ändras kundordern föreslår Nav vad som ska hända med tillverkningen och inköpen: minska, makulera, behålla till lager eller planera om.",
+          "Ändras kundordern föreslår GAWD vad som ska hända med tillverkningen och inköpen: minska, makulera, behålla till lager eller planera om.",
           "Pågående arbete visar i realtid vem som jobbar med vad.",
         ],
       },
@@ -149,7 +149,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     ],
     faq: [
       {
-        question: "Fungerar Nav|ERP både för kundorderstyrd tillverkning och tillverkning mot lager?",
+        question: "Fungerar GAWD|ERP både för kundorderstyrd tillverkning och tillverkning mot lager?",
         answer:
           "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Skapa det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Tillverkningsförslag en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
       },
@@ -195,7 +195,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     description:
       "Lagerstyrning med artikelregister, lagerplatser, inventering och lagervärdering. Varje saldo går att följa bakåt till transaktionen som skapade det.",
     intro:
-      "Allt i Nav|ERP utgår från artikeln: lager, inköp, försäljning, tillverkning och kalkyl. Lagret ändras aldrig utan en transaktion, så varje saldo går att följa bakåt till inleveransen, uttaget eller justeringen som skapade det.",
+      "Allt i GAWD|ERP utgår från artikeln: lager, inköp, försäljning, tillverkning och kalkyl. Lagret ändras aldrig utan en transaktion, så varje saldo går att följa bakåt till inleveransen, uttaget eller justeringen som skapade det.",
     screenshot: "article-overview",
     gallery: [
       { shot: "lager-transaktioner", caption: "Transaktionsloggen visar varje rörelse och vad som orsakade den." },
@@ -215,7 +215,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
           "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
-          "Material med fysisk densitet och stålhandelns handelsdensitet, ur Navs svenska materiallista med 164 vanliga material eller egna, sökbara på andra standarders beteckningar som AISI 304 och SS 2333, och leverantörernas egna handelsdensiteter.",
+          "Material med fysisk densitet och stålhandelns handelsdensitet, ur GAWD:s svenska materiallista med 164 vanliga material eller egna, sökbara på andra standarders beteckningar som AISI 304 och SS 2333, och leverantörernas egna handelsdensiteter.",
           "Artikelns form och mått ger teoretisk och verklig vikt för plåt, stång och rör, med fyrkantrörens hörnradier efter KKR, VKR eller precisionsrör, och katalogens vikt per meter för balk. En plåtdetalj får sin area ur den utbredda plåtens DXF-ritning.",
         ],
       },
@@ -252,7 +252,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     ],
     example: {
       title: "Exempel: från det gamla systemet till första inventeringen",
-      intro: "En verkstad med 25 anställda flyttar sitt artikelregister till Nav|ERP och följer en artikel, rundstål Ø12, genom första kvartalet.",
+      intro: "En verkstad med 25 anställda flyttar sitt artikelregister till GAWD|ERP och följer en artikel, rundstål Ø12, genom första kvartalet.",
       steps: [
         "Lägg upp ett Huvudlager med lagerplatserna A1–A4 under Lager → Lagerplatser. Lägg också upp resurserna under Tillverkning → Resurser, eftersom importerade operationer måste peka på en resurs som finns.",
         "Under Artiklar → Importera, fliken Alla filer, väljer ni artikel-, enhets-, operations- och strukturfilerna på en gång. Guiden importerar dem i rätt ordning, och Importera alla är låst tills ingen fil har fel.",
@@ -654,11 +654,11 @@ export const FEATURE_AREAS: FeatureArea[] = [
       ],
     },
     limits: [
-      "Nav|ERP är inte ett lönesystem. Det räknar inte ut lön, skatteavdrag eller arbetsgivaravgifter. PAXml-filen innehåller timmar per tidkod och dag, inte belopp.",
-      "Nav|ERP för inget semestersaldo och inget kompsaldo. Semester och kompledighet registreras som frånvaro i timmar, och kompsaldot förs i lönesystemet.",
+      "GAWD|ERP är inte ett lönesystem. Det räknar inte ut lön, skatteavdrag eller arbetsgivaravgifter. PAXml-filen innehåller timmar per tidkod och dag, inte belopp.",
+      "GAWD|ERP för inget semestersaldo och inget kompsaldo. Semester och kompledighet registreras som frånvaro i timmar, och kompsaldot förs i lönesystemet.",
       "Det finns inga färdiga kollektivavtal att välja. OB-fönster, övertidströskel och tidkoder lägger ni upp själva.",
       "Det finns ingen koppling till passerkort eller RFID-brickor. Personalen identifierar sig med anställningsnumret.",
-      "Det finns ingen app i appbutikerna. Nav|ERP och stämpelterminalen används i webbläsaren, och Nav kan installeras som program därifrån.",
+      "Det finns ingen app i appbutikerna. GAWD|ERP och stämpelterminalen används i webbläsaren, och GAWD kan installeras som program därifrån.",
     ],
     faq: [
       {
@@ -674,7 +674,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Vad behöver stämpelterminalen för hårdvara?",
         answer:
-          "En skärm och en dator med webbläsare som når er Nav|ERP-server. Terminalen körs under en vanlig inloggning, och varje person identifierar sig med sitt anställningsnummer. Sifferknappsatsen visas på skärmen, och en streckkodsläsare som skriver numret följt av Enter fungerar också.",
+          "En skärm och en dator med webbläsare som når er GAWD|ERP-server. Terminalen körs under en vanlig inloggning, och varje person identifierar sig med sitt anställningsnummer. Sifferknappsatsen visas på skärmen, och en streckkodsläsare som skriver numret följt av Enter fungerar också.",
       },
       {
         question: "Kan flera stämpla på samma order, och en person på flera?",
@@ -697,7 +697,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Ja. Slå på Tillåt ATF-uttag via schemat och ge veckoschemat ordinarie arbetstid och ATF per vecka. Båda räknas per arbetsdag, och veckans sista arbetsdag får det som återstår: en vecka med en röd onsdag gör fredagen lite längre, och är fredagen röd blir torsdagen den korta dagen. Sjukfrånvaro och vård av barn tjänar inte in ATF, så då blir sista dagen så mycket längre. Lönen, attesteringen och stämpelterminalen räknar med den uträknade dagen.",
       },
       {
-        question: "Klarar Nav|ERP kollektivavtalets regler för OB och övertid?",
+        question: "Klarar GAWD|ERP kollektivavtalets regler för OB och övertid?",
         answer:
           "Ni lägger själva upp reglerna. Ett OB-tillägg är ett tidsfönster per dagtyp (vardag, lördag, söndag eller helgdag) med egen tidkod, och OB räknas ut ur närvarostämplingarna. Övertid räknas per dag mot schemat, och arbete en dag utan schema blir övertid helg. Belopp och ersättningsnivåer sätts i lönesystemet.",
       },
@@ -728,7 +728,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     description:
       "Grundbokföring med kontoplan, verifikat och huvudbok. Fakturor, betalningar och moms bokförs automatiskt, med momsrapport och SIE-fil till revisorn.",
     intro:
-      "Nav|ERP har en riktig grundbokföring: kontoplan, räkenskapsår, verifikat och huvudbok. Kund- och leverantörsfakturor, betalningar och momsomföring bokförs automatiskt, och revisorn får en SIE-fil.",
+      "GAWD|ERP har en riktig grundbokföring: kontoplan, räkenskapsår, verifikat och huvudbok. Kund- och leverantörsfakturor, betalningar och momsomföring bokförs automatiskt, och revisorn får en SIE-fil.",
     screenshot: "momsrapport",
     gallery: [
       { shot: "verifikat", caption: "Fakturor och betalningar bokförs automatiskt i sina verifikatserier." },
@@ -769,11 +769,11 @@ export const FEATURE_AREAS: FeatureArea[] = [
         id: "bokforingslagen",
         title: "Bokföringslagen och arkivering",
         points: [
-          "Ett bokfört verifikat får ett löpnummer och låses. Det kan inte ändras eller tas bort, bara rättas med en omföring. Spärren ligger i databasen och gäller även ändringar som inte görs i Nav|ERP.",
+          "Ett bokfört verifikat får ett löpnummer och låses. Det kan inte ändras eller tas bort, bara rättas med en omföring. Spärren ligger i databasen och gäller även ändringar som inte görs i GAWD|ERP.",
           "Kundfakturans PDF sparas när fakturan utfärdas, så en ny utskrift ser alltid ut som originalet. Leverantörens faktura och kvitton sparas som underlag med kontrollsumma och kan efter attest eller bokföring bara läggas till, aldrig tas bort.",
           "En låst period går inte att bokföra i. Den som låser upp den måste skriva en motivering, som sparas med vem som gjorde det. Händelseloggen visar vem som gjorde vad och när.",
           "Säkerhetskopieringen är utformad efter bokföringslagens krav på att räkenskapsinformation bevaras i sju år: en krypterad kopia utanför servern, där årsarkiven aldrig raderas och en provåterställning körs varje månad. Den sätts upp med ett skript på servern.",
-          "Efter bokslutet lägger ett kommando räkenskapsårets SIE 4-fil och en full kopia av databasen i ett årsarkiv. SIE 4 är ett öppet standardformat som går att läsa även utan Nav|ERP.",
+          "Efter bokslutet lägger ett kommando räkenskapsårets SIE 4-fil och en full kopia av databasen i ett årsarkiv. SIE 4 är ett öppet standardformat som går att läsa även utan GAWD|ERP.",
           "Ni väljer var kopian lagras. Huvudregeln är förvaring i Sverige. I ett annat EU-land krävs anmälan till Skatteverket, och utanför EU krävs tillstånd.",
         ],
       },
@@ -792,7 +792,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       ],
     },
     limits: [
-      "Nav|ERP lämnar inte in momsdeklarationen. Ni laddar själva upp filen från Momsrapporten i Skatteverkets e-tjänst.",
+      "GAWD|ERP lämnar inte in momsdeklarationen. Ni laddar själva upp filen från Momsrapporten i Skatteverkets e-tjänst.",
       "En installation hanterar ett företag. Flera bolag och koncernredovisning finns inte.",
     ],
     faq: [
@@ -822,9 +822,9 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Inte som en ren läsroll, eftersom rättigheten Ekonomi ger rätt att ändra i hela modulen. Revisorn kan i stället få SIE 4-filen och verifikatlista, huvudbok, balansräkning och resultaträkning som PDF eller CSV.",
       },
       {
-        question: "Är Nav|ERP redo för vår skarpa bokföring?",
+        question: "Är GAWD|ERP redo för vår skarpa bokföring?",
         answer:
-          "Inte än. Nav|ERP är en tidig version (0.x) och har ännu inte använts i skarp drift. Prova och utvärdera gärna, men använd det ännu inte för er skarpa bokföring. Funktioner kan ändras mellan versioner.",
+          "Inte än. GAWD|ERP är en tidig version (0.x) och har ännu inte använts i skarp drift. Prova och utvärdera gärna, men använd det ännu inte för er skarpa bokföring. Funktioner kan ändras mellan versioner.",
       },
     ],
     manual: [

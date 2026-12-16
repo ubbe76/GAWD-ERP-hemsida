@@ -21,7 +21,7 @@ const VALUES = [
   {
     icon: KeyRound,
     title: "Ingen licenskostnad, ingen inlåsning",
-    text: "Nav|ERP är fri programvara under GPL. Ni betalar inget per användare och år, er data ligger i en vanlig PostgreSQL-databas, och ni kan alltid ta systemet med er vidare.",
+    text: "GAWD|ERP är fri programvara under GPL. Ni betalar inget per användare och år, er data ligger i en vanlig PostgreSQL-databas, och ni kan alltid ta systemet med er vidare.",
   },
   {
     icon: Wrench,
@@ -112,19 +112,19 @@ export default function Home() {
       </section>
 
       {/* The one-paragraph answer to "what is Nav|ERP?" — written to be quoted as is. */}
-      <section className="container" aria-labelledby="vad-ar-nav-erp">
+      <section className="container" aria-labelledby="vad-ar-gawd-erp">
         <div className={styles.definition}>
-          <h2 id="vad-ar-nav-erp">Vad är Nav|ERP?</h2>
+          <h2 id="vad-ar-gawd-erp">Vad är GAWD|ERP?</h2>
           <p className="lead">
-            Nav|ERP är ett affärssystem (ERP) med öppen källkod för mindre och medelstora tillverkande företag i
+            GAWD|ERP är ett affärssystem (ERP) med öppen källkod för mindre och medelstora tillverkande företag i
             Sverige. Det samlar artiklar, lager, inköp, försäljning, tillverkning, tid, kalkyl och bokföring i ett
             system, är gratis under licensen GPL-3.0 och körs på företagets egen server med Docker och PostgreSQL.
-            Nav|ERP byggs av Urban Källefors och är ännu i ett tidigt skede — senaste version är {RELEASES[0]!.version}.
+            GAWD|ERP byggs av Urban Källefors och är ännu i ett tidigt skede — senaste version är {RELEASES[0]!.version}.
           </p>
           <p className={styles.note}>
             Ska ni välja system? Läs{" "}
             <Link href="/affarssystem-for-tillverkning/">checklistan för affärssystem för tillverkning</Link>: vad ett
-            system ska klara, och hur Nav|ERP klarar varje punkt.
+            system ska klara, och hur GAWD|ERP klarar varje punkt.
           </p>
         </div>
         <div className={styles.demo}>
@@ -166,7 +166,7 @@ export default function Home() {
         <div className="container">
           <div className={styles.sectionHead}>
             <p className="eyebrow">Produkten</p>
-            <h2>Direkt ur Nav|ERP</h2>
+            <h2>Direkt ur GAWD|ERP</h2>
           </div>
           <div className={styles.showcase}>
             {SHOWCASE.map((item) => (

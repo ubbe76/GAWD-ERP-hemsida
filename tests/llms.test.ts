@@ -7,8 +7,8 @@ afterEach(() => vi.unstubAllEnvs());
 describe("llmsTxt", () => {
   it("börjar med namnet och en sammanfattning, som llmstxt.org kräver", () => {
     const lines = llmsTxt().split("\n");
-    expect(lines[0]).toBe("# Nav|ERP");
-    expect(lines[2]).toMatch(/^> Nav\|ERP är ett affärssystem/);
+    expect(lines[0]).toBe("# GAWD|ERP");
+    expect(lines[2]).toMatch(/^> GAWD\|ERP är ett affärssystem/);
   });
 
   it("länkar varje sida på sajten med absolut adress", () => {

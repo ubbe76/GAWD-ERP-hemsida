@@ -45,7 +45,7 @@ export async function SiteFooter() {
           <div>
             <h2 className={styles.colTitle}>Kontakt</h2>
             <ul>
-              <li><Link href="/om/">Om Nav|ERP</Link></li>
+              <li><Link href="/om/">Om GAWD|ERP</Link></li>
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li><a href={SITE.newIssueUrl}>Rapportera ett fel</a></li>
             </ul>
@@ -53,7 +53,7 @@ export async function SiteFooter() {
         </nav>
       </div>
       <div className={`container ${styles.bottom}`}>
-        © 2026 Urban Källefors. Nav|ERP är fri programvara och levereras utan garanti.
+        © 2026 Urban Källefors. GAWD|ERP är fri programvara och levereras utan garanti.
       </div>
     </footer>
   );

@@ -47,13 +47,13 @@ export default function MarkupCalculatorPage() {
       <PageHero
         eyebrow="Verktyg"
         title="Påslagskalkyl och påläggskalkyl"
-        lead="Räkna fram tillverkningskostnad, självkostnad och försäljningspris med procentuella påslag, på samma sätt som förkalkylen i Nav|ERP."
+        lead="Räkna fram tillverkningskostnad, självkostnad och försäljningspris med procentuella påslag, på samma sätt som förkalkylen i GAWD|ERP."
       />
       <div className="container">
         <div className="prose">
           <p>
             En påslagskalkyl, eller påläggskalkyl, räknar fram priset på en produkt genom att lägga procentuella
-            påslag på de direkta kostnaderna. Påslag och pålägg betyder samma sak i en kalkyl. Nav|ERP och den här
+            påslag på de direkta kostnaderna. Påslag och pålägg betyder samma sak i en kalkyl. GAWD|ERP och den här
             sidan säger påslag: generellt påslag och materialpåslag. Material, lön och legoarbete går att koppla till produkten direkt. Övriga kostnader, som
             lokaler, maskiner, inköp och administration, fördelas med påslagen. Fyll i era egna siffror nedan.
           </p>
@@ -76,7 +76,7 @@ export default function MarkupCalculatorPage() {
           <p>
             Påslaget räknas på självkostnaden, men täckningsgraden räknas på försäljningspriset. Därför blir de inte
             samma tal: ett påslag på 20 % ger en täckningsgrad på knappt 17 %, och för att få 20 % täckningsgrad
-            behöver påslaget vara 25 %. Kalkylatorn ovan visar båda. I Nav|ERP visar marginalrapporten och offerten
+            behöver påslaget vara 25 %. Kalkylatorn ovan visar båda. I GAWD|ERP visar marginalrapporten och offerten
             täckningsgraden, mot artikelns senaste förkalkyl.
           </p>
 
@@ -96,20 +96,20 @@ export default function MarkupCalculatorPage() {
             ändras. Ett påslag som räknats på förra årets volym blir för högt om ni tillverkar mer.
           </p>
 
-          <h2>Påslagskalkyl i Nav|ERP</h2>
+          <h2>Påslagskalkyl i GAWD|ERP</h2>
           <p>
-            I Nav|ERP räknar förkalkylen fram kedjan ur artikelns struktur och rutt, med materialpriser och
+            I GAWD|ERP räknar förkalkylen fram kedjan ur artikelns struktur och rutt, med materialpriser och
             resursernas timkostnad. MO-, LO-, Affo-, det generella påslaget och materialpåslaget sätts under System → Kalkyler och
             TO-påslaget per resurs. När ordern är klar räknar efterkalkylen samma kedja med verklig förbrukning och
             rapporterad tid.{" "}
-            <Link href="/funktioner/kalkyl/">Mer om kalkylen i Nav|ERP</Link> och om påslagen i{" "}
+            <Link href="/funktioner/kalkyl/">Mer om kalkylen i GAWD|ERP</Link> och om påslagen i{" "}
             <Link href="/hjalp/system/#kalkyler">manualen</Link>.
           </p>
         </div>
       </div>
       <CtaBand
         title="Låt systemet räkna åt er"
-        text="Nav|ERP räknar förkalkyl och efterkalkyl för varje artikel och order. Gratis och med öppen källkod."
+        text="GAWD|ERP räknar förkalkyl och efterkalkyl för varje artikel och order. Gratis och med öppen källkod."
       >
         <div className="btnRow">
           <Link href="/kom-igang/" className="btn btnPrimary">
