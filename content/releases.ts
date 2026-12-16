@@ -12,6 +12,25 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.50",
+    date: "2026-12-16",
+    summary:
+      "Namnet skrivs nu med gemener, gawd, i hela appen, och logotypens symbol är mindre och centrerad mot ordet. Ett konto kan nekas att byta sitt eget lösenord – för ett konto som flera delar, som demons besökskonto. Demon ligger på demo.gawd.se.",
+    breaking: [
+      "En migration: 0255 lägger till rutan Får byta sitt lösenord på användarna. Den är ikryssad för alla konton, så ingenting ändras förrän en administratör kryssar ur den. Ingen ändring krävs i `.env`.",
+    ],
+    added: [
+      "Får byta sitt lösenord under System → Användare. Utan rutan visar Mina inställningar, på datorn och i mobildelen, texten \"Lösenordet för det här kontot byts av en administratör.\" i stället för Byt lösenord, och API:t nekar bytet. En administratör sätter fortfarande nytt lösenord på kontot. Rutan är till för ett konto som flera delar, så att ingen av dem kan låsa ute de andra.",
+    ],
+    changed: [
+      "Namnet skrivs gawd med gemener överallt där det syns: menyerna och knapparna (till exempel Öppna hela gawd), felmeddelandena, manualen, e-posten som gawd skickar själv, Excelmallarna och installationsskripten. Genitiv är gawds, som i Hämta gawds materiallista. SIE-filerna anger programmet som gawd i `#PROGRAM`, och PDF-dokumentens metadata likaså.",
+      "Logotypens symbol är mindre, ungefär lika hög som ordet gawd, och centrerad mot texten. Mobildelens startskärm har symbolen framför gawd mobil.",
+      "Demon har flyttat till demo.gawd.se, med besökskontot besok@demo.gawd.se. Besökskontot kan inte byta lösenord. Länkar till demo.naverp.se leder dit.",
+      "Repot på GitHub heter GAWD-ERP. Länkarna i README, manualen, ärendemallarna, installationsskripten och kommandot `nav` går dit. GitHub skickar vidare från det gamla namnet, så befintliga installationer, `git pull` och `nav uppdatera` fungerar som förut.",
+      "Skärmbilderna på webbplatsen och i README är tagna om med den nya logotypen.",
+    ],
+  },
+  {
     version: "0.8.49",
     date: "2026-12-16",
     summary:
