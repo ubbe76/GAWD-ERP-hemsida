@@ -20,3 +20,11 @@
     --site-section-y: 80px;
   }
 }
+
+/* The name gawd|ERP (components/Brand.tsx): Poppins cut to its letters. On
+   <body>, where next/font sets --font-poppins-brand — the same reason the
+   synced tokens.css declares --font-display/--font-body there. Here and not
+   in tokens.css, which is a copy of the app's and is overwritten by sync. */
+body {
+  --font-brand: var(--font-poppins-brand), var(--font-figtree), "Figtree", sans-serif;
+}
