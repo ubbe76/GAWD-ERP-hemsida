@@ -1,4 +1,4 @@
-// Release notes, newest first. One entry per tagged version of Nav|ERP.
+// Release notes, newest first. One entry per tagged version of GAWD|ERP.
 // `breaking` lists what needs action when updating, or changes numbers an
 // installation already shows — it is rendered first and highlighted.
 export interface Release {
@@ -11,6 +11,24 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: "0.8.49",
+    date: "2026-12-16",
+    summary:
+      "Nav har bytt namn till GAWD – Gratis Affärssystem för Werkstad och Drift. Logotypen är gawd | ERP med en cirkel med punkt som symbol, en grön ring och en guldpunkt, och webbplatsen har flyttat till gawd.se. Gamla länkar till naverp.se fungerar fortfarande och leder till samma sida på gawd.se.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`. Det som installationer och integrationer bygger på heter som förut: kommandot `nav`, servicekontot `naverp` och katalogen `Nav-ERP`, databasen och containrarna, API:ts sökvägar, webhookhuvudena `Nav-Event-*` och `Nav-Signature`, tilläggens `nav-plugin.json`, temafilernas format och fakturalådans mapp `Nav/Inlästa`.",
+      "Egna teman (System → Teman) behåller sin egen färg på Symbolens mitt, som förut var en mörkare grön. Guldpunkten väljs under Logotyp → Symbolens mitt i temaredigeraren.",
+      "En genväg på telefonens eller surfplattans hemskärm kan behålla det gamla namnet och ikonen tills den läggs till på nytt.",
+    ],
+    added: [],
+    changed: [
+      "Namnet GAWD i hela appen: menyerna, knapparna (till exempel Öppna hela GAWD och Installera GAWD), felmeddelandena och tipsen, manualen, fönster- och fliktitlarna, mobildelen och e-posten som GAWD skickar själv (testmejlet och den dagliga sammanställningen). SIE-filerna anger programmet som GAWD i `#PROGRAM`, och PDF-dokumentens metadata likaså.",
+      "Logotypen gawd | ERP med cirkeln med punkt i alla tre temana, i webbläsarfliken och på hemskärmen. Ringen är grön och punkten guld.",
+      "Webbplatsen heter gawd.se. Versionen i statusraden och användarmenyn, manualens länkar, ärendemallarna och installationsskripten leder dit. Demon ligger tills vidare kvar på demo.naverp.se.",
+      "Skärmbilderna på webbplatsen och i README är tagna om med den nya logotypen.",
+    ],
+  },
   {
     version: "0.8.48",
     date: "2026-12-15",
