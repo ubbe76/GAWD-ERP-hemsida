@@ -7,13 +7,13 @@ export const SITE = {
     // Under 160 characters, so search results show it whole.
     "Affärssystem med öppen källkod för svensk tillverkning: lager, inköp, försäljning, tillverkning, kalkyl och bokföring i ett system. Gratis och självhostat.",
   email: "info@naverp.se",
-  repoUrl: "https://github.com/ubbe76/Nav-ERP",
-  cloneUrl: "https://github.com/ubbe76/Nav-ERP.git",
+  repoUrl: "https://github.com/ubbe76/GAWD-ERP",
+  cloneUrl: "https://github.com/ubbe76/GAWD-ERP.git",
   // Raw files of the repository (the installation script on Kom igång).
-  rawUrl: "https://raw.githubusercontent.com/ubbe76/Nav-ERP",
+  rawUrl: "https://raw.githubusercontent.com/ubbe76/GAWD-ERP",
   // The issue chooser: Felrapport, Förslag and the private security report.
-  newIssueUrl: "https://github.com/ubbe76/Nav-ERP/issues/new/choose",
-  securityUrl: "https://github.com/ubbe76/Nav-ERP/security/advisories/new",
+  newIssueUrl: "https://github.com/ubbe76/GAWD-ERP/issues/new/choose",
+  securityUrl: "https://github.com/ubbe76/GAWD-ERP/security/advisories/new",
   // The public demo: a shared visitor account marked Endast läsning, so
   // visitors can open everything but change nothing. Published on purpose.
   demo: { url: "https://demo.naverp.se", user: "besok@demo.naverp.se", password: "visamigdemo" },

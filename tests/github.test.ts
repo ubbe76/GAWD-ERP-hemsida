@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fetchRepoStats, fetchRoadmap } from "@/lib/github";
 
-const REPO = "https://api.github.com/repos/ubbe76/Nav-ERP";
+const REPO = "https://api.github.com/repos/ubbe76/GAWD-ERP";
 const RELEASE = `${REPO}/releases/latest`;
 
 function fakeFetch(routes: Record<string, { status: number; body?: unknown }>, seen: RequestInit[] = []): typeof fetch {
@@ -18,11 +18,11 @@ describe("fetchRepoStats", () => {
     const stats = await fetchRepoStats(
       fakeFetch({
         [REPO]: { status: 200, body: { stargazers_count: 42 } },
-        [RELEASE]: { status: 200, body: { tag_name: "v0.4.0", html_url: "https://github.com/ubbe76/Nav-ERP/releases/tag/v0.4.0" } },
+        [RELEASE]: { status: 200, body: { tag_name: "v0.4.0", html_url: "https://github.com/ubbe76/GAWD-ERP/releases/tag/v0.4.0" } },
       }),
       undefined,
     );
-    expect(stats).toEqual({ stars: 42, release: { tag: "v0.4.0", url: "https://github.com/ubbe76/Nav-ERP/releases/tag/v0.4.0" } });
+    expect(stats).toEqual({ stars: 42, release: { tag: "v0.4.0", url: "https://github.com/ubbe76/GAWD-ERP/releases/tag/v0.4.0" } });
   });
 
   it("klarar sig utan release", async () => {
@@ -54,7 +54,7 @@ describe("fetchRoadmap", () => {
   const issue = (number: number, labels: string[], extra: Record<string, unknown> = {}) => ({
     number,
     title: `Förslag ${number}`,
-    html_url: `https://github.com/ubbe76/Nav-ERP/issues/${number}`,
+    html_url: `https://github.com/ubbe76/GAWD-ERP/issues/${number}`,
     labels: labels.map((name) => ({ name })),
     ...extra,
   });
@@ -76,10 +76,10 @@ describe("fetchRoadmap", () => {
       undefined,
     );
     expect(items).toEqual([
-      { number: 8, title: "Förslag 8", url: "https://github.com/ubbe76/Nav-ERP/issues/8", priority: "medel", areas: ["tillverkning", "lager"] },
-      { number: 11, title: "Förslag 11", url: "https://github.com/ubbe76/Nav-ERP/issues/11", priority: "låg", areas: ["lager"] },
-      { number: 32, title: "Förslag 32", url: "https://github.com/ubbe76/Nav-ERP/issues/32", priority: "låg", areas: ["kalkyl"] },
-      { number: 40, title: "Förslag 40", url: "https://github.com/ubbe76/Nav-ERP/issues/40", priority: null, areas: [] },
+      { number: 8, title: "Förslag 8", url: "https://github.com/ubbe76/GAWD-ERP/issues/8", priority: "medel", areas: ["tillverkning", "lager"] },
+      { number: 11, title: "Förslag 11", url: "https://github.com/ubbe76/GAWD-ERP/issues/11", priority: "låg", areas: ["lager"] },
+      { number: 32, title: "Förslag 32", url: "https://github.com/ubbe76/GAWD-ERP/issues/32", priority: "låg", areas: ["kalkyl"] },
+      { number: 40, title: "Förslag 40", url: "https://github.com/ubbe76/GAWD-ERP/issues/40", priority: null, areas: [] },
     ]);
   });
 

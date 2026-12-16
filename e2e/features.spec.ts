@@ -39,7 +39,7 @@ test("installationsguiden visar installationsskriptet före stegen för hand", a
   await page.goto("/kom-igang/");
   const script = page.getByRole("region", { name: "Installera med ett kommando" });
   await expect(script).toContainText(
-    "curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera.sh | sudo bash"
+    "curl -fsSL https://raw.githubusercontent.com/ubbe76/GAWD-ERP/main/scripts/installera.sh | sudo bash"
   );
   await expect(script).toContainText("engångskod");
   await expect(script).toContainText("krypteringsnyckel");
@@ -47,7 +47,7 @@ test("installationsguiden visar installationsskriptet före stegen för hand", a
   await expect(script.getByRole("link", { name: "Guider" })).toHaveAttribute("href", /\/guider\/$/);
   const mac = page.getByRole("region", { name: "På Mac" });
   await expect(mac).toContainText(
-    "curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera-mac.sh | bash"
+    "curl -fsSL https://raw.githubusercontent.com/ubbe76/GAWD-ERP/main/scripts/installera-mac.sh | bash"
   );
   await expect(mac.getByRole("link", { name: "Installera på en Mac" })).toHaveAttribute(
     "href",
@@ -83,7 +83,7 @@ test("installationsguiden säger före stegen att GAWD|ERP inte är redo för pr
   await page.goto("/kom-igang/");
   const notice = page.getByRole("note", { name: "Ännu inte redo för produktion" });
   await expect(notice).toContainText("använd det ännu inte som ert enda affärssystem eller för er skarpa bokföring");
-  await expect(notice.getByRole("link", { name: "berätta gärna" })).toHaveAttribute("href", "https://github.com/ubbe76/Nav-ERP/issues/new/choose");
+  await expect(notice.getByRole("link", { name: "berätta gärna" })).toHaveAttribute("href", "https://github.com/ubbe76/GAWD-ERP/issues/new/choose");
   const noticeBox = await notice.boundingBox();
   const stepsBox = await page.getByRole("list", { name: "Installationssteg" }).boundingBox();
   expect(noticeBox!.y).toBeLessThan(stepsBox!.y);
@@ -103,10 +103,10 @@ test("öppen källkod-sidan bjuder in till att hjälpa till, även utan att prog
   await expect(page.getByText("Ni behöver inte kunna programmera för att hjälpa till")).toBeVisible();
   await expect(page.getByRole("link", { name: "skapa ett ärende på GitHub" })).toHaveAttribute(
     "href",
-    "https://github.com/ubbe76/Nav-ERP/issues/new/choose",
+    "https://github.com/ubbe76/GAWD-ERP/issues/new/choose",
   );
   await expect(page.getByRole("link", { name: "privat" })).toHaveAttribute(
     "href",
-    "https://github.com/ubbe76/Nav-ERP/security/advisories/new",
+    "https://github.com/ubbe76/GAWD-ERP/security/advisories/new",
   );
 });

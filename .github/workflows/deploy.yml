@@ -36,7 +36,7 @@ jobs:
       # (a read-only fine-grained token) is only needed while it is private.
       - uses: actions/checkout@v4
         with:
-          repository: ubbe76/Nav-ERP
+          repository: ubbe76/GAWD-ERP
           path: .nav-erp
           fetch-depth: 0
           token: ${{ secrets.NAV_ERP_SECRET || github.token }}

@@ -25,7 +25,7 @@ describe("siteGraph", () => {
     expect(org).toMatchObject({
       name: "GAWD|ERP",
       founder: { "@id": "https://naverp.se/#author" },
-      sameAs: ["https://github.com/ubbe76/Nav-ERP"],
+      sameAs: ["https://github.com/ubbe76/GAWD-ERP"],
     });
   });
 

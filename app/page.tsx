@@ -72,7 +72,7 @@ const COSTS = [
   { value: "Er tid", title: "Installation", text: "Någon som kan Docker — er IT-ansvarige, en konsult ni själva väljer, eller ni själva." },
 ];
 
-const INSTALL = `git clone ${SITE.cloneUrl}
+const INSTALL = `git clone ${SITE.cloneUrl} Nav-ERP
 cd Nav-ERP
 cp .env.example .env    # byt JWT_SECRET innan ni går live
 docker compose up -d --build`;

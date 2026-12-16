@@ -3,7 +3,7 @@ export interface RepoStats {
   release: { tag: string; url: string } | null;
 }
 
-const API = "https://api.github.com/repos/ubbe76/Nav-ERP";
+const API = "https://api.github.com/repos/ubbe76/GAWD-ERP";
 
 async function getJson(fetchImpl: typeof fetch, url: string, token: string | undefined): Promise<unknown> {
   try {

@@ -1,6 +1,6 @@
 # Hemsida för GAWD|ERP
 
-Den publika webbplatsen för [GAWD|ERP](https://github.com/ubbe76/Nav-ERP): en statiskt exporterad
+Den publika webbplatsen för [GAWD|ERP](https://github.com/ubbe76/GAWD-ERP): en statiskt exporterad
 Next.js-sajt på svenska. Design och beslut: `docs/superpowers/specs/2026-10-14-hemsida-design.md`.
 
 ## Kom igång

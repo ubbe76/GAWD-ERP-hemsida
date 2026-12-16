@@ -78,7 +78,7 @@ const STEPS: Step[] = [
     more: (
       <>
         <p>Kör sedan, som naverp:</p>
-        <CodeBlock code={`git clone ${SITE.cloneUrl}\ncd Nav-ERP\ncp .env.example .env\nchmod 600 .env`} />
+        <CodeBlock code={`git clone ${SITE.cloneUrl} Nav-ERP\ncd Nav-ERP\ncp .env.example .env\nchmod 600 .env`} />
       </>
     ),
   },

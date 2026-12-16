@@ -8,7 +8,7 @@ import { MANUAL_DATES_FILE, SyncError, syncContent } from "../lib/sync";
 // Source: NAV_ERP_DIR, else the sibling checkout ../dev. Only when neither is
 // set up do we shallow-clone the public repo (CI checks the repo out itself
 // and sets NAV_ERP_DIR, so private repos work there with a token).
-const REPO = "https://github.com/ubbe76/Nav-ERP.git";
+const REPO = "https://github.com/ubbe76/GAWD-ERP.git";
 
 async function main() {
   const root = process.cwd();
