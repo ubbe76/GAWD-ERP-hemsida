@@ -12,6 +12,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.51",
+    date: "2026-12-17",
+    summary:
+      "Priser kan nu justeras i bulk under Artiklar → Prisjustering: leverantörspriser, standardpriser, försäljningspriser, prislistor och kundpriser, med procent eller belopp, direkt eller från ett senare datum, och med Ångra. Det är enklare att komma tillbaka från ett kort till listan: sökvägen står överst på varje kort, ett klick på fliken går tillbaka och ← och → i toppremsan följer fliken du står i. Rapportera visar materialet som dras, på datorn och i mobildelen.",
+    breaking: [
+      "En migration: 0256 lägger till prisjusteringarna och nummerserien PJ. Ingen ändring krävs i `.env`.",
+    ],
+    added: [
+      "Artiklar → Prisjustering, som också finns under Försäljning och Inköp: ändra många priser på en gång med Procent eller Belopp. En justering gäller en pristyp — Leverantörspris (med staffelpriserna), Standardpris, Försäljningspris, Prislista eller Kundpris — och ett urval på leverantör eller huvudleverantör, artikelkod och sökning, varugrupp, artikeltyp, valuta, prislista eller kund. Avrundning väljs i rutinen: Ingen, Öre, Hela kronor eller Tiotal.",
+      "Förhandsgranska visar varje pris före och efter innan något sparas, och enskilda priser kan avmarkeras. Med Gäller från i dag ändras priserna direkt med Genomför. Med ett senare datum sparas justeringen som Planerad med Planera, och gawd ändrar priserna strax efter midnatt den dagen. En planerad justering kan genomföras direkt med Genomför nu eller avbrytas med Avbryt, och en genomförd kan ångras med Ångra.",
+      "Varje justering får ett nummer i serien PJ och sparas med alla priser före och efter. Ett pris som någon har ändrat efter att justeringen sparades skrivs inte över, varken när justeringen genomförs eller när den ångras. Kortet visar sådana priser som Överhoppad eller Inte ångrad, med skälet.",
+      "Behörigheten följer pristypen: samma som för att ändra priset på annat sätt, och prislistor bara för en administratör.",
+      "Lås listan i Artikelregister: med nålen bredvid rubriken i den smala listan ligger listan kvar till vänster, och artikelkortet öppnas bredvid den. Valet sparas i webbläsaren.",
+      "Rapportera, under Tillverkning och i mobildelen, visar operationens material med planerat och förbrukat: det som dras när operationen rapporteras och orderns övriga material, som dras vid slutrapporteringen.",
+      "API: `/price-adjustments` med `preview`, `apply` (Genomför nu), `cancel` och `undo`.",
+    ],
+    changed: [
+      "Sökvägen, till exempel Artiklar › Artikelregister, står överst på varje kort. Funktionens namn leder tillbaka till listan som du lämnade den, med samma sökning, filter och sortering, och raden du kom från är markerad.",
+      "Ett klick på fliken du står i går tillbaka till listan.",
+      "← och → i toppremsan går bakåt och framåt i fliken du står i, med en egen historik per flik, så att de aldrig backar en annan flik. Har du osparade ändringar frågar gawd först.",
+      "Ett klick på en artikel i Artikelregister öppnar hela artikelkortet direkt, både i den smala listan och i tabellen. Sammanfattningen bredvid listan är borttagen, och sparade flikar, favoriter och bokmärken till den leder till artikelkortet.",
+    ],
+  },
+  {
     version: "0.8.50",
     date: "2026-12-16",
     summary:

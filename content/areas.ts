@@ -211,6 +211,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Artikelkort med flikarna Allmänt, Beredning, Försäljning, Lager, Kalkyl, Revisioner och Filer — på Försäljning står kundernas priser och artikelnummer och prislistornas priser för artikeln.",
           "Artikelgrupper, alternativa enheter och leverantörskatalog med staffelpriser.",
           "Prishistorik för standardkostnad, försäljningspris och leverantörspriser.",
+          "Prisjustering i bulk: leverantörspriser, standardpriser, försäljningspriser, prislistor och kundpriser med procent eller belopp, urval på leverantör, varugrupp och artikeltyp, valbar avrundning, direkt eller från ett datum, och Ångra.",
           "Import och export av artiklar, struktur, operationer och priser i CSV eller Excel, med färdiga Excelmallar — kom igång med data från ert gamla system, och exportera, ändra och läs in igen.",
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
