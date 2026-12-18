@@ -12,6 +12,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.52",
+    date: "2026-12-18",
+    summary:
+      "Huvudmenyn har sju ikoner i stället för fjorton: Start, Artiklar & lager, Inköp, Försäljning, Tillverkning, Ekonomi & lön och System. Beredning på artikelkortet visar operationerna och materialet i två tabeller, och artikelträdet skiljer tillverkade artiklar från köpta. I prisjusteringen kan ett enskilt pris få en egen procent eller ett eget belopp.",
+    breaking: [
+      "En migration: 0257 sparar prisjusteringarnas egna ändringar. Ingen ändring krävs i `.env`.",
+      "Egna teman: färgerna för de tidigare modulerna Lager, Personal & lön, Kvalitet och Rapporter (`--module-stock`, `--module-staff`, `--module-quality`, `--module-reports` och deras rutor) finns inte längre. En temafil som har dem läses in som vanligt, och de färgerna hoppas över.",
+      "Tillägg: en sida med `module` `lager` visas under Artiklar & lager, och en med `personal` eller `rapporter` under Ekonomi & lön.",
+    ],
+    added: [
+      "Egen ändring i Prisjustering: i förhandsgranskningen kan varje pris få en egen procent eller ett eget belopp i stället för justeringens. Nytt och Ändring räknas om direkt, och justeringens kort visar kolumnen Egen ändring och hur många priser som har den.",
+      "Hjälp är ett frågetecken i toppremsan, bredvid kuvertet, och öppnar manualen. F1 och hjälpknappen på en sida öppnar som förut hjälpen för just den sidan.",
+      "API: `POST /price-adjustments` tar `rows[].value`, radens egna ändring i justeringens enhet.",
+    ],
+    changed: [
+      "Huvudmenyn har sju ikoner. Start har Översikt och dina favoriter. Artiklar & lager har artikelregistret och lagret, Tillverkning har fått grupperna Kvalitet och Kalkylutfall, och Ekonomi & lön har bokföringen och Personal & lön. Rapporterna ligger under modulen de handlar om, och Försäljning och Inköp har var sin grupp Rapporter. Aviseringar är klockan i toppremsan, som förut.",
+      "Adresserna är desamma, så sparade flikar, favoriter och bokmärken fungerar. Modulsidorna Lager, Kvalitet och Personal & lön leder till Artiklar & lager, Tillverkning och Ekonomi & lön. Sidan Rapporter finns kvar men har ingen egen ikon.",
+      "Den som bara har behörigheten Lager, Kvalitet eller Personal & lön ser modulen den ingår i, med bara sina egna funktioner. Den som bara har Rapporter hittar rapporterna under Artiklar & lager, Inköp, Försäljning och Tillverkning.",
+      "Beredning på artikelkortet: överst den valda artikelns Saldo, Ritning och senaste Förkalkyl, sedan tabellen Operationer med en summarad, där lego- och kalkyloperationer inte räknas, och tabellen Material, där Till op. visar vilken operation som drar raden. Ritningar och filer ligger sist, och radernas mindre vanliga åtgärder i ⋯-menyn.",
+      "Artikelträdet i Beredning: tillverkade artiklar står i fetstil, köpta i grått och tjänster i grått och kursivt, med en förklaring under trädet. Linjer visar vilken artikel en komponent sitter under, och långa benämningar bryts i stället för att kapas.",
+      "Menyvägarna i felmeddelandena, Excelmallarna och manualen har de nya namnen, till exempel Ekonomi & lön → Valutakurser.",
+    ],
+  },
+  {
     version: "0.8.51",
     date: "2026-12-17",
     summary:

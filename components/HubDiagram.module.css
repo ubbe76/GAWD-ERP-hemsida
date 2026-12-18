@@ -64,9 +64,12 @@
 }
 
 /* The area's module colour is the spoke's currentColor: the card's edge,
-   tint and icon mix it (the texts have their own colours). */
+   tint and icon mix it (the texts have their own colours). Lager and
+   Personal take the colour of the app module they are part of since 0.8.52
+   (Artiklar & lager, Ekonomi & lön), whose own colours went with the menu's
+   seven icons. */
 .spoke[data-module="stock"] {
-  color: var(--module-stock);
+  color: var(--module-articles);
 }
 
 .spoke[data-module="purchase"] {
@@ -78,7 +81,7 @@
 }
 
 .spoke[data-module="staff"] {
-  color: var(--module-staff);
+  color: var(--module-finance);
 }
 
 .spoke[data-module="sales"] {
