@@ -110,7 +110,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "prova",
         question: "Kan vi prova utan att lägga in egna data?",
         answer:
-          "Ja. Enklast är demon på demo.gawd.se, ett påhittat företag med ordrar, planering och bokföring, där ni loggar in med ett konto som bara kan läsa. På en egen installation skapar kommandot nav exempeldata samma påhittade företag, och där kan ni lägga en kundorder och följa flödet hela vägen. När ni vill börja på riktigt tömmer nav börja-om databasen.",
+          "Ja. Enklast är demon på demo.gawd.se, ett påhittat företag med ordrar, planering och bokföring, där ni loggar in med ett konto som bara kan läsa. På en egen installation skapar kommandot sudo gawd exempeldata samma påhittade företag, och där kan ni lägga en kundorder och följa flödet hela vägen. När ni vill börja på riktigt tömmer sudo gawd börja-om databasen.",
         more: { href: "/kom-igang/#demo", label: "Inloggningen till demon" },
       },
       {
