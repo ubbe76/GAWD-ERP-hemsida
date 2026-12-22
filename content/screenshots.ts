@@ -3,11 +3,11 @@ export const SCREENSHOTS = {
   dashboard:
     "Översikten i gawd|ERP: öppna inköps-, tillverknings- och försäljningsordrar, sådant att bevaka, pågående tillverkning och senaste lagerhändelser.",
   article:
-    "Artikelkortets flik Beredning: artikelträdet med komponenter till vänster, och till höger ritningen med sin aktiva revision och rutten med operationer, ställtid och tid per enhet.",
+    "Artikelkortets flik Beredning: artikelträdet till vänster med tillverkade artiklar i fetstil och köpta i grått, och till höger saldo, ritning och förkalkyl, operationerna med summa och materialet med den operation det går till.",
   "article-overview":
     "Artikelöversikten: lagersaldo, beställningspunkt och huvudleverantör, och därunder alla behov och allt inkommande i datumordning med löpande disponibelt.",
   "manufacturing-orders":
-    "Tillverkningsordrarna: den smala listan med artikel, antal, färdigdatum och status till vänster och en pågående tillverkningsorder med material och vad den går till till höger.",
+    "Tillverkningsordrarna: den smala listan med artikel, antal, färdigdatum och status till vänster och till höger en pågående tillverkningsorder där varje grupp står i en egen ram: materialet har grön kant eftersom allt är förbrukat, och en rad med genvägar visar att en av fyra operationer är klar.",
   belaggning:
     "Beläggningen per resurs och vecka: planerade timmar mot tillgänglig tid, där svetsningen är överbelagd vecka 49 och markeras röd.",
   "dagplan-mote":
