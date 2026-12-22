@@ -32,6 +32,7 @@ export default async function GuidePage({ params }: Props) {
   const guide = getGuide((await params).guide);
   if (!guide) notFound();
   const others = GUIDES.filter((g) => g.slug !== guide.slug && g.group === guide.group);
+  const flow = guide.group === "Flöden";
   return (
     <>
       <JsonLd data={withSoftware(guideArticle(guide))} />
@@ -46,9 +47,11 @@ export default async function GuidePage({ params }: Props) {
 
       <div className="container">
         <p className={styles.checked}>
-          Kontrollerad mot {guide.cardTitle}s dokumentation{" "}
-          <time dateTime={guide.checked}>{formatDate(guide.checked)}</time>. Konsolernas menyer kan ha bytt namn sedan
-          dess.
+          Kontrollerad mot {flow ? "användarmanualen" : `${guide.cardTitle}s dokumentation`}{" "}
+          <time dateTime={guide.checked}>{formatDate(guide.checked)}</time>.{" "}
+          {flow
+            ? "Företag, nummer och belopp i exemplet är påhittade."
+            : "Konsolernas menyer kan ha bytt namn sedan dess."}
         </p>
 
         <section className={styles.box} aria-labelledby="behover">
@@ -75,12 +78,12 @@ export default async function GuidePage({ params }: Props) {
 
         <section className={styles.section} aria-labelledby="kallor">
           <h2 id="kallor" className={styles.h2}>
-            Källor
+            {flow ? "Läs mer i manualen" : "Källor"}
           </h2>
           <ul className={styles.sources}>
             {guide.sources.map((s) => (
               <li key={s.href}>
-                <a href={s.href}>{s.label}</a>
+                {s.href.startsWith("/") ? <Link href={s.href}>{s.label}</Link> : <a href={s.href}>{s.label}</a>}
               </li>
             ))}
           </ul>
@@ -89,7 +92,7 @@ export default async function GuidePage({ params }: Props) {
         {others.length > 0 && (
           <section className={styles.section} aria-labelledby="fler">
             <h2 id="fler" className={styles.h2}>
-              Andra sätt
+              {flow ? "Fler flöden" : "Andra sätt"}
             </h2>
             <ul className={styles.others}>
               {others.map((g) => (

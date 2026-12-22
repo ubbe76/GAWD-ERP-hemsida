@@ -178,8 +178,8 @@ export function techArticle(chapter: ManualChapter, dateModified?: string) {
 }
 
 /**
- * A guide under /guider/. `dateModified` is the day it was checked against the
- * other product's documentation. Render it through withSoftware.
+ * A guide under /guider/. `dateModified` is the day it was checked against its
+ * sources: the user manual, or the other product's documentation. Render it through withSoftware.
  */
 export function guideArticle(guide: { slug: string; title: string; description: string; checked: string }) {
   const url = absoluteUrl(`/guider/${guide.slug}/`);

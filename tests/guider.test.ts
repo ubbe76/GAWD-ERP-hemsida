@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GUIDES, GUIDE_GROUPS, getGuide } from "@/content/guider";
 
-// Guider (/guider/): every guide is complete, dated and points at the other
-// product's own documentation, so it can be re-checked when that changes.
+// Guider (/guider/): every guide is complete, dated and points at its sources —
+// the manual for a flow, the other product's own documentation for an access
+// guide — so it can be re-checked when they change.
 describe("guiderna", () => {
   it("har unika slugs, en egen fil och en grupp som finns", () => {
     const slugs = GUIDES.map((g) => g.slug);
@@ -21,7 +22,7 @@ describe("guiderna", () => {
     for (const g of GUIDES) {
       expect(g.checked, g.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(g.sources.length, g.slug).toBeGreaterThan(0);
-      for (const s of g.sources) expect(s.href, `${g.slug}: ${s.label}`).toMatch(/^https:\/\//);
+      for (const s of g.sources) expect(s.href, `${g.slug}: ${s.label}`).toMatch(g.group === "Flöden" ? /^\/hjalp\/[a-z-]+\/#[a-z0-9-]+$/ : /^https:\/\//);
     }
   });
 

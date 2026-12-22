@@ -9,9 +9,9 @@ import { breadcrumbs } from "@/lib/structured-data";
 import styles from "./guider.module.css";
 
 export const metadata: Metadata = {
-  title: "Guider: driftsätt gawd|ERP steg för steg",
+  title: "Guider: arbetsflöden och säker åtkomst",
   description:
-    "Guider för gawd|ERP steg för steg: så når ni systemet säkert genom Tailscale, NetBird eller Twingate med https, utan att öppna servern mot internet.",
+    "Guider för gawd|ERP steg för steg: från inköp till betalfil, från offert till inbetalning, månadsavslut, och säker åtkomst med Tailscale, NetBird eller Twingate.",
 };
 
 // The three access guides side by side, so the reader can pick one. Prices
@@ -56,7 +56,7 @@ export default function GuidesPage() {
       <PageHero
         eyebrow="Guider"
         title="Guider"
-        lead="Steg för steg för det som ligger runt gawd|ERP — hur ni når det säkert i dag, och fler guider efter hand. Installationen står under Kom igång."
+        lead="Steg för steg: arbetsflöden från början till slut med ett genomgående exempel, och hur ni når gawd|ERP säkert utifrån. Installationen står under Kom igång."
       />
       <div className="container">
         {GUIDE_GROUPS.map((group, i) => (
@@ -64,6 +64,14 @@ export default function GuidesPage() {
             <h2 id={`grupp-${i}`} className={styles.groupTitle}>
               {group}
             </h2>
+            {group === "Flöden" && (
+              <div className={styles.intro}>
+                <p>
+                  Manualen beskriver varje funktion för sig. De här guiderna följer i stället ett ärende genom hela
+                  gawd|ERP: vad ni klickar på i varje steg, vilken status det ger och vad som bokförs.
+                </p>
+              </div>
+            )}
             {group === "Säker åtkomst" && (
               <div className={styles.intro}>
                 <p>
