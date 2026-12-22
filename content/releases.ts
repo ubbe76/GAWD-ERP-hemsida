@@ -12,6 +12,31 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.53",
+    date: "2026-12-22",
+    summary:
+      "Kommandot som sköter installationen heter gawd i stället för nav: sudo gawd uppdatera, sudo gawd status och så vidare. Det gamla namnet fungerar fortfarande. Tillverkningsordern har fått tydligare grupper där färgen visar vad som är klart, på väg eller saknas, och en kundorder vars varor borde ha skickats visas som sen även när de ligger på hyllan.",
+    breaking: [
+      "Kommandot heter `gawd`. Uppdatera den här gången med `sudo nav uppdatera` (på en Mac och i Proxmox LXC `nav uppdatera`) och kör sedan `sudo nav status` en gång, så läggs `gawd` till. `nav` finns kvar och gör samma sak, så egna skript och schemalagda jobb behöver inte ändras. Får kommandot inte lägga till namnet på en Mac visar det raden att köra.",
+      "Fler kundorder kan visas som Sen och i filtret Leverans i fara: en rad vars avsändningsdag har passerat räknas nu som sen även när lagret täcker den. Tidigare stod det Leverans i tid.",
+      "Inga migrationer, och ingen ändring krävs i `.env`.",
+    ],
+    added: [
+      "Tillverkningsordern: varje grupp står i en egen ram med en färgad kant överst — grön när allt är klart, blå när något är på väg, gul när något kommer sent och röd när material saknas. En rad med gruppernas namn under statusraden hoppar till gruppen, och Material och Operationer visar sin sammanfattning där, till exempel 3 av 3 saknas.",
+      "Varje materialrad på tillverkningsordern har en etikett: I lager, Kommer med datum, Datum saknas, Sent, Saknas med antal eller Förbrukat.",
+      "Stäng alla längst till höger i flikraden stänger alla flikar och öppnar Översikten. Har någon flik osparade ändringar frågar gawd först.",
+      "Kalkylspecifikationen jämför priset på artikeln med kalkylens, i kronor och procent, ovanför Sätt standardpris och Sätt försäljningspris.",
+      "API: `GET /cost-calculations/:id` har `articlePrices`, artikelns nuvarande standardkostnad och försäljningspris.",
+    ],
+    changed: [
+      "Leveransläge på kundordern räknar beräknad leverans från i dag när avsändningsdagen har passerat, och märkets lista visar vilken dag raden skulle ha skickats.",
+      "Stämpelterminalens Välj operationer har en rad per operation med kolumner för TO, Artikel, Operation, Resurs, Kvar, Status och Färdigdatum. På en smal skärm är det kort, som förut.",
+      "Antal att förkalkylera på artikelns flik Kalkyl är förifyllt med artikelns Orderkvantitet.",
+      "Tabellerna Material och Operationer på tillverkningsordern är smalare och klipps inte längre när ordern står bredvid listan. Artikelträdet i Beredning tar också mindre plats.",
+      "Manualen: utkastet från Omför får dagens datum, och avsnittet om momsomföringen visar steg för steg hur den ångras med rätt datum.",
+    ],
+  },
+  {
     version: "0.8.52",
     date: "2026-12-18",
     summary:

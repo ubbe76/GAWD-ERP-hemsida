@@ -43,7 +43,7 @@ test("installationsguiden visar installationsskriptet före stegen för hand", a
   );
   await expect(script).toContainText("engångskod");
   await expect(script).toContainText("krypteringsnyckel");
-  await expect(script).toContainText("sudo nav uppdatera");
+  await expect(script).toContainText("sudo gawd uppdatera");
   await expect(script.getByRole("link", { name: "Guider" })).toHaveAttribute("href", /\/guider\/$/);
   const mac = page.getByRole("region", { name: "På Mac" });
   await expect(mac).toContainText(

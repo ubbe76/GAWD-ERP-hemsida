@@ -203,31 +203,34 @@ export default function GetStartedPage() {
           <CodeBlock code={READ_FIRST} />
           <p>och kör det sedan:</p>
           <CodeBlock code="sudo bash installera.sh" />
-          <h3 id="nav" className={styles.h3}>
-            Kommandot nav
+          <h3 id="gawd" className={styles.h3}>
+            Kommandot gawd
           </h3>
-          <p>Efter installationen sköts gawd|ERP på servern med kommandot nav:</p>
+          <p>Efter installationen sköts gawd|ERP på servern med kommandot gawd:</p>
           <ul className={styles.list}>
             <li>
-              <code>sudo nav status</code> — version, adress, läget och senaste säkerhetskopian
+              <code>sudo gawd status</code> — version, adress, läget och senaste säkerhetskopian
             </li>
             <li>
-              <code>sudo nav uppdatera</code> — ny version, med en säkerhetskopia först
+              <code>sudo gawd uppdatera</code> — ny version, med en säkerhetskopia först
             </li>
             <li>
-              <code>sudo nav säkerhetskopia</code> — en säkerhetskopia nu
+              <code>sudo gawd säkerhetskopia</code> — en säkerhetskopia nu
             </li>
             <li>
-              <code>sudo nav loggar</code> — loggarna, om något krånglar
+              <code>sudo gawd loggar</code> — loggarna, om något krånglar
             </li>
             <li>
-              <code>sudo nav exempeldata</code> — ett påhittat företag att prova med, och{" "}
-              <code>sudo nav börja-om</code> när ni vill börja på riktigt
+              <code>sudo gawd exempeldata</code> — ett påhittat företag att prova med, och{" "}
+              <code>sudo gawd börja-om</code> när ni vill börja på riktigt
             </li>
             <li>
-              <code>sudo nav hjälp</code> — alla kommandon
+              <code>sudo gawd hjälp</code> — alla kommandon
             </li>
           </ul>
+          <p>
+            Före version 0.8.53 hette kommandot <code>nav</code>. Det namnet fungerar fortfarande.
+          </p>
         </section>
 
         <section id="mac" className={`${styles.needs} ${styles.install}`} aria-labelledby="mac-rubrik">
@@ -247,8 +250,8 @@ export default function GetStartedPage() {
             </li>
             <li>
               Sedan gör skriptet samma sak som på en server: inställningarna, det färdigbyggda programmet, en
-              säkerhetskopia varje natt och kommandot nav — på en Mac utan sudo, till exempel{" "}
-              <code>nav status</code> och <code>nav uppdatera</code>.
+              säkerhetskopia varje natt och kommandot gawd — på en Mac utan sudo, till exempel{" "}
+              <code>gawd status</code> och <code>gawd uppdatera</code>.
             </li>
             <li>
               Docker Desktop och gawd|ERP startar när ni loggar in på Macen, och skriptet erbjuder att hålla Macen
@@ -285,7 +288,7 @@ export default function GetStartedPage() {
               engångskoden och krypteringsnyckeln.
             </li>
             <li>
-              Kommandot nav körs i LXC:n, utan sudo: öppna LXC:ns Console i Proxmox, eller skriv{" "}
+              Kommandot gawd körs i LXC:n, utan sudo: öppna LXC:ns Console i Proxmox, eller skriv{" "}
               <code>pct enter</code> och LXC:ns nummer i serverns skal.
             </li>
             <li>
@@ -319,7 +322,7 @@ export default function GetStartedPage() {
               hur. Lägg också till mappen med säkerhetskopiorna i Hyper Backup till en extern disk eller molntjänst.
             </li>
             <li>
-              Kommandot nav körs med sudo över SSH, till exempel <code>sudo nav status</code>. gawd|ERP startar av sig
+              Kommandot gawd körs med sudo över SSH, till exempel <code>sudo gawd status</code>. gawd|ERP startar av sig
               självt när NAS:en startar.
             </li>
           </ul>
@@ -386,11 +389,15 @@ export default function GetStartedPage() {
           <div>
             <h2 className={styles.h2}>Uppdatera</h2>
             <p>
-              Installerat med skriptet: <code>sudo nav uppdatera</code> tar en säkerhetskopia, hämtar den nya
+              Installerat med skriptet: <code>sudo gawd uppdatera</code> tar en säkerhetskopia, hämtar den nya
               versionen och startar om. Databasen migreras automatiskt när API:et startar. Läs först vad som kräver
               åtgärd under <Link href="/versioner/">Versioner</Link>.
             </p>
-            <CodeBlock code="sudo nav uppdatera" />
+            <CodeBlock code="sudo gawd uppdatera" />
+            <p>
+              Har ni en version före 0.8.53 heter kommandot <code>nav</code>: kör <code>sudo nav uppdatera</code> och sedan{" "}
+              <code>sudo nav status</code>, så läggs <code>gawd</code> till.
+            </p>
             <p>
               Installerat steg för steg: nya versioner hämtas med git. Installerade ni före version 0.1.0-alpha? Lägg
               då först till <code>POSTGRES_PASSWORD=erp_dev_password</code> i <code>.env</code> — en befintlig databas
@@ -425,18 +432,18 @@ export default function GetStartedPage() {
             <li>
               <strong>Server:</strong> <code>sudo docker compose down --volumes --rmi all</code> i{" "}
               <code>/home/naverp/Nav-ERP</code> tar bort containrarna, databasen och programmet. Ta sedan bort den
-              nattliga säkerhetskopian, kommandot nav och kontot naverp.
+              nattliga säkerhetskopian, kommandot gawd och kontot naverp.
             </li>
             <li>
               <strong>Mac:</strong> samma kommando, utan sudo, i <code>~/Nav-ERP</code>. Ta sedan bort mappen,
-              kommandot nav och de två jobben som startar Docker Desktop och tar säkerhetskopian.
+              kommandot gawd och de två jobben som startar Docker Desktop och tar säkerhetskopian.
             </li>
             <li>
               <strong>Proxmox VE:</strong> ta bort LXC:n — allt finns i den.
             </li>
             <li>
               <strong>Synology NAS:</strong> ta bort säkerhetskopians uppgift i Task Scheduler och kör samma kommando
-              i <code>docker/nav-erp</code>. Ta sedan bort mappen och kommandot nav.
+              i <code>docker/nav-erp</code>. Ta sedan bort mappen och kommandot gawd.
             </li>
           </ul>
           <p>
