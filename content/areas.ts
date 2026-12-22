@@ -473,6 +473,10 @@ export const FEATURE_AREAS: FeatureArea[] = [
     screenshot: "article",
     gallery: [
       { shot: "kalkyl", caption: "Förkalkyler och efterkalkyler på artikelns flik Kalkyl." },
+      {
+        shot: "kalkylspecifikation",
+        caption: "Kalkylspecifikationen: från material och lön till försäljningspris, och kalkylens priser jämförda med artikelns.",
+      },
       { shot: "marginal", caption: "Marginalrapporten: täckningsbidrag och täckningsgrad per månad." },
     ],
     groups: [
@@ -483,7 +487,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Materialkostnad från standardpris eller aktiv leverantörs pris, med staffelpris för kalkylantalet.",
           "Flernivåkalkyl: halvfabrikat räknas ur sin egen struktur och rutt.",
           "Varje kalkyl sparar inställningarna den kördes med — en gammal kalkyl går alltid att förstå.",
-          "Sätt standardpris och Sätt försäljningspris för tillbaka en sparad kalkyl till artikeln.",
+          "Sätt standardpris och Sätt försäljningspris för tillbaka en sparad kalkyl till artikeln. Ovanför knapparna står artikelns pris, kalkylens pris och skillnaden i kronor och procent.",
           "Förkalkylera flera: kalkylera om en egen lista med kopierade artiklar eller ett filtrerat urval i ett svep, med ändringen mot förra kalkylen.",
           "Kalkyloperationer: tid som prissätts i förkalkylen men aldrig följer med till tillverkningsordern.",
         ],
@@ -597,6 +601,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       "Personalen stämplar närvaro och arbete på en delad skärm i verkstaden. Tiden hamnar direkt på tillverkningsordern och i efterkalkylen, och samma underlag blir efter attest en PAXml-fil till lönesystemet.",
     screenshot: "terminal",
     gallery: [
+      { shot: "operationsval", caption: "Välj operationer i stämpelterminalen: en rad per operation, med hur många som är redo att börja på." },
       { shot: "pagaende-arbete", caption: "Pågående arbete: vem som är instämplad på vilken operation." },
       { shot: "veckoschema", caption: "ATF och inarbetning i veckoschemat: fredagen blir den korta dagen." },
       { shot: "attestering", caption: "Attesteringen per period med schema, arbetad tid, frånvaro och övertid." },

@@ -29,8 +29,12 @@ export const SCREENSHOTS = {
     "Listan över inköpsordrar med leverantör, status som Utkast, Bekräftad, Mottagen eller Delvis mottagen och leveransdatum.",
   kalkyl:
     "Artikelkortets flik Kalkyl: sparade förkalkyler och efterkalkyler med material, lön, självkostnad, styckpris och försäljningspris.",
+  kalkylspecifikation:
+    "Kalkylspecifikationen för en förkalkyl på 10 st: material, lön, tillverkningskostnad, självkostnad, generellt påslag från varugruppen och försäljningspris, och under det artikelns nuvarande priser jämförda med kalkylens i kronor och procent.",
   marginal: "Marginalrapporten: nettoomsättning, självkostnad, täckningsbidrag och täckningsgrad per månad.",
   terminal: "Stämpelterminalen: en sifferknappsats för anställningsnumret och en rad som visar vilka som är närvarande.",
+  operationsval:
+    "Stämpelterminalens Välj operationer: en rad per operation med tillverkningsorder, artikel, resurs, antal kvar, om den är redo, färdigdatum och material. En operation är vald och knappen Starta valda är aktiv.",
   momsrapport:
     "Momsrapporten för tredje kvartalet med momsdeklarationens rutor, här momspliktig försäljning och utgående moms.",
   verifikat: "Verifikatlistan med automatiskt bokförda kundfakturor, betalningar och leverantörsfakturor i sina serier.",
