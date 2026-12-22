@@ -44,7 +44,7 @@ export function llmsTxt(): string {
     "",
     "## Guider",
     "",
-    link("Guider", "/guider/", "guider steg för steg för driften runt gawd|ERP"),
+    link("Guider", "/guider/", "arbetsflöden från början till slut, och säker åtkomst till gawd|ERP"),
     ...GUIDES.map((g) => link(g.title, `/guider/${g.slug}/`, g.description)),
     "",
     "## Manual",

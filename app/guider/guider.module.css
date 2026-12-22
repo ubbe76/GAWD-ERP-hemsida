@@ -72,6 +72,11 @@
   overflow-x: auto;
 }
 
+/* In a guide's section, where the section's own gap sets the distance. */
+.tableInSection {
+  margin-top: 0;
+}
+
 .table {
   min-width: 560px;
   border-collapse: collapse;
@@ -136,7 +141,8 @@
   color: var(--color-text-secondary);
 }
 
-.steps {
+/* Two classes: StepList's own margin: 0 must lose whatever order the CSS files load in. */
+.box + .steps {
   margin-top: 72px;
 }
 
