@@ -125,12 +125,12 @@ export default function GetStartedPage() {
       />
 
       <div className="container">
-        <div className={styles.notice} role="note" aria-label="Ännu inte redo för produktion">
+        <div className={styles.notice} role="note" aria-label="En tidig version">
           <FlaskConical size={22} aria-hidden className={styles.noticeIcon} />
           <p>
-            <strong>Ännu inte redo för produktion.</strong> gawd|ERP är under aktiv utveckling. Prova och utvärdera
-            gärna, men använd det ännu inte som ert enda affärssystem eller för er skarpa bokföring. Funktioner kan
-            ändras mellan versioner, och det finns säkert fel vi inte har hittat än. Hittar ni ett,{" "}
+            <strong>En tidig version.</strong> De flesta flöden är testade från början till slut på en utvecklingsserver, men
+            gawd|ERP har ännu inte använts i ett företags dagliga drift. Kör det parallellt med ert nuvarande system innan
+            ni litar på det för bokföring, lön och fakturering. Funktioner kan ändras mellan versionerna. Hittar ni ett fel,{" "}
             <a href={SITE.newIssueUrl}>berätta gärna</a>.
           </p>
         </div>

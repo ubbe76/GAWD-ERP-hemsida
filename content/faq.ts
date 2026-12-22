@@ -25,7 +25,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "redo-for-produktion",
         question: "Är gawd|ERP redo att användas i skarp drift?",
         answer:
-          "Inte än. gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Datamodell, API och arbetsflöden kan ändras mellan versioner. Prova det med exempeldata eller era egna artiklar, men använd det ännu inte för riktig bokföring, lön eller fakturering.",
+          "Inte utan att ni provar det själva först. gawd|ERP är en tidig version (0.x). De flesta flöden är testade från början till slut på en utvecklingsserver, men systemet har ännu inte använts i ett företags dagliga drift. Prova med exempeldata eller era egna artiklar, och kör parallellt med ert nuvarande system innan ni litar på det för bokföring, lön och fakturering. Datamodell, API och arbetsflöden kan ändras mellan versionerna.",
         more: { href: "/versioner/", label: "Vad som är nytt i varje version" },
       },
       {

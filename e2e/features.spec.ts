@@ -79,10 +79,10 @@ test("installationsguiden kör gawd|ERP som ett eget servicekonto och skyddar .e
   await expect(guide).not.toContainText("$USER");
 });
 
-test("installationsguiden säger före stegen att gawd|ERP inte är redo för produktion", async ({ page }) => {
+test("installationsguiden säger före stegen att gawd|ERP är en tidig version", async ({ page }) => {
   await page.goto("/kom-igang/");
-  const notice = page.getByRole("note", { name: "Ännu inte redo för produktion" });
-  await expect(notice).toContainText("använd det ännu inte som ert enda affärssystem eller för er skarpa bokföring");
+  const notice = page.getByRole("note", { name: "En tidig version" });
+  await expect(notice).toContainText("Kör det parallellt med ert nuvarande system");
   await expect(notice.getByRole("link", { name: "berätta gärna" })).toHaveAttribute("href", "https://github.com/ubbe76/GAWD-ERP/issues/new/choose");
   const noticeBox = await notice.boundingBox();
   const stepsBox = await page.getByRole("list", { name: "Installationssteg" }).boundingBox();

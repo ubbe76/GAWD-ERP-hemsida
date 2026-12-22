@@ -38,7 +38,7 @@ test("startsidan säger att gawd|ERP är en tidig version, mellan sidhuvudet och
   await expect(notice).toContainText(`gawd|ERP ${RELEASES[0]!.version} finns som öppen källkod`);
   await expect(notice.getByRole("link", { name: "på GitHub" })).toHaveAttribute("href", "https://github.com/ubbe76/GAWD-ERP");
   await expect(notice.getByRole("link", { name: "se vad som är nytt" })).toHaveAttribute("href", /\/versioner\/$/);
-  await expect(notice).toContainText("ännu inte är redo för skarp drift");
+  await expect(notice).toContainText("kör den parallellt med ert nuvarande system");
   const header = await page.locator("header").first().boundingBox();
   const box = await notice.boundingBox();
   const h1 = await page.getByRole("heading", { level: 1 }).boundingBox();
