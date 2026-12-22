@@ -117,7 +117,7 @@ export default function FreeErpPage() {
 
           <h2>Det ska ni också väga in</h2>
           <p>
-            Kostnaden är inte allt. gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift, ni ansvarar
+            Kostnaden är inte allt. gawd|ERP är i ett tidigt skede och har ännu inte använts i ett företags dagliga drift, ni ansvarar
             själva för servern och backupen, och projektet byggs i dag av en person. Läs om{" "}
             <Link href="/oppen-kallkod/#risker">riskerna med ett affärssystem med öppen källkod</Link> och hur ni
             hanterar dem.

@@ -79,8 +79,9 @@ export default function OpenSourcePage() {
           <h2 id="risker">Riskerna, och hur ni hanterar dem</h2>
           <ul>
             <li>
-              <strong>Projektet är ungt.</strong> gawd|ERP är i ett tidigt skede och har ännu inte använts i skarp drift. Prova i
-              demon och med era egna artiklar innan ni bestämmer er.
+              <strong>Projektet är ungt.</strong> gawd|ERP är i ett tidigt skede och har ännu inte använts i ett företags
+              dagliga drift. Prova i demon och med era egna artiklar, och kör parallellt med ert nuvarande system innan ni
+              litar på det.
             </li>
             <li>
               <strong>En person bygger det.</strong> Utvecklingstakten hänger på det. Koden finns kvar oavsett, och

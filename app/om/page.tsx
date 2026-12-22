@@ -95,9 +95,9 @@ export default function AboutPage() {
 
           <h2>Var projektet står</h2>
           <p>
-            gawd|ERP är i ett tidigt skede. Senaste version är <Link href="/versioner/">{RELEASES[0]!.version}</Link>. Det går att
-            installera och prova, och det finns en <Link href="/kom-igang/#demo">demo</Link> att klicka runt i, men
-            systemet är ännu inte redo för skarp drift.
+            gawd|ERP är i ett tidigt skede. Senaste version är <Link href="/versioner/">{RELEASES[0]!.version}</Link>. De flesta
+            flöden är testade från början till slut på en utvecklingsserver, och det finns en <Link href="/kom-igang/#demo">demo</Link> att klicka runt i. Systemet
+            har ännu inte använts i ett företags dagliga drift.
           </p>
 
           <h2 id="kontakt">Kontakt</h2>

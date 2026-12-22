@@ -825,7 +825,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Är gawd|ERP redo för vår skarpa bokföring?",
         answer:
-          "Inte än. gawd|ERP är en tidig version (0.x) och har ännu inte använts i skarp drift. Prova och utvärdera gärna, men använd det ännu inte för er skarpa bokföring. Funktioner kan ändras mellan versioner.",
+          "Kör den parallellt med ert nuvarande system först. gawd|ERP är en tidig version (0.x): de flesta flöden är testade på en utvecklingsserver, men systemet har ännu inte använts i ett företags dagliga drift. Stäm av några månader mot er nuvarande bokföring innan ni litar på siffrorna.",
       },
     ],
     manual: [

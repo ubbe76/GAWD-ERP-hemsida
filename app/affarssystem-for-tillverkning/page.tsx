@@ -40,7 +40,7 @@ export default function ManufacturingErpGuide() {
             Under varje fråga står vad ni bör kräva, och därefter hur <Brand /> klarar det i dag:{" "}
             {all.filter((i) => i.status === "ja").length} av {all.length} punkter finns,{" "}
             {all.filter((i) => i.status === "delvis").length} finns delvis. gawd|ERP är i ett tidigt skede, så se svaren som en
-            beskrivning av vad som är byggt, inte som ett löfte om skarp drift.
+            beskrivning av vad som är byggt och prova det som är viktigt för er.
           </p>
         </div>
 

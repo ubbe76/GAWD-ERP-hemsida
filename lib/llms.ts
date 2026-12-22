@@ -20,7 +20,7 @@ export function llmsTxt(): string {
     "Namnet gawd uttalas /ɡɑːd/ och står för Gratis Affärssystem för Werkstad och Drift. Systemet hette tidigare Nav.",
     "",
     `${SITE.name} byggs av Urban Källefors och är i ett tidigt skede: senaste version är ${RELEASES[0]!.version}, ` +
-      "som går att prova men ännu inte är redo för skarp drift. Sajten och manualen är på svenska.",
+      "där de flesta flöden är testade på en utvecklingsserver men som ännu inte har använts i ett företags dagliga drift. Sajten och manualen är på svenska.",
     "",
     `Demo: ${SITE.demo.url}, ett påhittat företag. Logga in med ${SITE.demo.user} och lösenordet ` +
       `${SITE.demo.password}; kontot kan bara läsa.`,
