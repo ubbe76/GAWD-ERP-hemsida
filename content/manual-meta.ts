@@ -17,6 +17,11 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
     description:
       "Leveransvillkor, betalningsvillkor, speditörer, enheter och kollityper i gawd|ERP – och hur de används på order, fakturor och frakt.",
   },
+  importera: {
+    title: "Importera och exportera från Excel",
+    description:
+      "Läs in artiklar, kunder, leverantörer, priser och lagersaldon från Excel eller CSV i gawd|ERP. Se vad som ändras innan det sparas, och följ upp i loggen.",
+  },
   importmallar: {
     title: "Importmallar i Excel",
     description:
