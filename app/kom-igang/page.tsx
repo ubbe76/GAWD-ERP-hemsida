@@ -376,10 +376,12 @@ export default function GetStartedPage() {
           <div>
             <h2 className={styles.h2}>Läs in era register</h2>
             <p>
-              Artiklar, struktur, operationer, kunder, leverantörer, priser och resurser kan läsas in från CSV eller Excel, så ni
-              slipper knappa in allt för hand. Till varje import finns en Excelmall med förklaringar av kolumnerna.
+              Artiklar, struktur, operationer, kunder, leverantörer, priser, lagersaldon och grunddata kan läsas in från Excel
+              eller CSV, så ni slipper knappa in allt för hand. Allt läses in på en sida, och ni ser vad som ändras innan något
+              sparas. Till varje sorts fil finns en Excelmall med förklaringar av kolumnerna.
             </p>
             <ul className={styles.links}>
+              <li><Link href="/hjalp/importera/">Importera och exportera</Link></li>
               <li><Link href="/hjalp/artiklar/#importera-artiklar">Importera artiklar</Link></li>
               <li><Link href="/hjalp/forsaljning/#importera-kunder">Importera kunder</Link></li>
               <li><Link href="/hjalp/inkop/#importera-leverantorer">Importera leverantörer</Link></li>

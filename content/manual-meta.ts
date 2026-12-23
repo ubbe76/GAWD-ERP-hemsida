@@ -10,7 +10,7 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   artiklar: {
     title: "Artiklar, artikelstruktur och import",
     description:
-      "Artikelregistret och artikelkortet, artikelöversikten, artikelgrupper och import av artiklar, alternativa enheter, strukturer och operationer från CSV.",
+      "Artikelregistret och artikelkortet, artikelöversikten, artikelgrupper och import av artiklar, alternativa enheter, strukturer och operationer från Excel.",
   },
   grunddata: {
     title: "Grunddata: villkor, speditörer, enheter",
@@ -50,7 +50,7 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   inkop: {
     title: "Inköp: order, inleverans och fakturor",
     description:
-      "Leverantörer, prisförfrågningar, inköpsorder och inleverans, fakturaunderlag och leverantörsfakturor, reskontra och betalfiler – med import från CSV.",
+      "Leverantörer, prisförfrågningar, inköpsorder och inleverans, fakturaunderlag och leverantörsfakturor, reskontra och betalfiler – med import från Excel.",
   },
   forsaljning: {
     title: "Försäljning: order, leverans och faktura",

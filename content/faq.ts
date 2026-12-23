@@ -103,8 +103,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "flytta-in-data",
         question: "Kan vi flytta in data från vårt gamla system?",
         answer:
-          "Ja, från CSV- och xlsx-filer: artiklar med alternativa enheter, struktur och operationer, kunder och leverantörer med kontakter och leveransadresser, resurser och produktionsgrupper, inköpspriser och kundpriser. Bokföringens ingående balanser läses in från en SIE-fil. Lagersaldon läggs in med en inventering, och öppna ordrar och personal läggs upp för hand.",
-        more: { href: "/hjalp/artiklar/#importera-alla-filer", label: "Import i manualen" },
+          "Ja, från Excel- och CSV-filer: artiklar med alternativa enheter, struktur och operationer, kunder och leverantörer med kontakter, adresser och betaluppgifter, priser och prislistor, lagerplatser och lagersaldon, resurser, anställda och grunddata som enheter och villkor. Alla filer läses in på en och samma sida, och ni ser vad som ändras innan något sparas. Bokföringens ingående balanser läses in från en SIE-fil. Öppna ordrar och fakturor läggs upp för hand.",
+        more: { href: "/hjalp/importera/", label: "Import i manualen" },
       },
       {
         id: "prova",

@@ -201,6 +201,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       { shot: "lager-transaktioner", caption: "Transaktionsloggen visar varje rörelse och vad som orsakade den." },
       { shot: "lager-saldon", caption: "Saldon per lagerplats." },
       { shot: "inkopsforslag", caption: "Inköpsförslag räknar nettobehovet för alla artiklar på en gång och föreslår inköp från huvudleverantören." },
+      { shot: "importera", caption: "Importen visar vad varje fil ändrar, med värdet före och efter, innan något sparas." },
       { shot: "sok", caption: "Ctrl+K söker fram artiklar, ordrar och sidor var ni än står." },
     ],
     groups: [
@@ -212,7 +213,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Artikelgrupper, alternativa enheter och leverantörskatalog med staffelpriser.",
           "Prishistorik för standardkostnad, försäljningspris och leverantörspriser.",
           "Prisjustering i bulk: leverantörspriser, standardpriser, försäljningspriser, prislistor och kundpriser med procent eller belopp, urval på leverantör, varugrupp och artikeltyp, valbar avrundning, direkt eller från ett datum, och Ångra.",
-          "Import och export av artiklar, struktur, operationer och priser i CSV eller Excel, med färdiga Excelmallar — kom igång med data från ert gamla system, och exportera, ändra och läs in igen.",
+          "Import och export av artiklar, struktur, operationer, priser, lagerplatser och saldon i Excel eller CSV, med färdiga Excelmallar. Släpp alla filer på en gång och se vad som ändras innan något sparas — kom igång med data från ert gamla system, eller exportera, ändra och läs in igen.",
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
           "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
@@ -255,10 +256,10 @@ export const FEATURE_AREAS: FeatureArea[] = [
       title: "Exempel: från det gamla systemet till första inventeringen",
       intro: "En verkstad med 25 anställda flyttar sitt artikelregister till gawd|ERP och följer en artikel, rundstål Ø12, genom första kvartalet.",
       steps: [
-        "Lägg upp ett Huvudlager med lagerplatserna A1–A4 under Lager → Lagerplatser. Lägg också upp resurserna under Tillverkning → Resurser, eftersom importerade operationer måste peka på en resurs som finns.",
-        "Under Artiklar → Importera, fliken Alla filer, väljer ni artikel-, enhets-, operations- och strukturfilerna på en gång. Guiden importerar dem i rätt ordning, och Importera alla är låst tills ingen fil har fel.",
+        "Under System → Importera och exportera hämtar ni mallarna för lagerplatser, resurser, artiklar, alternativa enheter, operationer och struktur som en Excelbok, och fyller i ett blad i taget med uppgifterna från det gamla systemet.",
+        "Släpp arbetsboken under Importera och klicka Kontrollera. Varje blad visar vad som blir nytt, och ett fel visas på sin rad. När inget fel är kvar klickar ni Importera, och bladen läses in i rätt ordning.",
         "Öppna rundstålet. Grundenheten är kg, och enhetsfilen har gett den alternativa enheten m. På fliken Lager sätter ni Beställningspunkt 400 kg och Orderkvantitet 500 kg, och på fliken Inköp markerar ni huvudleverantören med ledtid.",
-        "Saldona följer inte med importen. Under Lager → Inventering skapar ni ett underlag för A1, lägger till artiklarna med Lägg till artikel, fyller i Räknat och klickar Registrera. Varje rad blir en inventeringsjustering, värderad till artikelns standardpris om den har ett.",
+        "Saldona tar ni in med en inventering, så att de stämmer med hyllan från början. (De går också att läsa in från en fil.) Under Lager → Inventering skapar ni ett underlag för A1, lägger till artiklarna med Lägg till artikel, fyller i Räknat och klickar Registrera. Varje rad blir en inventeringsjustering, värderad till artikelns standardpris om den har ett.",
         "När netto faller under 400 kg föreslår Inköp → Inköpsförslag ett inköp i multiplar av 500 kg. Skapa ordrar gör ett utkast till inköpsorder hos huvudleverantören.",
         "Vid kvartalets inventering skriver ni ut en blind räknelista. Hyllan har 212 kg mot bokförda 230 kg, och Registrera bokför en justering på −18 kg.",
         "Klicka Visa lagerlogg på artikelkortets Lager-flik. Lager → Transaktioner visar varje rad med löpande saldo, vem som bokförde den och källan: inköpsordern, tillverkningsordern eller inventeringen. Filtrera på datum för att se var differensen uppstod.",
@@ -273,7 +274,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Kan vi ta med artiklar och strukturer från vårt gamla system?",
         answer:
-          "Ja. Artiklar → Importera läser CSV och xlsx med artiklar, alternativa enheter, operationer, struktur, inköpspriser, kundpriser och lagersaldon. Varje fil importeras helt eller inte alls, så ett radfel stoppar filen tills det är rättat. Lagersaldon bokas som lagerjusteringar med à-pris, så lagerloggen och lagervärderingen stämmer från första dagen.",
+          "Ja. System → Importera och exportera läser Excel och CSV med artiklar, alternativa enheter, operationer, struktur, inköpspriser, kundpriser, prislistor, lagerplatser och lagersaldon. Ni ser vad varje fil ändrar innan något sparas, och ett radfel stoppar filen tills det är rättat. Lagersaldon bokas som lagerjusteringar med à-pris, så lagerloggen och lagervärderingen stämmer från första dagen.",
       },
       {
         question: "Vad händer om saldot blir negativt?",
@@ -337,7 +338,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Försäljning",
         points: [
           "Offert → kundorder → utleverans → faktura, med följesedel och kreditfaktura.",
-          "Prislistor och kundpriser, med import av kunder och priser från CSV.",
+          "Prislistor och kundpriser, med import av kunder och priser från Excel eller CSV.",
           "Samlingsfakturering: en faktura per kund för alla levererade, ofakturerade rader.",
           "Fakturakund: fakturan kan gå till en annan kund än beställaren, till exempel ett huvudkontor, och samlingsfakturan till den kunden tar med alla beställares ordrar.",
           "Byt kund på offert och kundorder, och byt leverantör på inköpsorder, med förhandsvisning av priserna innan bytet görs.",
@@ -362,7 +363,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Behöver beställas grupperad per förvald leverantör, med inköpsorder direkt ur listan.",
           "Prisförfrågan → inköpsorder → inleverans, med tillåten överleverans som inställning och möjlighet att ångra en inleverans.",
           "Etiketter och pallkort för det som tas emot, med artikelnumret som streckkod, antal, inköpsorder, leverantör, lagerplats och batch eller serienummer.",
-          "Leverantörer och inköpspriser med import från CSV.",
+          "Leverantörer och inköpspriser med import från Excel eller CSV, där nya betaluppgifter godkänns per leverantör.",
           "Leverantörsfakturor med attest, och inköpsdokument som skickas direkt via e-post, med kopia till fler kontakter och en egen adress för inköpsordrar.",
           "Leverantörsfakturorna visar var varje faktura står i betalningen — att betala, i betalfil, skickad till banken eller betald — och betalas direkt från listan eller fakturan.",
           "Leverantörens förval på nya dokument: Frakt på vårt konto, och huvudkontakten som Er referens.",

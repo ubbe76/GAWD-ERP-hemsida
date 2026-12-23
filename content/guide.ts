@@ -33,7 +33,7 @@ export const GUIDE: GuideGroup[] = [
           "Varje tillverkad artikel behöver en struktur med material och halvfabrikat och en rutt med operationer, ställtid och tid per enhet på en resurs. Det är grunden för kalkyl, planering och materialuttag, så den ska gå att bygga och ändra utan krångel.",
         status: "ja",
         navErp:
-          "Struktur och rutt ligger på samma flik i artikelkortet, och material kan kopplas till den operation där det går åt. Strukturer och operationer går att importera från CSV.",
+          "Struktur och rutt ligger på samma flik i artikelkortet, och material kan kopplas till den operation där det går åt. Strukturer och operationer går att importera från Excel eller CSV.",
         more: { href: "/funktioner/tillverkning/", label: "Tillverkning" },
       },
       {

@@ -12,6 +12,38 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.54",
+    date: "2026-12-23",
+    summary:
+      "Import och export ligger samlat på en sida, System → Importera och exportera. Släpp alla filer på en gång, se vad som ändras innan något sparas, och hämta mallar eller det som redan finns som en Excelbok. Betydligt mer går att läsa in än förut: bland annat grunddata, lagerplatser, prislistor, anställda och leverantörernas betaluppgifter. Stora filer med upp till 200 000 rader läses in i omgångar.",
+    breaking: [
+      "En migration: 0258 lägger till importloggen. Ingen ändring krävs i `.env`.",
+      "Importsidorna under Artiklar & lager, Försäljning, Inköp och Tillverkning finns inte längre. Gamla länkar och bokmärken leder till den nya sidan, som bara administratörer kommer åt.",
+      "För operationer och struktur är Uppdatera befintliga operationer och Uppdatera befintliga strukturrader ikryssade från början. Sidan visar vad som ändras innan något sparas. Den som anropar API:t direkt har samma förval som förut.",
+      "API: `POST /imports/detect` svarar med `{ files, ignored }`, en post per blad eller fil, i stället för med en enda fil.",
+    ],
+    added: [
+      "System → Importera och exportera med flikarna Importera, Mallar och export och Logg. Excel, CSV och zip-filer går att släppa på en gång, högst 60 filer. gawd känner igen vad varje fil innehåller och läser in dem i rätt ordning.",
+      "Kontrollera visar varje fil före sparandet: vad som är nytt, vad som ändras med värdet före och efter, vad som tas bort och vilka rader som har fel.",
+      "Har en fil fel går det att hämta den med felen i en egen kolumn, Fel i gawd. Rätta raderna i Excel och släpp filen igen.",
+      "Grunddata går att importera och exportera: enheter, varugrupper, artikelkoder, material, kollityper, leveransvillkor, betalningsvillkor, speditörer, förlustorsaker, kvalitetsorsaker, kostnadsställen, projekt och anställda.",
+      "Lagerplatser, artiklarnas alternativa platser och prislistornas priser har egna filer. Artikelfilen har fått kolumnerna Försäljningspris och Huvudplats, och kund- och leverantörsfilen kolumnen Aktiv.",
+      "Leverantörernas betaluppgifter läses in från en egen fil, där varje leverantör godkänns för sig. De nya uppgifterna står bredvid de gamla, och bara de ikryssade sparas.",
+      "En Excelbok med ett blad per typ, både som tom mall och som export. Den går att läsa in igen som den är, till exempel i en ny installation.",
+      "Filer med upp till 200 000 rader. gawd delar dem själv i omgångar om 10 000 rader, visar hur långt importen har kommit och fortsätter även om sidan lämnas. Stannar importen läser samma fil in resten.",
+      "Loggen visar vem som läste in varje fil och vad den ändrade. Ändringarna sparas i 12 månader.",
+      "Knappen Importera finns på registrens egna sidor, till exempel Lagerplatser, Material, Prislistor och Anställda.",
+      "API: `/imports/runs` kör kontrollen och importen i bakgrunden, `/imports/log` är loggen, och `GET /imports/export` och `GET /imports/template` tar flera typer på en gång.",
+    ],
+    changed: [
+      "En fil som läses in igen går fortare: på de flesta filtyper skrivs bara raderna som har ändrats.",
+      "Webben väntar upp till 5 minuter på ett svar från API:t i stället för 30 sekunder. En tung rapport på en liten server slutar inte längre med ett fel medan den fortfarande räknas.",
+      "Kalkylspecifikationen har en bredare ruta, så att alla kolumner i Material och lego och Operationer syns.",
+      "Ändrade betaluppgifter på leverantörskortet står i händelseloggen.",
+      "Manualen har ett nytt kapitel, Importera och exportera.",
+    ],
+  },
+  {
     version: "0.8.53",
     date: "2026-12-22",
     summary:

@@ -31,6 +31,8 @@ export const SCREENSHOTS = {
     "Artikelkortets flik Kalkyl: sparade förkalkyler och efterkalkyler med material, lön, självkostnad, styckpris och försäljningspris.",
   kalkylspecifikation:
     "Kalkylspecifikationen för en förkalkyl på 10 st: material, lön, tillverkningskostnad, självkostnad, generellt påslag från varugruppen och försäljningspris, och under det artikelns nuvarande priser jämförda med kalkylens i kronor och procent.",
+  importera:
+    "Importera och exportera, steget Kontrollera: tre filer med artiklar, inköpspriser och kunder, där varje fil visar hur många som är nya och vad som ändras med värdet före och efter. Under filerna knappen Importera 3 filer och texten Inget är sparat än.",
   marginal: "Marginalrapporten: nettoomsättning, självkostnad, täckningsbidrag och täckningsgrad per månad.",
   terminal: "Stämpelterminalen: en sifferknappsats för anställningsnumret och en rad som visar vilka som är närvarande.",
   operationsval:
