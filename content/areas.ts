@@ -339,7 +339,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
         points: [
           "Offert → kundorder → utleverans → faktura, med följesedel och kreditfaktura.",
           "Prislistor och kundpriser, med import av kunder och priser från Excel eller CSV.",
-          "Samlingsfakturering: en faktura per kund för alla levererade, ofakturerade rader.",
+          "Samlingsfakturering: en faktura per kund för alla levererade, ofakturerade rader. En enskild order kan ändå få en egen faktura.",
+          "Faktura utan kundorder: skriv raderna för hand och låt fakturan dra varorna från lagret när den utfärdas.",
           "Fakturakund: fakturan kan gå till en annan kund än beställaren, till exempel ett huvudkontor, och samlingsfakturan till den kunden tar med alla beställares ordrar.",
           "Byt kund på offert och kundorder, och byt leverantör på inköpsorder, med förhandsvisning av priserna innan bytet görs.",
           "E-faktura via Peppol till företagskunder i Sverige och utomlands, i fakturans valuta och automatiskt när fakturan utfärdas, med leveransstatus på fakturan.",

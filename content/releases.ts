@@ -12,6 +12,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.55",
+    date: "2026-12-23",
+    summary:
+      "En faktura som skrivs för hand kan dra varorna från lagret när den utfärdas, så att en försäljning utan kundorder inte behöver en lagerjustering efteråt. Kunder med Samlingsfaktura kan få en vanlig faktura när det behövs.",
+    breaking: [
+      "En migration: 0259 lägger till det som behövs för Dra från lagret. Befintliga fakturor ändras inte, och ingen ändring krävs i `.env`.",
+      "Samlingsfaktura på kunden är ett tillval i stället för ett tvång. Knappen Fakturera på ordern öppnar alltid den vanliga fakturan, även för de kunderna. Samlingsfakturering öppnas med den nya knappen Samlingsfakturera bredvid.",
+      "API: `POST /invoices` till en kund med Samlingsfaktura svarar inte längre 409 `collective-invoicing-customer`. Felkoden finns inte kvar.",
+      "API: i `GET /stock/batches/:id/trace` kan en leverans komma från en faktura. Då är `invoiceId` satt, och `salesOrderId` och `orderNumber` är `null`. Lagerloggens källa kan på samma sätt vara `invoice`.",
+    ],
+    added: [
+      "Dra från lagret på fakturan, i Ny faktura och på utkastets kort. Bocken är av från början. När fakturan utfärdas dras rader med en lagerförd artikel som inte kommer från en kundorder, från huvudplatsen först och med äldsta batch eller serienummer först. Räcker inte saldot säger gawd till innan fakturan utfärdas.",
+      "Fakturan visar under varje rad vilken lagerplats varorna togs från. Lagerloggen och Spårbarhet visar fakturan som källa, och batch- och serienummer skrivs ut på fakturan.",
+      "Lägg tillbaka i lagret på kreditfakturan, när fakturan den krediterar har dragit varor. De läggs tillbaka på platserna och i batcherna de togs från.",
+      "Fria rader i Ny faktura kan ha en artikel. Beskrivningen fylls i med artikelnumret och benämningen.",
+      "Samlingsfakturera på en levererad order, bredvid Fakturera, när kunden som får fakturan har Samlingsfaktura.",
+      "API: `drawStock` på `POST /invoices` och på fakturans huvud.",
+    ],
+    changed: [
+      "Ny faktura fungerar för kunder med Samlingsfaktura och påminner om Samlingsfakturering med en länk. Det som ligger på en vanlig faktura, även ett utkast, räknas bort där, så inget faktureras två gånger.",
+      "Importen: när en lagerplats finns i flera lager räknas lagren i felmeddelandet upp i bokstavsordning.",
+    ],
+  },
+  {
     version: "0.8.54",
     date: "2026-12-23",
     summary:
