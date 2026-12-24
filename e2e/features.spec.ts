@@ -35,6 +35,14 @@ test("installationsguiden säger att API-adressen lämnas tom och att bara port 
   await expect(guide).not.toContainText("4000");
 });
 
+test("versionssidan visar kommandot gawd före git-kommandona, som börjar med en säkerhetskopia", async ({ page }) => {
+  await page.goto("/versioner/");
+  const blocks = page.locator("main pre");
+  await expect(blocks).toHaveCount(2);
+  await expect(blocks.nth(0)).toHaveText("sudo gawd uppdatera");
+  await expect(blocks.nth(1)).toHaveText(/^\.\/scripts\/backup-db\.sh &&\s+git pull &&/);
+});
+
 test("installationsguiden visar installationsskriptet före stegen för hand", async ({ page }) => {
   await page.goto("/kom-igang/");
   const script = page.getByRole("region", { name: "Installera med ett kommando" });

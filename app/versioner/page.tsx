@@ -51,9 +51,21 @@ export default function ReleasesPage() {
       />
       <div className="container pageEnd">
         <div className="prose">
-          <p>Uppdatera en installation så här:</p>
+          <p>Är gawd|ERP installerat med installationsskriptet uppdaterar ni med ett kommando på servern:</p>
           <pre>
-            <code>{"git pull\ndocker compose build --pull\ndocker compose up -d"}</code>
+            <code>sudo gawd uppdatera</code>
+          </pre>
+          <p>
+            Det tar en säkerhetskopia, hämtar den nya versionen och startar om. På en Mac och i Proxmox LXC körs det
+            utan <code>sudo</code>. Har ni en version före 0.8.53 heter kommandot <code>nav</code>: kör{" "}
+            <code>sudo nav uppdatera</code> och sedan <code>sudo nav status</code>, så läggs <code>gawd</code> till.
+          </p>
+          <p>
+            Installerat för hand, med git: kör det här i mappen där gawd|ERP ligger. Den första raden tar en
+            säkerhetskopia av databasen, och varje rad körs bara om den förra gick bra.
+          </p>
+          <pre>
+            <code>{"./scripts/backup-db.sh &&\ngit pull &&\ndocker compose build --pull &&\ndocker compose up -d"}</code>
           </pre>
           {/* The release texts stay as they were published. */}
           <p>gawd hette Nav fram till version 0.8.48, så de äldre versionerna nedan använder det gamla namnet.</p>
