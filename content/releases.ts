@@ -12,6 +12,21 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.57",
+    date: "2026-12-24",
+    summary:
+      "Kontot som gawd körs med på en server heter gawd i nya installationer, i stället för naverp. Installationer som redan finns behåller sitt konto och fungerar som förut. Manualens steg för att avinstallera på en server är rättade.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`. Finns kontot `naverp` på servern ska det inte döpas om: säkerhetskopiorna, den nattliga körningen och programmets filer hör till det.",
+    ],
+    added: [],
+    changed: [
+      "Installationsskripten för Linux och Proxmox VE skapar servicekontot `gawd`, och programmet ligger i `/home/gawd/Nav-ERP`. Körs skriptet på en server där gawd redan är installerat under `naverp` hittar det den installationen och ändrar ingenting.",
+      "Manualen skriver `gawd` och `/home/gawd`. De sista raderna i `sudo gawd hjälp` visar vilket konto och vilken mapp en installation har.",
+      "Avinstallera på en server: det första kommandot stoppades på Ubuntu, där en vanlig administratör inte får gå in i kontots hemkatalog. Det fungerar nu utan att gå dit.",
+    ],
+  },
+  {
     version: "0.8.56",
     date: "2026-12-24",
     summary:
