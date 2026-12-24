@@ -43,7 +43,7 @@ const STEPS: Step[] = [
     text: (
       <>
         På en ny Ubuntu- eller Debian-server installerar det första kommandot Docker (hoppa över det om Docker redan
-        finns). gawd|ERP körs av ett eget konto, här <code>naverp</code> — inte root och inte ert personliga konto. Det
+        finns). gawd|ERP körs av ett eget konto, här <code>gawd</code> — inte root och inte ert personliga konto. Det
         äger koden, <code>.env</code> och säkerhetskopiorna. Lägg bara det kontot i gruppen <code>docker</code>:
         medlemskap där är i praktiken root-behörighet på servern.
       </>
@@ -54,7 +54,7 @@ const STEPS: Step[] = [
     more: (
       <>
         <p>Skapa sedan kontot:</p>
-        <CodeBlock code={'sudo adduser --disabled-password --gecos "gawd|ERP" naverp && sudo usermod -aG docker naverp'} />
+        <CodeBlock code={'sudo adduser --disabled-password --gecos "gawd|ERP" gawd && sudo usermod -aG docker gawd'} />
       </>
     ),
   },
@@ -62,7 +62,7 @@ const STEPS: Step[] = [
     title: "Hämta och konfigurera",
     text: (
       <>
-        Logga in som <code>naverp</code>, hämta koden och skapa <code>.env</code> från mallen med kommandona nedan —{" "}
+        Logga in som <code>gawd</code>, hämta koden och skapa <code>.env</code> från mallen med kommandona nedan —{" "}
         <code>chmod 600</code> gör att bara kontot kan läsa filen. Fyll sedan i tre obligatoriska
         värden i <code>.env</code> — så länge de är tomma vägrar Docker Compose starta:{" "}
         <code>POSTGRES_PASSWORD</code>, databasens lösenord (<code>openssl rand -hex 24</code>),{" "}
@@ -74,10 +74,10 @@ const STEPS: Step[] = [
         internt nätverk, sätt även <code>COOKIE_SECURE=false</code>, annars går det inte att logga in.
       </>
     ),
-    code: "sudo -iu naverp",
+    code: "sudo -iu gawd",
     more: (
       <>
-        <p>Kör sedan, som naverp:</p>
+        <p>Kör sedan, som kontot gawd:</p>
         <CodeBlock code={`git clone ${SITE.cloneUrl} Nav-ERP\ncd Nav-ERP\ncp .env.example .env\nchmod 600 .env`} />
       </>
     ),
@@ -184,7 +184,7 @@ export default function GetStartedPage() {
           <ul className={styles.list}>
             <li>kontrollerar att servern räcker till och installerar Docker om det behövs,</li>
             <li>
-              skapar servicekontot <code>naverp</code> och inställningsfilen med nya slumpade lösenord och nycklar,
+              skapar servicekontot <code>gawd</code> och inställningsfilen med nya slumpade lösenord och nycklar,
             </li>
             <li>hämtar det färdigbyggda programmet och startar gawd|ERP — första starten tar några minuter,</li>
             <li>lägger upp en säkerhetskopia av databasen varje natt.</li>
@@ -436,20 +436,24 @@ export default function GetStartedPage() {
           </p>
           <ul className={styles.list}>
             <li>
-              <strong>Server:</strong> <code>sudo docker compose down --volumes --rmi all</code> i{" "}
-              <code>/home/naverp/Nav-ERP</code> tar bort containrarna, databasen och programmet. Ta sedan bort den
-              nattliga säkerhetskopian, kommandot gawd och kontot naverp.
+              <strong>Server:</strong>{" "}
+              <code>sudo docker compose --project-directory /home/gawd/Nav-ERP down --volumes --rmi all</code> tar bort
+              containrarna, databasen och programmet. Ta sedan bort den nattliga säkerhetskopian, kommandot gawd och
+              servicekontot gawd. I en äldre installation heter kontot <code>naverp</code>, och mappen ligger i{" "}
+              <code>/home/naverp</code>.
             </li>
             <li>
-              <strong>Mac:</strong> samma kommando, utan sudo, i <code>~/Nav-ERP</code>. Ta sedan bort mappen,
-              kommandot gawd och de två jobben som startar Docker Desktop och tar säkerhetskopian.
+              <strong>Mac:</strong> <code>docker compose down --volumes --rmi all</code> i <code>~/Nav-ERP</code>.
+              Ta sedan bort mappen, kommandot gawd och de två jobben som startar Docker Desktop och tar
+              säkerhetskopian.
             </li>
             <li>
               <strong>Proxmox VE:</strong> ta bort LXC:n — allt finns i den.
             </li>
             <li>
-              <strong>Synology NAS:</strong> ta bort säkerhetskopians uppgift i Task Scheduler och kör samma kommando
-              i <code>docker/nav-erp</code>. Ta sedan bort mappen och kommandot gawd.
+              <strong>Synology NAS:</strong> ta bort säkerhetskopians uppgift i Task Scheduler och kör{" "}
+              <code>sudo docker compose down --volumes --rmi all</code> i <code>docker/nav-erp</code>. Ta sedan
+              bort mappen och kommandot gawd.
             </li>
           </ul>
           <p>

@@ -90,10 +90,11 @@ test("installationsguiden kräver databaslösenordet och engångskoden", async (
 test("installationsguiden kör gawd|ERP som ett eget servicekonto och skyddar .env", async ({ page }) => {
   await page.goto("/kom-igang/");
   const guide = page.getByRole("list", { name: "Installationssteg" });
-  await expect(guide).toContainText("sudo usermod -aG docker naverp");
-  await expect(guide).toContainText("sudo -iu naverp");
+  await expect(guide).toContainText("sudo usermod -aG docker gawd");
+  await expect(guide).toContainText("sudo -iu gawd");
   await expect(guide).toContainText("chmod 600 .env");
   await expect(guide).not.toContainText("$USER");
+  await expect(guide).not.toContainText("naverp");
 });
 
 test("installationsguiden säger före stegen att gawd|ERP är en tidig version", async ({ page }) => {

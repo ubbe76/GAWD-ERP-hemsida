@@ -20,7 +20,7 @@ export function bindWebLocallyStep(via: string): Step {
         eller senare (<code>docker compose version</code>).
       </>
     ),
-    codeLabel: "Som naverp, i katalogen Nav-ERP",
+    codeLabel: "Som servicekontot, i katalogen Nav-ERP",
     code: [
       "cat > docker-compose.override.yml <<'EOF'",
       "services:",
