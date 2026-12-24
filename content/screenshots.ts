@@ -22,7 +22,11 @@ export const SCREENSHOTS = {
     "Lagrets transaktionslogg: varje rörelse med datum, artikel, lagerplats, typ, mängd och källa, till exempel kundleverans eller materialförbrukning.",
   "lager-saldon": "Saldon per artikel, lager och lagerplats.",
   kundorder:
-    "Ett kundorderkort bredvid den smala listan över kundordrar: kund, leveransdatum och orderrader, där varje rad visar sin tillverkningsorder, och knapparna med ikon överst.",
+    "Ett kundorderkort bredvid den smala listan över kundordrar: orderns status, orderbekräftelse och leveransläge, vad som saknar order, och under det kund, kundens ordernummer, leveransdatum och villkor.",
+  "delad-vy":
+    "Delad vy: kundorder KO-5008 till vänster med orderrader, pris och belopp, och till höger en av orderns tillverkningsordrar med antal, färdigdatum och material.",
+  "las-in-ritning":
+    "Läs in struktur från ritning: ritningens stycklista som en lista med kryssrutor, där varje rad har ett märke som visar om artikeln redan finns i strukturen, finns i registret eller är en ny artikel, och antal och enhet går att ändra innan raderna läggs till.",
   faktura:
     "En betald kundfaktura bredvid den smala listan över fakturor: OCR-nummer, fakturarader, moms och den registrerade betalningen med sitt verifikat.",
   inkopsordrar:

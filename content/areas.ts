@@ -72,6 +72,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       { shot: "belaggning", caption: "Beläggning per resurs och vecka. En överbelagd vecka blir röd." },
       { shot: "dagplan-mote", caption: "Dagplanen i mötesläge: dagens arbeten per resurs i körordning, för genomgången med verkstaden." },
       { shot: "tillverkningsforslag", caption: "Tillverkningsförslag räknar vad som behöver tillverkas och när, och skapar tillverkningsordrarna." },
+      { shot: "las-in-ritning", caption: "Läs in från ritning: ritningens stycklista blir en föreslagen struktur, och varje rad visar om artikeln redan finns eller är ny." },
       { shot: "arbetskort", caption: "Arbetskortet: tillverkningsordern utskriven med operationer, instruktioner och material." },
       { shot: "pallkort", caption: "Pallkortet skrivs ut när en operation rapporteras, med streckkod för artikel och order." },
     ],
@@ -328,7 +329,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
       "Hela affärsflödet åt båda hållen, med reskontra och bankfiler. Det ni säljer och köper hänger ihop med lager och tillverkning: en kundorder syns direkt som behov och en inleverans direkt som saldo.",
     screenshot: "dashboard",
     gallery: [
-      { shot: "kundorder", caption: "Kundordern med en tillverkningsorder per rad." },
+      { shot: "kundorder", caption: "Kundordern bredvid listan, med leveransläget överst." },
+      { shot: "delad-vy", caption: "Delad vy: kundordern till vänster och dess tillverkningsorder till höger, i samma flik." },
       { shot: "faktura", caption: "En betald faktura med OCR-nummer och betalningens verifikat." },
       { shot: "offertuppfoljning", caption: "Offertuppföljningen: hit rate i antal och värde, totalt och per kund." },
       { shot: "inkopsordrar", caption: "Inköpsordrar, bekräftade och delvis mottagna." },
