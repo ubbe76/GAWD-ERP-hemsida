@@ -43,7 +43,7 @@ export const GUIDE: GuideGroup[] = [
           "Verkstaden ska tillverka efter rätt revision. Ritningen bör ligga på artikeln och följa med offerten och tillverkningsordern.",
         status: "ja",
         navErp:
-          "Artikeln har revisioner med ritningsnummer och en aktiv revision i taget. Ritningar laddas upp på artikeln och följer med utskicket av offerten och utskriften av tillverkningsordern.",
+          "Artikeln har revisioner med ritningsnummer och en aktiv revision i taget. Ritningar laddas upp på artikeln, och per ritning väljer ni om den ska följa med tillverkningsordern, inköpsordern eller offerten, på utskriften och i mejlet.",
         more: { href: "/funktioner/lager-och-artiklar/", label: "Lager och artiklar" },
       },
       {

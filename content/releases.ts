@@ -12,6 +12,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.56",
+    date: "2026-12-24",
+    summary:
+      "Kundordern och dess tillverkningsordrar visas sida vid sida, så att ni kan skapa och ändra tillverkningen utan att lämna kundordern. Strukturen på en ny artikel kan läsas in från ritningens stycklista. För varje ritning och fil väljer ni om den ska följa med tillverkningen, inköpet eller försäljningen.",
+    breaking: [
+      "Två migrationer: 0260 lägger till valet av dokument på ritningar och filer, och 0261 vilken AI-modell som tolkade en faktura eller ett ordererkännande. Ingen ändring krävs i `.env`.",
+      "Utskriften av förfrågan och inköpsorder får med artiklarnas ritningar och filer sist i dokumentet. Kryssa ur Inköp på de filer som inte ska till leverantören.",
+      "Offert och orderbekräftelse skickas utan filer tills Försäljning är ikryssat på filen. Mejldialogens Bifoga ritningar är ersatt av en lista där filerna väljs.",
+      "Den som väljer Claude Opus 5.6 eller Senaste Opus för AI-tolkningen behöver veta att Anthropic sparar det som skickas i 30 dagar. Det val som redan är sparat ändras inte.",
+      "API: dokumentens PDF:er innehåller de förvalda filerna. `?files=none` ger dokumentet utan filer. I mejlanropen bifogar `attachDrawings: true` de förvalda filerna i stället för alla ritningar, och `fileKeys` anger exakt vilka.",
+    ],
+    added: [
+      "Delad vy på kundordern: Skapa TO öppnar formuläret till höger, och den nya tillverkningsordern visas på samma plats. Överst finns en knapp per tillverkningsorder och Nästa, som går till nästa rad utan en. Gäller fönster från 1 280 punkters bredd med Flikar påslaget.",
+      "Antal går att ändra på en öppen tillverkningsorder, upp och ned, bredvid Planerat färdigdatum. Materialet följer med, och en operation som var klar för det gamla antalet öppnas igen när antalet höjs.",
+      "Läs in från ritning på artikelns Beredning läser ritningens stycklista och föreslår strukturen. Ni bockar ur och ändrar i listan innan något sparas. Varje rad visar om artikeln redan är i strukturen, finns i registret eller är ny, och nya artiklar kan skapas på en gång.",
+      "Tolka med AI för stycklistor på inskannade ritningar och foton. Läget är avstängt från början och slås på under System → Fakturaskanning. En ritning skickas bara när någon trycker på knappen.",
+      "Filer som följer med på dokument: under Filer på artikelkortet kryssas varje ritning och fil i för Tillverkning, Inköp eller Försäljning. Valet styr både utskrift och mejl, och en ny ritningsrevision ärver det. På ordern går det att välja andra filer för en enskild utskrift.",
+      "Räkna ut ur strukturen räknar artikelns vikt ur de ingående delarna. Delar kan bockas ur, till exempel råmaterialet, och gawd varnar för delar som saknar vikt. Fältet går fortfarande att skriva i för hand.",
+      "AI-tolkningen kan följa med till nya modeller: välj Senaste Opus, Senaste Sonnet eller Senaste Haiku, eller lås till en version. Claude Opus 5.6 och Claude Sonnet 5.6 går att välja. Vilken modell som tolkade står på fakturan och ordererkännandet.",
+      "API: `GET /articles/:id/structure-weight`, `POST /articles/:id/bom/batch`, `PATCH /articles/:id/files/:fileId`, `POST /manufacturing-orders/:id/change-quantity` och `document-files` på orderdokumenten.",
+    ],
+    changed: [
+      "Lugnare färger på kundordern och tillverkningsordern. Rött är det som saknas och gult det som är sent, överallt. En fylld färgruta visas bara när något behöver ses över.",
+      "Ritningen till en legorad följer alltid med inköpsordern, nu även på utskriften.",
+      "En ritning eller fil som inte går att läsa får en egen sida i utskriften som säger det, i stället för att falla bort.",
+    ],
+  },
+  {
     version: "0.8.55",
     date: "2026-12-23",
     summary:

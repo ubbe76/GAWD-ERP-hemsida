@@ -94,6 +94,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Beredning",
         points: [
           "Artikelstruktur (material) och rutt (operationer) på samma flik i artikelkortet.",
+          "Läs in från ritning läser ritningens stycklista och föreslår strukturen med artikelnummer och antal, som ni granskar och ändrar innan den sparas.",
           "Ställtid och tid per enhet för varje operation, kopplad till en resurs.",
           "Legoarbete — ytbehandling, härdning, lackering — som egna operationer med ställ- och styckpris.",
           "Ritningar och filer per operation, som stämpelterminalen visar och utskriften och legomejlet följer.",
@@ -111,6 +112,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Beläggning: last mot tillgänglig tid per resurs och vecka eller dag, där röda dagar minskar kapaciteten.",
           "Produktionsplanering: Planera lägger operationerna på resursernas lediga tid dag för dag, med nästa operation arbetsdagen efter den föregående. En operation kan flyttas till en annan dag, också genom att dra den i Beläggningen, och låsas för hand, och en ny tillverkningsorder planeras direkt.",
           "Leveranstidskontrollen på kundordern räknar fram tidigaste leveransdatum ur lager, inköp och kapacitet och svarar om orderns leveransdatum håller: med hur många arbetsdagars marginal, eller hur många dagar sent och vad som begränsar. Den kan skapa tillverkningsordrarna för det som saknas, med färdigdatum räknade bakåt från kundens datum.",
+          "Kundordern och dess tillverkningsordrar sida vid sida: skapa tillverkningsordrarna och ändra antal, datum, material och operationer medan kundordern står kvar till vänster.",
           "Skapa det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
           "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och varnar när material längre ned kommer sent eller saknas. Offerten räknar fram tidigaste leverans medan man skriver.",
           "Fliken Försörjning på kundordern samlar det som saknas, det som är sent och inköpsordrar som inte är skickade, med åtgärden bredvid och orderns hela struktur under.",
@@ -215,10 +217,11 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Prisjustering i bulk: leverantörspriser, standardpriser, försäljningspriser, prislistor och kundpriser med procent eller belopp, urval på leverantör, varugrupp och artikeltyp, valbar avrundning, direkt eller från ett datum, och Ångra.",
           "Import och export av artiklar, struktur, operationer, priser, lagerplatser och saldon i Excel eller CSV, med färdiga Excelmallar. Släpp alla filer på en gång och se vad som ändras innan något sparas — kom igång med data från ert gamla system, eller exportera, ändra och läs in igen.",
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
+          "Varje ritning och fil kryssas för tillverkning, inköp eller försäljning och följer då med ordern, på utskriften och i mejlet.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
           "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
           "Material med fysisk densitet och stålhandelns handelsdensitet, ur gawds svenska materiallista med 164 vanliga material eller egna, sökbara på andra standarders beteckningar som AISI 304 och SS 2333, och leverantörernas egna handelsdensiteter.",
-          "Artikelns form och mått ger teoretisk och verklig vikt för plåt, stång och rör, med fyrkantrörens hörnradier efter KKR, VKR eller precisionsrör, och katalogens vikt per meter för balk. En plåtdetalj får sin area ur den utbredda plåtens DXF-ritning.",
+          "Artikelns form och mått ger teoretisk och verklig vikt för plåt, stång och rör, med fyrkantrörens hörnradier efter KKR, VKR eller precisionsrör, och katalogens vikt per meter för balk. En plåtdetalj får sin area ur den utbredda plåtens DXF-ritning. Vikten på en sammansatt artikel räknas ut ur strukturen.",
         ],
       },
       {
@@ -294,7 +297,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Hur håller vi ordning på revisioner och ritningar?",
         answer:
-          "Fliken Revisioner har artikelns revisioner och ritningsnummer, med en aktiv revision i taget, och varje ritningsrevision kan ha en egen fil. Bara den aktiva revisionens fil följer med utskrifter och mejl, och en tillverkningsorder sparar vid frisläpp vilka revisioner den byggs efter. Den aktiva revisionen kan också skrivas ut på offert, orderbekräftelse, inköpsorder och förfrågan.",
+          "Fliken Revisioner har artikelns revisioner och ritningsnummer, med en aktiv revision i taget, och varje ritningsrevision kan ha en egen fil. Bara den aktiva revisionens fil följer med utskrifter och mejl, och för varje ritning väljer ni om den ska med på tillverkningsorder, inköp eller försäljning. En tillverkningsorder sparar vid frisläpp vilka revisioner den byggs efter. Den aktiva revisionen kan också skrivas ut på offert, orderbekräftelse, inköpsorder och förfrågan.",
       },
       {
         question: "Vi köper i meter men lagerför i kilo. Fungerar det?",
@@ -437,7 +440,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Kan vi skicka offerter, order och fakturor med e-post direkt från systemet?",
         answer:
-          "Ja, när en e-postserver (SMTP) är inställd. Offert, orderbekräftelse, faktura, påminnelse, prisförfrågan och inköpsorder skickas som PDF, och artiklarnas ritningar kan följa med som bilagor. Varje användare har egna e-postmallar och kan ha en e-postsignatur med företagets logotyp. Alla utskick sparas i e-postloggen.",
+          "Ja, när en e-postserver (SMTP) är inställd. Offert, orderbekräftelse, faktura, påminnelse, prisförfrågan och inköpsorder skickas som PDF, och de ritningar och filer ni har valt på artikeln följer med som bilagor. Varje användare har egna e-postmallar och kan ha en e-postsignatur med företagets logotyp. Alla utskick sparas i e-postloggen.",
       },
       {
         question: "Kan olika kunder ha olika priser?",
