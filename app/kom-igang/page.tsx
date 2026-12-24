@@ -405,7 +405,11 @@ export default function GetStartedPage() {
               då först till <code>POSTGRES_PASSWORD=erp_dev_password</code> i <code>.env</code> — en befintlig databas
               behåller sitt lösenord — och läs README:ns avsnitt om att uppdatera.
             </p>
-            <CodeBlock code={"git pull\ndocker compose build --pull\ndocker compose up -d"} />
+            <p>
+              Kör det här i mappen där gawd|ERP ligger. Den första raden tar en säkerhetskopia av databasen, och varje
+              rad körs bara om den förra gick bra.
+            </p>
+            <CodeBlock code={"./scripts/backup-db.sh &&\ngit pull &&\ndocker compose build --pull &&\ndocker compose up -d"} />
           </div>
           <div>
             <h2 className={styles.h2}>Säkerhetskopiering</h2>

@@ -43,6 +43,15 @@ test("versionssidan visar kommandot gawd före git-kommandona, som börjar med e
   await expect(blocks.nth(1)).toHaveText(/^\.\/scripts\/backup-db\.sh &&\s+git pull &&/);
 });
 
+test("Kom igång visar samma git-kommandon för en uppdatering som versionssidan", async ({ page }) => {
+  await page.goto("/versioner/");
+  const commands = await page.locator("main pre").nth(1).innerText();
+  await page.goto("/kom-igang/");
+  const update = page.locator("main pre").filter({ hasText: "git pull" });
+  await expect(update).toHaveCount(1);
+  expect((await update.innerText()).trim()).toBe(commands.trim());
+});
+
 test("installationsguiden visar installationsskriptet före stegen för hand", async ({ page }) => {
   await page.goto("/kom-igang/");
   const script = page.getByRole("region", { name: "Installera med ett kommando" });
