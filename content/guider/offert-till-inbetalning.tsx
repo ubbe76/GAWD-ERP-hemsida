@@ -17,7 +17,7 @@ export const OFFERT_TILL_INBETALNING: Guide = {
     "En försäljning från början till slut i gawd|ERP: offert, kundorder, utleverans, faktura med OCR-nummer, inläsning av bankens inbetalningar och påminnelse.",
   lead:
     "Ett exempel från början till slut: Storkök Norr vill ha 4 diskbänkar för 2 500 kr styck. Ni offererar, levererar, fakturerar 12 500 kr med moms och läser in betalningen från banken.",
-  checked: "2026-12-22",
+  checked: "2026-12-25",
   needs: [
     <>
       Kunden upplagd, med fakturaadress, <strong>Betalningsvillkor</strong> och e-postadress.
@@ -46,10 +46,16 @@ export const OFFERT_TILL_INBETALNING: Guide = {
         </>
       ),
       more: (
-        <p>
-          Offerten gäller i 30 dagar om ni inte ändrar <strong>Giltig t.o.m.</strong> Tackar kunden nej väljer ni{" "}
-          <strong>Förlorad…</strong> och en orsak, så räknas den med i offertuppföljningen.
-        </p>
+        <ul>
+          <li>
+            Ska kunden få en ritning kryssar ni i <strong>Försäljning</strong> på filen, under <strong>Filer</strong> på
+            artikelkortet. Då följer den med både offerten och orderbekräftelsen. Från början får kunden inga filer.
+          </li>
+          <li>
+            Offerten gäller i 30 dagar om ni inte ändrar <strong>Giltig t.o.m.</strong> Tackar kunden nej väljer ni{" "}
+            <strong>Förlorad…</strong> och en orsak, så räknas den med i offertuppföljningen.
+          </li>
+        </ul>
       ),
     },
     {
@@ -104,10 +110,17 @@ export const OFFERT_TILL_INBETALNING: Guide = {
         </>
       ),
       more: (
-        <p>
-          Ett fel som upptäcks efter <strong>Utfärda</strong> rättas med en kreditfaktura. Kunder som vill ha en faktura för
-          flera ordrar faktureras i <Link href="/hjalp/forsaljning/#samlingsfakturering">Samlingsfakturering</Link>.
-        </p>
+        <ul>
+          <li>
+            Ett fel som upptäcks efter <strong>Utfärda</strong> rättas med en kreditfaktura.
+          </li>
+          <li>
+            Vill kunden ha en faktura för flera ordrar kryssar ni i <strong>Samlingsfaktura</strong> på kundkortet. Levererade
+            ordrar får då också knappen <strong>Samlingsfakturera</strong>, som öppnar{" "}
+            <Link href="/hjalp/forsaljning/#samlingsfakturering">Samlingsfakturering</Link>. Med <strong>Fakturera</strong> kan
+            ni fortfarande göra en egen faktura för en order, och den räknas bort från samlingsfakturan.
+          </li>
+        </ul>
       ),
     },
     {
@@ -152,6 +165,27 @@ export const OFFERT_TILL_INBETALNING: Guide = {
     },
   ],
   sections: [
+    {
+      id: "utan-kundorder",
+      title: "Sälja utan kundorder",
+      body: (
+        <>
+          <p>
+            Hämtar kunden en vara direkt behövs ingen order. Klicka <strong>+ Ny faktura</strong> under{" "}
+            <strong>Försäljning → Fakturor</strong>, välj kunden och <strong>Lägg till fri rad</strong>, välj artikeln och skriv
+            antal och pris. Kryssa i <strong>Dra från lagret</strong>, så minskar saldot när ni klickar{" "}
+            <strong>Utfärda</strong>.
+          </p>
+          <ul>
+            <li>Bocken är av från början. Utan den ändrar fakturan inte lagret.</li>
+            <li>Räcker inte saldot säger gawd|ERP till innan fakturan utfärdas.</li>
+            <li>
+              Kommer varorna tillbaka gör ni en kreditfaktura och kryssar i <strong>Lägg tillbaka i lagret</strong>.
+            </li>
+          </ul>
+        </>
+      ),
+    },
     {
       id: "nar-kunden-inte-betalar",
       title: "När kunden inte betalar",
@@ -219,6 +253,7 @@ export const OFFERT_TILL_INBETALNING: Guide = {
     { label: "Kundorder", href: "/hjalp/forsaljning/#kundorder" },
     { label: "Utleverans", href: "/hjalp/forsaljning/#utleverans" },
     { label: "Fakturor", href: "/hjalp/forsaljning/#fakturor" },
+    { label: "Dra från lagret", href: "/hjalp/forsaljning/#dra-fran-lagret" },
     { label: "Bankfiler (inbetalningar)", href: "/hjalp/forsaljning/#bankfiler-inbetalningar" },
     { label: "Kundreskontra", href: "/hjalp/forsaljning/#kundreskontra" },
     { label: "Bankavstämning", href: "/hjalp/ekonomi/#bankavstamning" },

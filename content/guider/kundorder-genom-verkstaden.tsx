@@ -16,7 +16,7 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
     "En tillverkning från början till slut i gawd|ERP: tillverkningsorder och inköp från kundordern, planering, stämpling i terminalen, inleverans och efterkalkyl.",
   lead:
     "Ett exempel från början till slut: Storkök Norr har beställt 4 diskbänkar på KO-5012, och inget av det finns i lager. gawd|ERP skapar tillverkningsordrarna och inköpen, verkstaden stämplar på jobben och efterkalkylen visar vad bänkarna kostade.",
-  checked: "2026-12-22",
+  checked: "2026-12-25",
   needs: [
     <>
       Artikeln med beredning: komponenterna i strukturen och operationerna med resurs, ställtid och stycktid. Koppla
@@ -50,6 +50,10 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
           <li>
             Lagerstyrda artiklar, till exempel tätningslist, köps inte per order. Kryssa i <strong>Fyll på nu</strong> om de
             ska fyllas på samtidigt.
+          </li>
+          <li>
+            I ett brett fönster med <strong>Flikar</strong> påslaget visas tillverkningsordern till höger om kundordern när
+            dialogen stängs. Där kan ni ändra den utan att lämna kundordern, se <a href="#nar-kunden-andrar-sig">När kunden ändrar sin beställning</a>.
           </li>
         </ul>
       ),
@@ -85,8 +89,9 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
       text: (
         <>
           Rapportera diskhoarna under <strong>Inköp → Inleverans</strong> när de kommer. I tabellen{" "}
-          <strong>Material</strong> på tillverkningsordern visar <strong>Täcks av</strong> om varje rad finns i lager, är på väg
-          eller saknas.
+          <strong>Material</strong> på tillverkningsordern har varje rad en etikett: <strong>I lager</strong>, till exempel{" "}
+          <em>Kommer 14 dec</em>, <strong>Sent</strong> eller <em>Saknas 4 st</em>. <strong>Täcks av</strong> visar vilket lager
+          eller vilken order det gäller.
         </>
       ),
     },
@@ -178,6 +183,30 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
       ),
     },
     {
+      id: "nar-kunden-andrar-sig",
+      title: "När kunden ändrar sin beställning",
+      body: (
+        <ul>
+          <li>
+            <strong>Fler bänkar.</strong> Ändra antalet på kundorderraden. Öppna sedan tillverkningsordern, skriv det nya{" "}
+            <strong>Antal</strong> och klicka <strong>Spara</strong>. Materialet räknas om, och en operation som var klar för
+            det gamla antalet öppnas igen. <strong>Skapa det som saknas…</strong> på tillverkningsordern skapar det som inte
+            längre räcker.
+          </li>
+          <li>
+            <strong>Färre bänkar.</strong> Sänk antalet på kundorderraden. Dialogen <strong>När raden ändras</strong> föreslår
+            vad tillverkningsordern kan minskas till, och ni klickar <strong>Minska</strong>. Halvfabrikat och inköp ändras
+            inte; det som blir över går till lager.
+          </li>
+          <li>
+            <strong>Ett annat utförande.</strong> Med <strong>+ Lägg till material</strong> och{" "}
+            <strong>+ Lägg till operation</strong> på tillverkningsordern, och <strong>Ändra</strong> på raderna, får just den
+            här ordern en egen struktur. Artikelns beredning är oförändrad.
+          </li>
+        </ul>
+      ),
+    },
+    {
       id: "nar-nagot-gar-fel",
       title: "När något går fel",
       body: (
@@ -222,6 +251,9 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
   sources: [
     { label: "Skapa det som saknas", href: "/hjalp/forsaljning/#skapa-det-som-saknas" },
     { label: "Tillverkningsorder", href: "/hjalp/tillverkning/#tillverkningsorder" },
+    { label: "Ändra antal och färdigdatum", href: "/hjalp/tillverkning/#andra-antal-och-fardigdatum" },
+    { label: "Tillverkningsordrarna bredvid kundordern", href: "/hjalp/forsaljning/#tillverkningsordrarna-bredvid-kundordern" },
+    { label: "När kundordern ändras", href: "/hjalp/forsaljning/#nar-kundordern-andras" },
     { label: "Beläggning", href: "/hjalp/tillverkning/#belaggning" },
     { label: "Dagplan", href: "/hjalp/tillverkning/#dagplan" },
     { label: "Stämpla på order", href: "/hjalp/terminal/#stampla-pa-order" },

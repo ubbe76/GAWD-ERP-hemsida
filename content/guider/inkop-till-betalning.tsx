@@ -17,12 +17,13 @@ export const INKOP_TILL_BETALNING: Guide = {
     "Ett inköp från början till slut i gawd|ERP: inköpsorder, inleverans, leverantörsfaktura, betalfil (pain.001) till banken, debiteringsavi och bankavstämning.",
   lead:
     "Ett exempel från början till slut: ni köper 60 skivor plåt för 1 100 kr styck av Exempel Stålhandel AB, tar emot dem, godkänner fakturan på 82 500 kr och betalar den med en betalfil. Bokföringen sköter gawd|ERP under tiden.",
-  checked: "2026-12-22",
+  checked: "2026-12-25",
   needs: [
     <>
       Leverantören upplagd, med <strong>Betalningsvillkor</strong> och <strong>Betalningssätt</strong> på fliken{" "}
       <strong>Villkor &amp; frakt</strong>: bankgiro, plusgiro, bankkonto, IBAN eller utländskt kontonummer. Utan
-      betalningssätt kan leverantören inte betalas med betalfil.
+      betalningssätt kan leverantören inte betalas med betalfil. Har ni många leverantörer kan en administratör läsa in
+      uppgifterna från en fil, se <Link href="/hjalp/inkop/#importera-betaluppgifter">Importera betaluppgifter</Link>.
     </>,
     <>
       Företagets bankgiro och IBAN i <strong>System → Företagsinformation</strong>.
@@ -67,10 +68,18 @@ export const INKOP_TILL_BETALNING: Guide = {
         </>
       ),
       more: (
-        <p>
-          Stämmer inte leverantörens datum med det ni önskade, ändra det bekräftade leveransdatumet på raden. Då räknar
-          planeringen med rätt dag.
-        </p>
+        <ul>
+          <li>
+            Ritningar och andra filer som är ikryssade för <strong>Inköp</strong> på artikelkortet följer med till
+            leverantören. Det är de från början, så kryssa ur det leverantören inte ska ha. I mejldialogen kan ni ändra för
+            just det här mejlet. Se{" "}
+            <Link href="/hjalp/artiklar/#filer-som-foljer-med-pa-dokument">Filer som följer med på dokument</Link>.
+          </li>
+          <li>
+            Stämmer inte leverantörens datum med det ni önskade, ändra det bekräftade leveransdatumet på raden. Då räknar
+            planeringen med rätt dag.
+          </li>
+        </ul>
       ),
     },
     {

@@ -195,7 +195,7 @@ export const GUIDE: GuideGroup[] = [
           "Ta reda på var datan lagras, hur backupen görs och hur ni tar ut datan om ni vill byta system. Det avgör hur bundna ni blir.",
         status: "ja",
         navErp:
-          "gawd|ERP körs på er egen server med Docker och PostgreSQL, med skript för nattlig backup och en krypterad kopia utanför servern. Datan går att ta ut som CSV och SIE 4.",
+          "gawd|ERP körs på er egen server med Docker och PostgreSQL, med skript för nattlig backup och en krypterad kopia utanför servern. Datan går att ta ut som Excel, CSV och SIE 4.",
         more: { href: "/kom-igang/", label: "Kom igång" },
       },
       {

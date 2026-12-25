@@ -16,7 +16,7 @@ export function bindWebLocallyStep(via: string): Step {
         Docker publicerar gawd|ERP:s port 3000 på alla nätverk, och Docker går förbi brandväggen ufw. Lägg därför en
         egen <code>docker-compose.override.yml</code> bredvid <code>docker-compose.yml</code> som binder porten till
         servern själv — då når användarna gawd|ERP bara genom {via}. Compose läser filen automatiskt, och den
-        påverkas inte när ni uppdaterar med <code>git pull</code>. <code>!override</code> kräver Docker Compose 2.24
+        ligger kvar när ni uppdaterar, både med <code>sudo gawd uppdatera</code> och med <code>git pull</code>. <code>!override</code> kräver Docker Compose 2.24
         eller senare (<code>docker compose version</code>).
       </>
     ),
@@ -47,8 +47,8 @@ export function navEnvStep({ origin, trustProxy, why }: { origin: string; trustP
       <>
         Öppna <code>.env</code> i katalogen Nav-ERP och sätt <code>WEB_ORIGIN</code> till adressen användarna öppnar —
         exakt, med <code>https://</code> och utan port och snedstreck på slutet. API:et släpper bara igenom ändringar
-        som kommer från den adressen. Har ni satt <code>COOKIE_SECURE=false</code> tidigare, ta bort raden: med https
-        ska inloggningskakan vara säker. {why}
+        som kommer från den adressen. Töm också <code>COOKIE_SECURE</code>. Installationsskriptet sätter den till{" "}
+        <code>false</code> för vanlig http, men med https ska inloggningskakan vara säker. {why}
       </>
     ),
     codeLabel: ".env (utdrag)",

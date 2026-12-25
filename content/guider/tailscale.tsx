@@ -7,8 +7,9 @@ import { bindWebLocallyStep, navEnvStep, usersStep } from "./shared";
 // page on 2026-12-04. That Serve sets X-Forwarded-For to the client's tailnet
 // address is read from Tailscale's source (ipn/ipnlocal/serve.go), not the docs.
 // Headscale (the user's wish 2026-12-04): its docs' feature list and CHANGELOG
-// on 2026-12-04 — latest release 0.29.8; certificates for tailscale serve come
-// in the unreleased 0.30 (#3554). Re-check when 0.30 is out.
+// on 2026-12-04; releases again 2026-12-25 — latest release 0.29.9, 0.30 only as
+// a beta (0.30.0-beta.1), and it is the one that brings certificates for
+// tailscale serve (#3554). Re-check when 0.30 is out.
 export const TAILSCALE: Guide = {
   slug: "tailscale",
   group: "Säker åtkomst",
@@ -192,8 +193,8 @@ export const TAILSCALE: Guide = {
               <a href="https://headscale.net/stable/ref/policy/">policyfil</a>.
             </li>
             <li>
-              Certifikaten för <code>tailscale serve</code> kommer i Headscale 0.30, som inte är släppt än (senaste
-              versionen är 0.29.8 från november 2026), och kräver då att Headscales <code>dns.base_domain</code> är en
+              Certifikaten för <code>tailscale serve</code> kommer i Headscale 0.30, som än så länge bara finns som beta
+              (senaste färdiga versionen är 0.29.9 från december 2026), och kräver då att Headscales <code>dns.base_domain</code> är en
               publik domän ni styr. Tills dess: låt Caddy ge certifikatet med ert eget namn, som i{" "}
               <Link href="/guider/netbird/">guiden för NetBird</Link> — med namnet pekat på serverns adress i nätet (
               <code>tailscale ip -4</code>), Caddy bunden till den och <code>TRUST_PROXY=1</code>.
