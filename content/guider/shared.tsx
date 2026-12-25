@@ -47,12 +47,13 @@ export function navEnvStep({ origin, trustProxy, why }: { origin: string; trustP
       <>
         Öppna <code>.env</code> i katalogen Nav-ERP och sätt <code>WEB_ORIGIN</code> till adressen användarna öppnar —
         exakt, med <code>https://</code> och utan port och snedstreck på slutet. API:et släpper bara igenom ändringar
-        som kommer från den adressen. Töm också <code>COOKIE_SECURE</code>. Installationsskriptet sätter den till{" "}
-        <code>false</code> för vanlig http, men med https ska inloggningskakan vara säker. {why}
+        som kommer från den adressen. Sätt också <code>COOKIE_SECURE</code> till <code>true</code>, så skickar
+        webbläsaren bara inloggningskakan över https. Installationsskriptet sätter den till <code>false</code> för
+        vanlig http. {why}
       </>
     ),
     codeLabel: ".env (utdrag)",
-    code: [`WEB_ORIGIN=${origin}`, `TRUST_PROXY=${trustProxy}`, "COOKIE_SECURE="].join("\n"),
+    code: [`WEB_ORIGIN=${origin}`, `TRUST_PROXY=${trustProxy}`, "COOKIE_SECURE=true"].join("\n"),
     more: (
       <>
         <p>Starta om, så läser API:et och webben in de nya värdena:</p>
