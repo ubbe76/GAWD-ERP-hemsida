@@ -33,9 +33,9 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
       "Så installeras och hanteras tillägg i gawd|ERP – API-nyckel, rättigheter, signerade webhooks, egna sidor och flikar – och hur man bygger ett eget tillägg.",
   },
   kvalitet: {
-    title: "Kvalitet: reklamationer och avvikelser",
+    title: "Kvalitet: avvikelser och mätinstrument",
     description:
-      "Kundreklamationer, leverantörsavvikelser och interna avvikelser i gawd|ERP – utredning, kostnader, kopplade dokument och reklamationsrapporten.",
+      "Reklamationer, leverantörsavvikelser och interna avvikelser i gawd|ERP, och mätinstrument med kalibrering, intyg och vem som har instrumentet.",
   },
   aviseringar: {
     title: "Aviseringar: det som behöver åtgärdas",
@@ -100,6 +100,6 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
   "drift-utveckling": {
     title: "Drift och utveckling: backup och tester",
     description:
-      "Projektstrukturen, testkörning, backup och återställning, gawd|ERP på Windows och de kända tekniska begränsningarna – för den som driftar eller utvecklar.",
+      "Installera och uppdatera gawd|ERP, säkerhetskopiera på servern och utanför den, läs in en kopia igen och flytta till en ny server – för den som sköter driften.",
   },
 };

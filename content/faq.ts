@@ -71,7 +71,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "backup",
         question: "Hur tas backup?",
         answer:
-          "Ett skript dumpar databasen varje natt och sparar dumparna i 30 dagar. En administratör kan också ladda ner en färsk kopia under System → Säkerhetskopiering. För skydd mot en trasig disk eller en stöld finns en krypterad kopia utanför servern, med årsarkiv som aldrig raderas och en provåterställning varje månad. Backupen omfattar allt, även ritningar, underlag och arkiverade fakturor.",
+          "Databasen säkerhetskopieras varje natt, och kopiorna på servern sparas i 30 dagar. En administratör kan också ladda ner en färsk kopia under System → Säkerhetskopiering. Mot en trasig disk eller en stöld finns en krypterad kopia utanför servern, som provas varje månad och har årsarkiv som aldrig raderas. gawd|ERP varnar när den inte fungerar. Kopian omfattar allt, även ritningar, underlag och arkiverade fakturor. Den läses in med ett kommando, eller öppnas bredvid gawd|ERP när ni bara vill titta i den.",
         more: { href: "/hjalp/drift-utveckling/#backup", label: "Backup i manualen" },
       },
       {

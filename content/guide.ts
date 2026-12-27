@@ -132,7 +132,7 @@ export const GUIDE: GuideGroup[] = [
           "Kassationer ska registreras med orsak när de uppstår, så att ni ser vilka artiklar, resurser och orsaker som kostar mest.",
         status: "delvis",
         navErp:
-          "Kassationer rapporteras med orsak ur registret Kvalitetsorsaker och summeras i rapporten Kassationsstatistik per månad, artikel, resurs eller orsak. Under Kvalitet hanteras kundreklamationer, leverantörsavvikelser och interna avvikelser som ärenden med orsak, utredning, åtgärd och kostnad, kopplade till order, faktura och tillverkningsorder. Kassationsrapporten visar antal kasserade, inte värdet i kronor.",
+          "Kassationer rapporteras med orsak ur registret Kvalitetsorsaker och summeras i rapporten Kassationsstatistik per månad, artikel, resurs eller orsak. Under Kvalitet hanteras kundreklamationer, leverantörsavvikelser och interna avvikelser som ärenden med orsak, utredning, åtgärd och kostnad, kopplade till order, faktura och tillverkningsorder. Mätinstrument har ett eget register med kalibreringar, intyg och vem som har instrumentet. Kassationsrapporten visar antal kasserade, inte värdet i kronor.",
       },
     ],
   },

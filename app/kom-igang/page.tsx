@@ -209,13 +209,20 @@ export default function GetStartedPage() {
           <p>Efter installationen sköts gawd|ERP på servern med kommandot gawd:</p>
           <ul className={styles.list}>
             <li>
-              <code>sudo gawd status</code> — version, adress, läget och senaste säkerhetskopian
+              <code>sudo gawd status</code> — version, adress, läget och hur gammal säkerhetskopian är
             </li>
             <li>
               <code>sudo gawd uppdatera</code> — ny version, med en säkerhetskopia först
             </li>
             <li>
               <code>sudo gawd säkerhetskopia</code> — en säkerhetskopia nu
+            </li>
+            <li>
+              <code>sudo gawd återställ</code> — läs in en säkerhetskopia, och{" "}
+              <code>sudo gawd titta</code> — öppna den bredvid gawd utan att ändra något
+            </li>
+            <li>
+              <code>sudo gawd extern sätt-upp</code> — en krypterad säkerhetskopia utanför servern varje natt
             </li>
             <li>
               <code>sudo gawd loggar</code> — loggarna, om något krånglar
@@ -319,7 +326,8 @@ export default function GetStartedPage() {
             </li>
             <li>
               Säkerhetskopian varje natt läggs in som en schemalagd uppgift i DSM:s Task Scheduler — skriptet visar
-              hur. Lägg också till mappen med säkerhetskopiorna i Hyper Backup till en extern disk eller molntjänst.
+              hur. Lägg också till mappen med säkerhetskopiorna i Hyper Backup, till en molntjänst eller en NAS någon
+              annanstans.
             </li>
             <li>
               Kommandot gawd körs med sudo över SSH, till exempel <code>sudo gawd status</code>. gawd|ERP startar av sig
@@ -415,11 +423,15 @@ export default function GetStartedPage() {
             <h2 className={styles.h2}>Säkerhetskopiering</h2>
             <p>
               En administratör kan när som helst ladda ner en komplett databasdump under System → Säkerhetskopiering.
-              Installationsskriptet lägger upp en nattlig säkerhetskopia på servern. Bokföringslagen kräver dessutom
-              en kopia på en annan plats — det, och återställning, beskrivs i manualen.
+              Installationsskriptet lägger upp en nattlig säkerhetskopia på servern. Den försvinner om servern brinner
+              eller blir stulen, så lägg också en krypterad kopia på en annan plats med{" "}
+              <code>sudo gawd extern sätt-upp</code>. På en Mac och en Synology används Time Machine eller Hyper Backup.
             </p>
             <ul className={styles.links}>
-              <li><Link href="/hjalp/drift-utveckling/#backup">Backup och återställning</Link></li>
+              <li><Link href="/hjalp/drift-utveckling/#backup">Säkerhetskopian på servern</Link></li>
+              <li><Link href="/hjalp/drift-utveckling/#krypterad-extern-backup-bokforingslagen">Säkerhetskopian utanför servern</Link></li>
+              <li><Link href="/hjalp/drift-utveckling/#aterstalla-en-sakerhetskopia">Återställa en säkerhetskopia</Link></li>
+              <li><Link href="/hjalp/drift-utveckling/#ska-disken-krypteras">Ska disken krypteras?</Link></li>
             </ul>
           </div>
         </section>

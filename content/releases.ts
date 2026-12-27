@@ -12,6 +12,42 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.58",
+    date: "2026-12-27",
+    summary:
+      "Säkerhetskopian kan läggas krypterad utanför servern varje natt. gawd provar den varje månad och säger till när något är fel. En gammal kopia läses in med ett kommando, eller öppnas bredvid gawd för den som bara vill titta. Mätinstrument med kalibrering har fått ett eget register, där varje instrument kan tilldelas en anställd.",
+    breaking: [
+      "En migration: 0262 lägger till registret över mätinstrument. Ingen ändring krävs i `.env`.",
+      "Administratörer får en röd varning tills gawd vet att det finns en säkerhetskopia på en annan plats än servern. Sätt upp kopian med `sudo gawd extern sätt-upp`. Sköts den på annat sätt, till exempel med Time Machine på en Mac eller Hyper Backup på en Synology, anger ni det i stället under System → Säkerhetskopiering.",
+      "Har ni redan satt upp den externa säkerhetskopian försvinner varningen efter nästa natt, eller direkt med `sudo gawd extern kopia`. Månadskopiorna sparas i 8 år som förut, tills ni väljer färre med `sudo gawd extern sätt-upp`. Första natten görs också ett årsarkiv för varje räkenskapsår som är stängt i gawd och saknar ett.",
+      "Har ni installerat för hand: se efter att mappen `~/backups/nav-erp` finns hos kontot som kör gawd. README sa inte att den måste skapas först, och utan den tar den nattliga raden ingen kopia. `mkdir -p ~/backups/nav-erp && chmod 700 ~/backups/nav-erp` skapar den och låser den för andra konton.",
+    ],
+    added: [
+      "Tillverkning → Mätinstrument: ett register över skjutmått, mikrometrar och andra instrument, med varje kalibrering, dess resultat och intyg. gawd räknar ut när nästa kalibrering ska göras och påminner i god tid under Aviseringar.",
+      "Ett mätinstrument tilldelas en anställd från instrumentets kort eller från fliken Mätinstrument på personalkortet, och kortet visar vem som har haft det och när. Blir det underkänt syns vilka som har haft det sedan den förra godkända kalibreringen.",
+      "Mätinstrumenten går att importera och exportera, också i Excelboken.",
+      "`sudo gawd återställ <fil>` läser in en säkerhetskopia i stället för det som finns i gawd nu. Kommandot visar vad kopian innehåller och frågar innan något byts, och det som fanns före sparas i en fil.",
+      "`sudo gawd titta <fil>` öppnar en gammal säkerhetskopia bredvid gawd, bara för att titta i den. Alla andra arbetar vidare under tiden, och ingenting går att ändra i kopian.",
+      "`sudo gawd extern` sköter den krypterade säkerhetskopian utanför servern på Linux och i Proxmox LXC: sätt upp, ta en kopia, prova, lista och hämta. En ny uppsättning sparar 30 dagar och 12 månader. Natten efter att ett räkenskapsår har stängts sparas årets SIE-fil och hela databasen i ett årsarkiv.",
+      "Den 1:a varje månad läser gawd in den senaste kopian på prov och kontrollerar vad den innehåller. Hur det går visas i kortet Utanför servern under System → Säkerhetskopiering. Är något fel säger aviseringen Säkerhetskopia utanför servern att åtgärda vad ni ska göra.",
+      "Raderingslås hos en S3-tjänst, så att den som tar sig in på servern inte kan radera kopiorna. Det ställs in hos lagringstjänsten, och manualen visar hur. `sudo gawd extern lås` provar att det fungerar. Har ni redan ett sådant lås kör ni kommandot en gång.",
+      "`sudo gawd extern lista` och `hämta` tar ett datum och visar kopiorna som de låg den dagen, även de som har raderats sedan dess. Det kräver en S3-lagring som sparar gamla versioner.",
+      "`sudo gawd nödblad` visar ett blad att skriva ut och låsa in, med det som behövs för att få igång gawd på en ny server när den gamla är borta.",
+      "Manualen har nya avsnitt under Drift & utveckling: Ska disken krypteras?, Flytta gawd till en ny server, Gå tillbaka till en äldre version och Efter ett intrång.",
+      "API: `/measuring-instruments`, `GET /employees/:id/measuring-instruments` och `GET /backup/offsite`.",
+    ],
+    changed: [
+      "`sudo gawd status` visar hur gammal den senaste säkerhetskopian är och varnar när den är äldre än två dygn.",
+      "`sudo gawd uppdatera <version>` stannar utan att ändra något när den valda versionen är för gammal för databasen, och visar raderna för att gå tillbaka ändå.",
+      "Nya installationer på Linux, Proxmox VE och Mac låser mappen med säkerhetskopiorna, så att andra konton på servern inte kan läsa dem. Installationer som redan finns ändras inte. Vill ni låsa mappen kör ni `sudo chmod 700 /home/gawd/backups/nav-erp`, eller med `naverp` i stället för `gawd` om kontot heter så.",
+      "Säkerhetskopiornas namn följer svensk tid, även när servern har en annan.",
+      "Når ni gawd över https skickar webbläsaren inloggningskakan bara över https, även när `COOKIE_SECURE` är tom i `.env`.",
+      "Logotypen ska vara PNG eller JPEG. Andra format gick att ladda upp men syntes aldrig på dokumenten.",
+      "Rättat: ett avbrott i databasen mitt i en ändring, eller en skadad bild som logotyp, kunde stoppa hela programmet.",
+      "Rättat i den externa säkerhetskopian: en avbruten uppladdning den första i månaden lämnade månaden utan kopia, `MONTHLY_YEARS=9999` kunde radera alla månadskopior, och årsarkivet fungerar nu för räkenskapsår som 2026/2027 och utan Node på servern.",
+    ],
+  },
+  {
     version: "0.8.57",
     date: "2026-12-24",
     summary:

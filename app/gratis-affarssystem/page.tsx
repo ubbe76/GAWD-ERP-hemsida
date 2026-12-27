@@ -78,8 +78,8 @@ export default function FreeErpPage() {
               behöver står under <a href="#server">Vad servern behöver</a>.
             </li>
             <li>
-              <strong>Extern backup.</strong> Säkerhetskopiorna bör ligga utanför servern. gawd|ERP har skript för en
-              krypterad kopia hos en lagringstjänst ni väljer, se{" "}
+              <strong>Extern backup.</strong> Säkerhetskopiorna bör ligga utanför servern. gawd|ERP lägger en
+              krypterad kopia varje natt hos en lagringstjänst ni väljer, se{" "}
               <Link href="/hjalp/drift-utveckling/#krypterad-extern-backup-bokforingslagen">manualen</Link>.
             </li>
             <li>
