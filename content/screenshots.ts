@@ -51,7 +51,7 @@ export const SCREENSHOTS = {
     "En leverantörsfaktura i fakturainkorgen: originalet till vänster och de tolkade uppgifterna till höger, matchade mot leverantören och en delvis mottagen inköpsorder.",
   reklamation: "En kundreklamation under utredning med rubrik, orsak, ansvarig, sista åtgärdsdatum och kund.",
   matinstrument:
-    "Registret över mätinstrument: benämning, typ, innehavare, var instrumentet förvaras, senaste och nästa kalibrering och status, som Kalibrerad, Kalibreras snart, Förfallen, Underkänd och Spärrad.",
+    "Registret över mätinstrument: benämning, typ, innehavare, var instrumentet förvaras, tillåten avvikelse, senaste kalibrering med uppmätt avvikelse, nästa kalibrering och status, som Kalibrerad, Kalibreras snart, Förfallen, Underkänd och Spärrad.",
   veckoschema:
     "Ett veckoschema med 40 timmars ordinarie arbetstid och 60 minuter ATF per vecka: fredagen blir den korta dagen, och en vecka med helgdag på fredag får den korta dagen på torsdagen.",
   attestering:

@@ -75,7 +75,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       { shot: "las-in-ritning", caption: "Läs in från ritning: ritningens stycklista blir en föreslagen struktur, och varje rad visar om artikeln redan finns eller är ny." },
       { shot: "arbetskort", caption: "Arbetskortet: tillverkningsordern utskriven med operationer, instruktioner och material." },
       { shot: "pallkort", caption: "Pallkortet skrivs ut när en operation rapporteras, med streckkod för artikel och order." },
-      { shot: "matinstrument", caption: "Mätinstrumenten med innehavare, nästa kalibrering och status. Rött är förfallet, underkänt eller aldrig kalibrerat." },
+      { shot: "matinstrument", caption: "Mätinstrumenten med innehavare, tillåten och uppmätt avvikelse, nästa kalibrering och status. Rött är förfallet, underkänt eller aldrig kalibrerat." },
     ],
     groups: [
       {
