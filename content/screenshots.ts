@@ -23,6 +23,8 @@ export const SCREENSHOTS = {
   "lager-saldon": "Saldon per artikel, lager och lagerplats.",
   kundorder:
     "Ett kundorderkort bredvid den smala listan över kundordrar: orderns status, orderbekräftelse och leveransläge, vad som saknar order, och under det kund, kundens ordernummer, leveransdatum och villkor.",
+  forhandsvisning:
+    "Fliken Förhandsvisning på kundorder KO-5008: orderbekräftelsen som PDF med kund, leveransdatum, rader, rabatt, moms och summa, visad på kortet innan den skickas.",
   "delad-vy":
     "Delad vy: kundorder KO-5008 till vänster med orderrader, pris och belopp, och till höger en av orderns tillverkningsordrar med antal, färdigdatum och material.",
   "las-in-ritning":

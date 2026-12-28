@@ -343,6 +343,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
     gallery: [
       { shot: "kundorder", caption: "Kundordern bredvid listan, med leveransläget överst." },
       { shot: "delad-vy", caption: "Delad vy: kundordern till vänster och dess tillverkningsorder till höger, i samma flik." },
+      { shot: "forhandsvisning", caption: "Förhandsvisning: se orderbekräftelsen som kunden får den, innan den skickas. Samma flik finns på offert, förfrågan och inköpsorder." },
       { shot: "faktura", caption: "En betald faktura med OCR-nummer och betalningens verifikat." },
       { shot: "offertuppfoljning", caption: "Offertuppföljningen: hit rate i antal och värde, totalt och per kund." },
       { shot: "inkopsordrar", caption: "Inköpsordrar, bekräftade och delvis mottagna." },
