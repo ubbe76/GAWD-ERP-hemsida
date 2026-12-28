@@ -12,6 +12,31 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.59",
+    date: "2026-12-28",
+    summary:
+      "PDF:en går att se på kortet innan offerten, orderbekräftelsen, förfrågan eller inköpsordern skickas. Dokument kan skickas från Outlook eller Apple Mail i stället för från gawd. En strukturorder skapar tillverkningsordrar på alla tillverkade delar i strukturen på en gång, och mätinstrumenten visar hur mycket de avviker mot vad de får avvika.",
+    breaking: [
+      "Tre migrationer: 0263 lägger till avvikelsen på mätinstrumenten, 0264 vilken tillverkningsorder en order hör till och 0265 mejlen som skickas från det egna e-postprogrammet. Ingen ändring krävs i `.env`.",
+      "Skapa det som saknas heter nu Order på det som saknas. Knappen gör samma sak som förut.",
+      "När en tillverkningsorder skapas är Order på det som saknas förvalt under Underartiklar. Saknas något öppnas en lista på den nya ordern, och inget mer skapas förrän någon bekräftar den. Välj Bara den här ordern för att göra som förut.",
+      "Importen av mätinstrument: är cellen Resultat tom och avvikelsen större än den tillåtna läses kalibreringen in som Underkänd. Filer utan de nya kolumnerna läses in som förut.",
+    ],
+    added: [
+      "Fliken Förhandsvisning på offert, kundorder, förfrågan och inköpsorder visar PDF:en som mottagaren får den. Har ni osparade ändringar säger fliken det, och PDF:en uppdateras när ni sparar. På telefon och surfplatta öppnas PDF:en med Ladda ner PDF eller Skriv ut i stället.",
+      "Öppna i e-postprogram i varje skickadialog gör mejlet klart med mottagare, text, signatur och bilagor. Ni öppnar det i Outlook eller Apple Mail, kan ändra det och skickar det från er egen adress. Det fungerar även utan E-post (SMTP).",
+      "Har du skickat mejlet? frågar gawd efteråt, eftersom det inte går att se om mejlet har gått. Först när någon svarar Ja blir inköpsordern Skickad, registreras betalningspåminnelsen och loggas utskicket.",
+      "Skicka e-post med under Mina inställningar: varje användare väljer om gawd eller det egna e-postprogrammet ska stå först i dialogen.",
+      "Strukturorder skapar en tillverkningsorder på varje tillverkad artikel i strukturen, även lagerstyrda och även om de finns i lager. I listan går det att bocka ur rader och ändra antal innan något skapas. Valet finns när ordern skapas och på tillverkningsorderns kort.",
+      "Hör till: en order som skapats för en annan tillverkningsorder täcker den orderns material först, även om en annan order behöver artikeln tidigare. Det visas på kortet och i listan.",
+      "Mätinstrument: Tillåten avvikelse (±) på instrumentet och Avvikelse på varje kalibrering. Är avvikelsen för stor föreslår gawd Underkänd, och frågar innan en sådan kalibrering sparas som Godkänd. Fälten finns också i importen och exporten.",
+      "API: `/email-drafts`, `POST /manufacturing-orders/:id/structure-orders` med `/preview`, och `permittedDeviation`, `deviationUnit` och `deviation` på `/measuring-instruments`.",
+    ],
+    changed: [
+      "E-postloggen visar Eget e-postprogram på de mejl som någon har skickat från sitt eget program.",
+    ],
+  },
+  {
     version: "0.8.58",
     date: "2026-12-27",
     summary:

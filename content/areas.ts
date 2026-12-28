@@ -115,7 +115,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Produktionsplanering: Planera lägger operationerna på resursernas lediga tid dag för dag, med nästa operation arbetsdagen efter den föregående. En operation kan flyttas till en annan dag, också genom att dra den i Beläggningen, och låsas för hand, och en ny tillverkningsorder planeras direkt.",
           "Leveranstidskontrollen på kundordern räknar fram tidigaste leveransdatum ur lager, inköp och kapacitet och svarar om orderns leveransdatum håller: med hur många arbetsdagars marginal, eller hur många dagar sent och vad som begränsar. Den kan skapa tillverkningsordrarna för det som saknas, med färdigdatum räknade bakåt från kundens datum.",
           "Kundordern och dess tillverkningsordrar sida vid sida: skapa tillverkningsordrarna och ändra antal, datum, material och operationer medan kundordern står kvar till vänster.",
-          "Skapa det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
+          "Order på det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
+          "Strukturorder: en tillverkningsorder på varje tillverkad artikel i strukturen i ett svep, även det som finns i lager. Ni granskar listan innan något skapas, och varje order hör till den den är gjord för.",
           "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och varnar när material längre ned kommer sent eller saknas. Offerten räknar fram tidigaste leverans medan man skriver.",
           "Fliken Försörjning på kundordern samlar det som saknas, det som är sent och inköpsordrar som inte är skickade, med åtgärden bredvid och orderns hela struktur under.",
           "Ändras kundordern föreslår gawd vad som ska hända med tillverkningen och inköpen: minska, makulera, behålla till lager eller planera om.",
@@ -138,7 +139,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Kvalitet",
         points: [
           "Kundreklamationer, leverantörsavvikelser och interna avvikelser som ärenden med orsak, utredning, åtgärd och kostnad, kopplade till order, faktura och tillverkningsorder.",
-          "Mätinstrument med kalibrering: ett register över skjutmått, mikrometrar och andra instrument med intyg och resultat per kalibrering. gawd räknar ut nästa kalibrering och påminner i god tid.",
+          "Mätinstrument med kalibrering: ett register över skjutmått, mikrometrar och andra instrument med intyg, resultat och avvikelse mot den tillåtna per kalibrering. gawd räknar ut nästa kalibrering och påminner i god tid.",
           "Varje mätinstrument tilldelas en anställd. Blir ett instrument underkänt syns vilka som har haft det sedan den förra godkända kalibreringen.",
         ],
       },
@@ -149,7 +150,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       steps: [
         "På artikelns flik Beredning finns plåten i strukturen och tre operationer i rutten: 10 Laserskärning, 20 Bockning och 30 Svetsning, var och en med ställtid, tid per enhet och resurs. Plåten är kopplad till operation 10.",
         "Kundordern bekräftas med kundens önskade leveransdatum, 18 december, och på kundorderkortet trycker ni Leveranstidskontroll. Kontrollen räknar med lager, öppna ordrar, materialets ledtid och resursernas lediga tid per dag och svarar Håller 18 dec · tidigast 12 dec, 4 arbetsdagars marginal. Hade datumet inte hållit hade den visat hur många arbetsdagar det blir sent och vad som begränsar, till exempel bockningen.",
-        "Ni klickar Skapa tillverkningsordrar. Kundordern behåller kundens datum, och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och planerad på de dagar kontrollen räknade med, med färdigdatum räknat bakåt från kundens datum. Plåten som måste köpas köper ni med Skapa det som saknas på kundorderkortet, som lägger den på leverantörens inköpsorder.",
+        "Ni klickar Skapa tillverkningsordrar. Kundordern behåller kundens datum, och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och planerad på de dagar kontrollen räknade med, med färdigdatum räknat bakåt från kundens datum. Plåten som måste köpas köper ni med Order på det som saknas på kundorderkortet, som lägger den på leverantörens inköpsorder.",
         "I Tillverkning → Beläggning syns ordern per resurs och vecka eller dag mot tillgänglig tid, och en vecka eller dag över 100 procent blir röd. Måste en operation flyttas gör ni det med Flytta… till en annan dag, och Planera lägger övriga ordrar på den tid som är kvar.",
         "Operatören vid lasern knappar in sitt anställningsnummer i stämpelterminalen, väljer Stämpla in på arbete, markerar operation 10 och trycker Starta valda. Vid Stämpla ut anges 30 OK och 2 kasserade med orsak. Tiden blir en tidrapport, plåt för 32 enheter dras från lagret och bockningen visar 30 av 50 redo.",
         "Varje utstämpling på svetsningen, som är sista operationen, lägger Antal OK i lager som färdiga varor. När alla 50 är inlevererade blir ordern Klar av sig själv.",
@@ -164,7 +165,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Fungerar gawd|ERP både för kundorderstyrd tillverkning och tillverkning mot lager?",
         answer:
-          "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Skapa det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Tillverkningsförslag en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
+          "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Order på det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Tillverkningsförslag en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
       },
       {
         question: "Följer planeringen operationsordningen?",
@@ -453,7 +454,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Kan vi skicka offerter, order och fakturor med e-post direkt från systemet?",
         answer:
-          "Ja, när en e-postserver (SMTP) är inställd. Offert, orderbekräftelse, faktura, påminnelse, prisförfrågan och inköpsorder skickas som PDF, och de ritningar och filer ni har valt på artikeln följer med som bilagor. Varje användare har egna e-postmallar och kan ha en e-postsignatur med företagets logotyp. Alla utskick sparas i e-postloggen.",
+          "Ja, när en e-postserver (SMTP) är inställd. Varje användare kan i stället öppna det färdiga mejlet i Outlook eller Apple Mail och skicka det därifrån. Offert, orderbekräftelse, faktura, påminnelse, prisförfrågan och inköpsorder skickas som PDF, och de ritningar och filer ni har valt på artikeln följer med som bilagor. Offerten, orderbekräftelsen, förfrågan och inköpsordern går att förhandsvisa på kortet innan de skickas. Varje användare har egna e-postmallar och kan ha en e-postsignatur med företagets logotyp. Alla utskick sparas i e-postloggen.",
       },
       {
         question: "Kan olika kunder ha olika priser?",

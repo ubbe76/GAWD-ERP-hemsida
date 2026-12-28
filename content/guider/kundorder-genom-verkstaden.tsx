@@ -16,7 +16,7 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
     "En tillverkning från början till slut i gawd|ERP: tillverkningsorder och inköp från kundordern, planering, stämpling i terminalen, inleverans och efterkalkyl.",
   lead:
     "Ett exempel från början till slut: Storkök Norr har beställt 4 diskbänkar på KO-5012, och inget av det finns i lager. gawd|ERP skapar tillverkningsordrarna och inköpen, verkstaden stämplar på jobben och efterkalkylen visar vad bänkarna kostade.",
-  checked: "2026-12-25",
+  checked: "2026-12-28",
   needs: [
     <>
       Artikeln med beredning: komponenterna i strukturen och operationerna med resurs, ställtid och stycktid. Koppla
@@ -34,10 +34,10 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
   ],
   steps: [
     {
-      title: "Skapa det som saknas",
+      title: "Order på det som saknas",
       text: (
         <>
-          Klicka <strong>Skapa det som saknas…</strong> på kundorderkortet. Dialogen visar allt innan något skapas: vad som
+          Klicka <strong>Order på det som saknas…</strong> på kundorderkortet. Dialogen visar allt innan något skapas: vad som
           tillverkas, vad som köps och av vem, och om leveransdatumet håller. Knappen längst ned säger vad det blir, till
           exempel <strong>Skapa 2 TO och 1 IO</strong>: diskbänken, dess stativ och de diskhoar som saknas.
         </>
@@ -50,6 +50,11 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
           <li>
             Lagerstyrda artiklar, till exempel tätningslist, köps inte per order. Kryssa i <strong>Fyll på nu</strong> om de
             ska fyllas på samtidigt.
+          </li>
+          <li>
+            Ska alla tillverkade delar göras till just den här ordern, även de som finns i lager, välj{" "}
+            <strong>Strukturorder…</strong> på tillverkningsordern i stället. Se{" "}
+            <Link href="/hjalp/tillverkning/#strukturorder">Strukturorder</Link>.
           </li>
           <li>
             I ett brett fönster med <strong>Flikar</strong> påslaget visas tillverkningsordern till höger om kundordern när
@@ -190,7 +195,7 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
           <li>
             <strong>Fler bänkar.</strong> Ändra antalet på kundorderraden. Öppna sedan tillverkningsordern, skriv det nya{" "}
             <strong>Antal</strong> och klicka <strong>Spara</strong>. Materialet räknas om, och en operation som var klar för
-            det gamla antalet öppnas igen. <strong>Skapa det som saknas…</strong> på tillverkningsordern skapar det som inte
+            det gamla antalet öppnas igen. <strong>Order på det som saknas…</strong> på tillverkningsordern skapar det som inte
             längre räcker.
           </li>
           <li>
@@ -249,7 +254,7 @@ export const KUNDORDER_GENOM_VERKSTADEN: Guide = {
     },
   ],
   sources: [
-    { label: "Skapa det som saknas", href: "/hjalp/forsaljning/#skapa-det-som-saknas" },
+    { label: "Order på det som saknas", href: "/hjalp/forsaljning/#order-pa-det-som-saknas" },
     { label: "Tillverkningsorder", href: "/hjalp/tillverkning/#tillverkningsorder" },
     { label: "Ändra antal och färdigdatum", href: "/hjalp/tillverkning/#andra-antal-och-fardigdatum" },
     { label: "Tillverkningsordrarna bredvid kundordern", href: "/hjalp/forsaljning/#tillverkningsordrarna-bredvid-kundordern" },

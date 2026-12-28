@@ -17,7 +17,7 @@ export const INKOP_TILL_BETALNING: Guide = {
     "Ett inköp från början till slut i gawd|ERP: inköpsorder, inleverans, leverantörsfaktura, betalfil (pain.001) till banken, debiteringsavi och bankavstämning.",
   lead:
     "Ett exempel från början till slut: ni köper 60 skivor plåt för 1 100 kr styck av Exempel Stålhandel AB, tar emot dem, godkänner fakturan på 82 500 kr och betalar den med en betalfil. Bokföringen sköter gawd|ERP under tiden.",
-  checked: "2026-12-25",
+  checked: "2026-12-28",
   needs: [
     <>
       Leverantören upplagd, med <strong>Betalningsvillkor</strong> och <strong>Betalningssätt</strong> på fliken{" "}
@@ -62,7 +62,7 @@ export const INKOP_TILL_BETALNING: Guide = {
       title: "Skicka och bekräfta inköpsordern",
       text: (
         <>
-          Granska utkastet och klicka <strong>Skicka via e-post</strong>. Ordern går iväg som PDF och blir{" "}
+          Granska utkastet på fliken <strong>Förhandsvisning</strong> och klicka <strong>Skicka via e-post</strong>. Ordern går iväg som PDF och blir{" "}
           <strong>Skickad</strong>. När leverantörens ordererkännande har kommit klickar ni <strong>Bekräfta</strong>, och
           ordern blir <strong>Bekräftad</strong>.
         </>

@@ -17,7 +17,7 @@ export const OFFERT_TILL_INBETALNING: Guide = {
     "En försäljning från början till slut i gawd|ERP: offert, kundorder, utleverans, faktura med OCR-nummer, inläsning av bankens inbetalningar och påminnelse.",
   lead:
     "Ett exempel från början till slut: Storkök Norr vill ha 4 diskbänkar för 2 500 kr styck. Ni offererar, levererar, fakturerar 12 500 kr med moms och läser in betalningen från banken.",
-  checked: "2026-12-25",
+  checked: "2026-12-28",
   needs: [
     <>
       Kunden upplagd, med fakturaadress, <strong>Betalningsvillkor</strong> och e-postadress.
@@ -28,7 +28,7 @@ export const OFFERT_TILL_INBETALNING: Guide = {
     </>,
     <>
       E-post (SMTP) inställd under <strong>System → Inställningar</strong>, om offerten, orderbekräftelsen och fakturan ska
-      mejlas härifrån.
+      mejlas härifrån. Annars skickar ni dem från Outlook eller Apple Mail med <strong>Öppna i e-postprogram</strong>.
     </>,
     <>
       Kontoplan och räkenskapsår under <strong>Ekonomi &amp; lön</strong>, eftersom fakturan bokförs när den utfärdas.
@@ -41,8 +41,9 @@ export const OFFERT_TILL_INBETALNING: Guide = {
       text: (
         <>
           Klicka <strong>+ Ny offert</strong> under <strong>Försäljning → Offerter</strong>, välj kunden och lägg in raderna.
-          Rutan <strong>Leveranstid</strong> visar hur tidigt ni kan leverera, eller om kundens datum håller. Skicka offerten
-          som PDF med <strong>Skicka offert</strong>. Här får den numret OF-1001.
+          Rutan <strong>Leveranstid</strong> visar hur tidigt ni kan leverera, eller om kundens datum håller. Se
+          efter på fliken <strong>Förhandsvisning</strong> hur offerten ser ut och skicka den som PDF med{" "}
+          <strong>Skicka offert</strong>. Här får den numret OF-1001.
         </>
       ),
       more: (
@@ -79,7 +80,7 @@ export const OFFERT_TILL_INBETALNING: Guide = {
       text: (
         <>
           <strong>Leveransläge</strong> på kundorderkortet visar om raderna är täckta av lager eller av en order som blir klar i
-          tid. Saknas något skapar <strong>Skapa det som saknas…</strong> tillverkningsordrarna och inköpen. Den delen har en
+          tid. Saknas något skapar <strong>Order på det som saknas…</strong> tillverkningsordrarna och inköpen. Den delen har en
           egen guide: <Link href="/guider/kundorder-genom-verkstaden/">Kundordern genom verkstaden</Link>.
         </>
       ),
