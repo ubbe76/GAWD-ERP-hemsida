@@ -21,10 +21,11 @@ test("installationsguiden visar stegen i ordning", async ({ page }) => {
   await expect(steps).toHaveText(["Installera Docker och skapa ett servicekonto", "Hämta och konfigurera", "Starta", "Skapa första användaren", "Öppna bara webben"]);
 });
 
-test("öppen källkod-sidan nämner licensen och Dracula-attributionen", async ({ page }) => {
+test("öppen källkod-sidan nämner licensen och attributionen för Dracula och Nord", async ({ page }) => {
   await page.goto("/oppen-kallkod/");
   await expect(page.getByText("GNU General Public License version 3 eller senare")).toBeVisible();
   await expect(page.getByRole("link", { name: "Dracula-paletten" })).toHaveAttribute("href", "https://draculatheme.com");
+  await expect(page.getByRole("link", { name: "Nord-paletten" })).toHaveAttribute("href", "https://www.nordtheme.com");
 });
 
 test("installationsguiden säger att API-adressen lämnas tom och att bara port 3000 behövs", async ({ page }) => {

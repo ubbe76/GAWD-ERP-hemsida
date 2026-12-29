@@ -159,7 +159,8 @@ export default function OpenSourcePage() {
           <h2>Tredjepartsinnehåll</h2>
           <p>
             Färgtemat Dracula bygger på <a href="https://draculatheme.com">Dracula-paletten</a> (© 2023 Dracula Theme)
-            och används under MIT-licensen.
+            och färgtemat Nord på <a href="https://www.nordtheme.com">Nord-paletten</a> (© 2016-present Sven Greb). Båda
+            används under MIT-licensen.
           </p>
         </div>
       </div>

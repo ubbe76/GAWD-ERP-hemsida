@@ -12,6 +12,23 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.61",
+    date: "2026-12-29",
+    summary:
+      "Sex nya färgteman. gawd har nu nio inbyggda teman, fyra ljusa och fem mörka, och temat väljs i en lista.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`. Alla behåller det tema de har valt.",
+    ],
+    added: [
+      "Tre ljusa teman: Fjord med blågrå bakgrund, Sand i varma toner och Hög kontrast med nästan svart text och tydliga kanter.",
+      "Tre mörka teman: Midnatt i mörkblått, Nord i dämpat blågrått efter Nord-paletten och Valnöt i mörkbrunt.",
+    ],
+    changed: [
+      "Temat väljs i en lista med grupperna Ljusa, Mörka och Egna. Den ser likadan ut i användarmenyn, på inloggningssidan och i telefonen.",
+      "Rättat: öppna flikar kunde behålla det gamla temat när någon bytte tema i menyn. Det hände när webbläsaren hade ett annat tema sparat än användarens konto.",
+    ],
+  },
+  {
     version: "0.8.60",
     date: "2026-12-29",
     summary:
