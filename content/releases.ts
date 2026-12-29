@@ -12,6 +12,20 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.60",
+    date: "2026-12-29",
+    summary:
+      "Två rättningar. Stora belopp skrivs hela på offerten, orderbekräftelsen, fakturan och inköpsordern, och rubrikerna i listorna står rakt över sina kolumner.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`.",
+    ],
+    added: [],
+    changed: [
+      "Rättat: summor från 100 000 kr delades på två rader i PDF:en, så att den sista siffran hamnade under resten av talet. Samma sak hände med radbelopp från en miljon. Kolumnerna blir nu bredare när beloppen kräver det. Beloppen var rätt uträknade. Offerter, orderbekräftelser och inköpsordrar blir rätt när de skrivs ut igen. En faktura som redan är utfärdad behåller sin arkiverade PDF.",
+      "Rättat: i listor där kolumnerna går att flytta stod vissa rubriker en bit till höger om sin kolumn, och långa rubriker kunde hamna på en egen rad.",
+    ],
+  },
+  {
     version: "0.8.59",
     date: "2026-12-28",
     summary:
