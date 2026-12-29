@@ -67,6 +67,16 @@ export const SCREENSHOTS = {
     "Kolumnvalet i kundorderlistan: kolumner som visas eller döljs och flyttas upp och ned, och bredden dras i rubriken.",
   pallkort:
     "Ett pallkort till kund med artikelnummer, antal, kolli, kund och ordernummer, och streckkoder för artikel och order.",
+  // The theme gallery (content/theme-gallery.ts): the same order in every built-in theme.
+  "ljust-tema": "En tillverkningsorder i färgtemat Ljust.",
+  "fjord-tema": "En tillverkningsorder i färgtemat Fjord.",
+  "sand-tema": "En tillverkningsorder i färgtemat Sand.",
+  "hog-kontrast-tema": "En tillverkningsorder i färgtemat Hög kontrast.",
+  "morkt-tema": "En tillverkningsorder i färgtemat Mörkt.",
+  "midnatt-tema": "En tillverkningsorder i färgtemat Midnatt.",
+  "nord-tema": "En tillverkningsorder i färgtemat Nord.",
+  "valnot-tema": "En tillverkningsorder i färgtemat Valnöt.",
+  "dracula-tema": "En tillverkningsorder i färgtemat Dracula.",
 } as const;
 
 export type ScreenshotKey = keyof typeof SCREENSHOTS;

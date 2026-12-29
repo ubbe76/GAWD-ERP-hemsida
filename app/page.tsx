@@ -11,6 +11,7 @@ import { HubDiagram } from "@/components/HubDiagram";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Screenshot } from "@/components/Screenshot";
+import { ThemeGallery } from "@/components/ThemeGallery";
 import { HOME_FAQ_IDS, getFaq } from "@/content/faq";
 import { RELEASES } from "@/content/releases";
 import type { ScreenshotKey } from "@/content/screenshots";
@@ -187,6 +188,23 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="teman">
+        <div className="container">
+          <div className={styles.sectionHead}>
+            <p className="eyebrow">Utseende</p>
+            <h2 id="teman">Nio färgteman att välja på</h2>
+            <p className="lead">
+              Fyra ljusa och fem mörka. Varje användare väljer sitt eget, och ni kan göra egna teman i era färger. Här är
+              samma tillverkningsorder i alla nio.
+            </p>
+            <Link href="/hjalp/system/#teman" className={styles.more}>
+              Mer om teman <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <ThemeGallery />
         </div>
       </section>
 

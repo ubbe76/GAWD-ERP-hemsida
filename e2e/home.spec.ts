@@ -61,3 +61,16 @@ test("startsidan förklarar vad gawd|ERP är, med den senaste versionen", async 
   await expect(definition).toContainText(`senaste version är ${RELEASES[0]!.version}`);
   await expect(definition).toContainText("Namnet gawd uttalas /ɡɑːd/");
 });
+
+test("startsidan visar alla nio färgteman, och bilderna laddas", async ({ page }) => {
+  await page.goto("/");
+  const themes = page.getByRole("region", { name: "Nio färgteman att välja på" });
+  const links = themes.getByRole("link", { name: /^Visa temat .+ i full storlek$/ });
+  await expect(links).toHaveCount(9);
+  for (const link of await links.all()) {
+    await link.scrollIntoViewIfNeeded();
+    await expect.poll(() => link.locator("img:visible").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  const res = await page.request.get((await links.first().getAttribute("href"))!);
+  expect(res.ok()).toBe(true);
+});
