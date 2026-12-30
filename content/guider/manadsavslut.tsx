@@ -249,7 +249,7 @@ export const MANADSAVSLUT: Guide = {
           />
           <p>
             Lagerförändring och produkter i arbete bokförs i{" "}
-            <Link href="/hjalp/ekonomi/#arsbokslut">årsbokslutet</Link>, inte här. Månadens resultat tar alltså inte hänsyn till
+            <Link href="/guider/arsskifte-och-bokslut/">årsbokslutet</Link>, inte här. Månadens resultat tar alltså inte hänsyn till
             att lagret har vuxit eller minskat.
           </p>
         </>

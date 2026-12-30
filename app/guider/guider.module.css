@@ -23,6 +23,7 @@
 }
 
 .intro a,
+.notice a,
 .box a,
 .section a,
 .sources a {
@@ -83,6 +84,11 @@
   font-size: 14px;
 }
 
+/* Two columns fit on a phone. */
+.tableTwo {
+  min-width: min(560px, 100%);
+}
+
 .table th,
 .table td {
   padding: 10px 14px;
@@ -118,6 +124,23 @@
   margin-bottom: 24px;
   color: var(--color-text-muted);
   font-size: 14px;
+}
+
+.notice {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--status-delayed);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.noticeTitle {
+  font-size: 18px;
 }
 
 .box {

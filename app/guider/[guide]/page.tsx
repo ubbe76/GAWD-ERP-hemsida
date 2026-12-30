@@ -54,6 +54,15 @@ export default async function GuidePage({ params }: Props) {
             : "Konsolernas menyer kan ha bytt namn sedan dess."}
         </p>
 
+        {guide.notice && (
+          <aside className={styles.notice} aria-labelledby="ansvar">
+            <h2 id="ansvar" className={styles.noticeTitle}>
+              {guide.notice.title}
+            </h2>
+            {guide.notice.body}
+          </aside>
+        )}
+
         <section className={styles.box} aria-labelledby="behover">
           <h2 id="behover" className={styles.h2}>
             Det här behöver ni

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Step } from "@/components/StepList";
+import { ARSSKIFTE_OCH_BOKSLUT } from "./arsskifte-och-bokslut";
 import { INKOP_TILL_BETALNING } from "./inkop-till-betalning";
 import { KUNDORDER_GENOM_VERKSTADEN } from "./kundorder-genom-verkstaden";
 import { MANADSAVSLUT } from "./manadsavslut";
@@ -36,6 +37,8 @@ export interface Guide {
   lead: string;
   /** YYYY-MM-DD: checked against the sources. */
   checked: string;
+  /** What the reader answers for, above everything else on the page. For guides that touch law or tax. */
+  notice?: { title: string; body: ReactNode };
   needs: ReactNode[];
   steps: Step[];
   sections: GuideSection[];
@@ -50,6 +53,7 @@ export const GUIDES: Guide[] = [
   OFFERT_TILL_INBETALNING,
   KUNDORDER_GENOM_VERKSTADEN,
   MANADSAVSLUT,
+  ARSSKIFTE_OCH_BOKSLUT,
   TAILSCALE,
   NETBIRD,
   TWINGATE,
