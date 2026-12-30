@@ -12,6 +12,18 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.63",
+    date: "2026-12-30",
+    summary: "Två nya färgteman, Honung och Te, och ett avsnitt i manualen om årsskiftet.",
+    breaking: ["Inga migrationer och ingen ändring i `.env`."],
+    added: [
+      "Temat Honung är ljust: honungsgul sida, krämvita kort och kastanjebruna knappar.",
+      "Temat Te är mörkt: mörkgrönt som teblad, med mjölkvit text och matchagröna knappar.",
+      "Manualens kapitel Ekonomi beskriver årsskiftet steg för steg och hur skatt och bokslutsdispositioner bokförs.",
+    ],
+    changed: ["gawd har nu elva inbyggda teman, fem ljusa och sex mörka. Varje användare väljer sitt eget i användarmenyn."],
+  },
+  {
     version: "0.8.62",
     date: "2026-12-30",
     summary:

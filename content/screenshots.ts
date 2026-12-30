@@ -71,11 +71,13 @@ export const SCREENSHOTS = {
   "ljust-tema": "En tillverkningsorder i färgtemat Ljust.",
   "fjord-tema": "En tillverkningsorder i färgtemat Fjord.",
   "sand-tema": "En tillverkningsorder i färgtemat Sand.",
+  "honung-tema": "En tillverkningsorder i färgtemat Honung.",
   "hog-kontrast-tema": "En tillverkningsorder i färgtemat Hög kontrast.",
   "morkt-tema": "En tillverkningsorder i färgtemat Mörkt.",
   "midnatt-tema": "En tillverkningsorder i färgtemat Midnatt.",
   "nord-tema": "En tillverkningsorder i färgtemat Nord.",
   "valnot-tema": "En tillverkningsorder i färgtemat Valnöt.",
+  "te-tema": "En tillverkningsorder i färgtemat Te.",
   "dracula-tema": "En tillverkningsorder i färgtemat Dracula.",
 } as const;
 

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { RELEASES } from "../content/releases";
+import { THEME_GALLERY } from "../content/theme-gallery";
 
 test("huvudknappen leder till installationen", async ({ page }) => {
   await page.goto("/");
@@ -62,11 +63,11 @@ test("startsidan förklarar vad gawd|ERP är, med den senaste versionen", async 
   await expect(definition).toContainText("Namnet gawd uttalas /ɡɑːd/");
 });
 
-test("startsidan visar alla nio färgteman, och bilderna laddas", async ({ page }) => {
+test("startsidan visar varje inbyggt färgtema, och bilderna laddas", async ({ page }) => {
   await page.goto("/");
-  const themes = page.getByRole("region", { name: "Nio färgteman att välja på" });
+  const themes = page.getByRole("region", { name: "Elva färgteman att välja på" });
   const links = themes.getByRole("link", { name: /^Visa temat .+ i full storlek$/ });
-  await expect(links).toHaveCount(9);
+  await expect(links).toHaveCount(THEME_GALLERY.length);
   for (const link of await links.all()) {
     await link.scrollIntoViewIfNeeded();
     await expect.poll(() => link.locator("img:visible").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

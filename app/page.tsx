@@ -195,10 +195,10 @@ export default function Home() {
         <div className="container">
           <div className={styles.sectionHead}>
             <p className="eyebrow">Utseende</p>
-            <h2 id="teman">Nio färgteman att välja på</h2>
+            <h2 id="teman">Elva färgteman att välja på</h2>
             <p className="lead">
-              Fyra ljusa och fem mörka. Varje användare väljer sitt eget, och ni kan göra egna teman i era färger. Här är
-              samma tillverkningsorder i alla nio.
+              Fem ljusa och sex mörka. Varje användare väljer sitt eget, och ni kan göra egna teman i era färger. Här är
+              samma tillverkningsorder i alla elva.
             </p>
             <Link href="/hjalp/system/#teman" className={styles.more}>
               Mer om teman <ArrowRight size={16} aria-hidden />
