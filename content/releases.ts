@@ -12,6 +12,25 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.62",
+    date: "2026-12-30",
+    summary:
+      "Inför årsskiftet. gawd påminner när nästa räkenskapsår eller nästa års helgdagar saknas, och båda går att lägga in före nyår.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`.",
+      "Kontrollera två saker före nyår: att räkenskapsåret 2027 är upplagt under Ekonomi & lön → Räkenskapsår och att helgdagarna för 2027 är ifyllda under Tillverkning → Scheman. Utan räkenskapsåret går det inte att utfärda fakturor eller bokföra verifikat från den 1 januari.",
+    ],
+    added: [
+      "Aviseringen Räkenskapsår som saknas visas från 30 dagar före det sista räkenskapsårets slut. Den blir röd när dagens datum inte täcks av något räkenskapsår.",
+      "Aviseringen Helgdagar som saknas visas när innevarande år saknar helgdagar, och från 30 dagar före nyår när nästa år gör det. Den öppnar fliken Helgdagar med rätt år valt.",
+    ],
+    changed: [
+      "Nästa år går alltid att välja under Helgdagar, så att de svenska helgdagarna kan förifyllas i förväg.",
+      "Rättat: + Nytt räkenskapsår föreslog i januari året efter det som saknades. Nu föreslås det första år som saknas, även vid brutet räkenskapsår.",
+      "Felmeddelandet när inget räkenskapsår täcker ett datum säger var året läggs upp.",
+    ],
+  },
+  {
     version: "0.8.61",
     date: "2026-12-29",
     summary:
