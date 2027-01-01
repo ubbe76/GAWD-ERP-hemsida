@@ -12,6 +12,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.64",
+    date: "2027-01-01",
+    summary:
+      "Kunder och leverantörer går att söka upp i SCB:s företagsregister på namn eller organisationsnummer. Artikeln har fått egna produktbilder, skilda från ritningarna, och en faktura som kunden redan har betalat kan märkas Betald i förskott.",
+    breaking: [
+      "Två migrationer: 0266 lägger till dagen då en faktura betalades i förskott och 0267 produktbilderna. Ingen ändring krävs i `.env`.",
+      "API:ets logg visar adresserna utan frågesträng, så det någon har sökt på syns inte längre där. En egen proxy framför gawd har en egen logg som kan visa hela adressen.",
+    ],
+    added: [
+      "Sök i företagsregistret i Ny kund och Ny leverantör fyller i namn, adress, organisationsnummer och VAT-nummer. En administratör lägger först in en egen nyckel från SCB under System → Företagsregistret. Nyckeln är gratis, och utan den skickas inget till SCB.",
+      "Slå upp bredvid Organisationsnummer på kund- och leverantörskortet jämför kortet med registret och varnar om företaget är i konkurs, avregistrerat eller inte verksamt. Kontrollsiffran i numret kontrolleras även utan nyckel.",
+      "Produktbilder överst på artikelkortets flik Filer: upp till 20 bilder i den ordning ni väljer, och den första är huvudbild. De följer aldrig med på utskrifter eller i mejl.",
+      "Flytta till Produktbilder i menyn på en fil flyttar en bild som redan ligger bland ritningarna och de andra filerna.",
+      "Betald i förskott på fakturans utkast: fakturan visar dagen kunden betalade och Att betala 0,00, utan bankgiro, OCR-nummer och förfallodatum. E-fakturan säger samma sak. Betalningen registreras som vanligt.",
+      "API: `/articles/:id/images` och `/article-images` för produktbilderna, `/company-register` för företagsregistret och `prepaidOn` på fakturan.",
+    ],
+    changed: [
+      "Skicka testhändelse visas bara för tillägg som tar emot händelser. För andra tillägg gick den aldrig att leverera.",
+      "Ritningar och filer i Kopiera från tar också med produktbilderna, och Lagringsutrymme och Exportera filer har dem som ett eget slag.",
+    ],
+  },
+  {
     version: "0.8.63",
     date: "2026-12-30",
     summary: "Två nya färgteman, Honung och Te, och ett avsnitt i manualen om årsskiftet.",

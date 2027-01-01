@@ -65,7 +65,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "var-lagras-data",
         question: "Var lagras vår data?",
         answer:
-          "På er egen server, i en PostgreSQL-databas som bara ni når. Ingenting skickas till projektet. gawd|ERP kontaktar andra tjänster bara om ni själva ställer in det: en e-postserver för utskick, en fraktförmedlare (Sendify, nShift eller Shipmondo) och lagringen för den externa backupen.",
+          "På er egen server, i en PostgreSQL-databas som bara ni når. Ingenting skickas till projektet. gawd|ERP kontaktar andra tjänster bara när ni ställer in eller använder det: en e-postserver, en fraktförmedlare (Sendify, nShift eller Shipmondo), B2Brouter för e-fakturor, AI-tolkning av fakturor och ritningar, SCB:s företagsregister, Riksbankens valutakurser och lagringen för den externa backupen.",
       },
       {
         id: "backup",
